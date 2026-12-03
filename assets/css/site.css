@@ -473,6 +473,15 @@ textarea { min-height: 8rem; resize: vertical; }
   height: 2.6rem;
 }
 
+/* Listen and Learn player: same control size as the Read this page player.
+   The global audio { height: auto } rule collapses this element to 0 height,
+   so the native controls are in the page but invisible and mouse clicks miss. */
+.player audio {
+  display: block;
+  width: min(100%, 22rem);
+  height: 2.6rem;
+}
+
 .pathway-grid {
   display: grid;
   gap: 0.75rem;
