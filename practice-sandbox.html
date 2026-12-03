@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html data-text-size="100" lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice building prompts, checking facts, and protecting privacy with made-up examples.">
+<title>Practice space | CivicAscent AI</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/prefs-boot.js"></script>
+  <link rel="canonical" href="https://civicascentai.com/practice-sandbox.html">
+  <meta property="og:title" content="Practice space | CivicAscent AI">
+  <meta property="og:description" content="Practice building prompts, checking facts, and protecting privacy with made-up examples.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://civicascentai.com/practice-sandbox.html">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="brand-row">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="assets/images/logo.svg" width="40" height="40" alt="">
+          <span>
+            <span class="brand-name">CivicAscent AI</span>
+            <span class="brand-tag">Free, practical AI learning</span>
+          </span>
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="Main"><a href="index.html">Home</a>
+<a href="learn.html">Learn</a>
+<a href="class.html">Class</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="donate.html">Donate</a>
+<a href="waitlist.html">Join the waitlist</a></nav>
+    </div>
+  </header>
+  
+<section class="page-tools no-print" aria-label="Page tools">
+  <div class="wrap">
+    <p class="tools-note">These settings work on this page. Nothing is saved about you.</p>
+    <div class="tool-group" role="group" aria-label="Text size">
+      <p class="tool-label">Text size</p>
+      <button type="button" class="btn" data-set-text-size="90" aria-pressed="false">A- Smaller</button>
+      <button type="button" class="btn" data-set-text-size="100" aria-pressed="true">A Standard</button>
+      <button type="button" class="btn" data-set-text-size="110" aria-pressed="false">A+ Larger</button>
+      <button type="button" class="btn" data-set-text-size="125" aria-pressed="false">A++ Largest</button>
+      <p class="live-state" data-text-state>Text size: Standard (100%)</p>
+    </div>
+    <div class="tool-group" role="group" aria-label="Appearance">
+      <p class="tool-label">Appearance</p>
+      <button type="button" class="btn" data-theme-set="light" aria-pressed="true">Light background</button>
+      <button type="button" class="btn" data-theme-set="dark" aria-pressed="false">Dark background</button>
+      <p class="live-state" data-theme-state>Appearance: Light</p>
+    </div>
+    <div class="tool-group audio-box" role="group" aria-label="Read this page">
+      <p class="tool-label">Read this page</p>
+      <audio id="page-audio" controls preload="metadata" src="assets/audio/page-practice-sandbox.mp3"></audio>
+      <button type="button" class="btn" data-audio-play>Read aloud</button>
+      <button type="button" class="btn" data-audio-stop>Stop reading</button>
+      <p class="live-state" data-audio-state>Audio: ready</p>
+    </div>
+    <div class="tool-group">
+      <button type="button" class="btn" data-print>Print this page</button>
+    </div>
+  </div>
+</section>
+
+  <main id="main">
+    <div class="wrap">
+      
+      <p class="eyebrow">Practice space</p>
+      <h1>Practice with made-up examples</h1>
+      <p>Use this page to practice three skills: building a clearer prompt, checking a fact, and protecting privacy. Everything here uses made-up examples. Do not type real names, passwords, account numbers, or money amounts.</p>
+      <h2>Choose a station</h2>
+      <p>These three tabs are real controls. The first station is shown on arrival. The other two become visible when you open their tab.</p>
+      <div class="station-tabs" role="group" aria-label="Practice stations">
+        <button type="button" class="btn" data-station-tab="prompt" aria-pressed="true">Prompt Builder</button>
+        <button type="button" class="btn" data-station-tab="facts" aria-pressed="false">Check the Facts</button>
+        <button type="button" class="btn" data-station-tab="privacy" aria-pressed="false">Privacy Challenge</button>
+      </div>
+      <section class="station" id="station-prompt">
+        <h3>Prompt Builder</h3>
+        <p>Use the boxes to describe a goal, useful context, any limits, and the kind of answer you want. Then build a practice prompt.</p>
+        <label for="practice-scenario">Choose an example (optional)</label>
+        <select id="practice-scenario">
+          <option value="everyday">Everyday life, a community reminder</option>
+          <option value="workplace">Workplace, organize a training plan</option>
+          <option value="veterans">Veterans, a general resource checklist</option>
+        </select>
+        <label for="prompt-goal">1. Goal: What should the AI help you do?</label>
+        <textarea id="prompt-goal"></textarea>
+        <label for="prompt-context">2. Context: What background matters?</label>
+        <textarea id="prompt-context"></textarea>
+        <label for="prompt-limits">3. Limits: What must the answer avoid or include?</label>
+        <textarea id="prompt-limits"></textarea>
+        <label for="prompt-format">4. The kind of answer you want</label>
+        <textarea id="prompt-format"></textarea>
+        <p class="btn-row">
+          <button type="button" class="btn" id="load-example">Load example</button>
+          <button type="button" class="btn btn-primary" id="build-prompt">Build prompt</button>
+          <button type="button" class="btn" id="copy-prompt" disabled aria-disabled="true">Copy</button>
+          <button type="button" class="btn" id="reset-prompt">Reset</button>
+        </p>
+        <p id="prompt-feedback" class="form-status" role="status">Build a prompt first.</p>
+        <h4>My assembled prompt</h4>
+        <p id="prompt-output" class="prompt-out" tabindex="0">Your practice prompt will appear here.</p>
+      </section>
+      <section class="station" id="station-facts" hidden>
+        <h3>Check the Facts</h3>
+        <p>Read a short made-up example and decide whether a statement should be checked before you rely on it. After you choose, the page tells you if the choice is correct or not.</p>
+        <div class="example-cards">
+          <article class="example-card">
+            <h4>Original workshop notice (the source)</h4>
+            <p>The example workshop takes place Friday at 2 PM, at East Hall, and is free.</p>
+          </article>
+          <article class="example-card">
+            <h4>Simulated AI response (may be wrong)</h4>
+            <p>Join us Thursday at 3 PM, at East Hall. Admission is $15.</p>
+          </article>
+        </div>
+        <fieldset class="checklist">
+          <legend>Which parts need correcting?</legend>
+          <label><input id="verify-time" type="checkbox"> Day and time</label>
+          <label><input id="verify-place" type="checkbox"> Location</label>
+          <label><input id="verify-cost" type="checkbox"> Price</label>
+        </fieldset>
+        <p class="btn-row"><button type="button" class="btn btn-primary" id="check-facts">Check my choices</button></p>
+        <p id="verify-feedback" class="form-status" role="status"></p>
+      </section>
+      <section class="station" id="station-privacy" hidden>
+        <h3>Privacy Challenge</h3>
+        <p>Read a short made-up example and decide whether private information should be left out. After you choose, the page tells you if the choice is correct or not.</p>
+        <fieldset class="checklist">
+          <legend>Which details are safe to share in a practice prompt?</legend>
+          <label><input id="privacy-fictional" type="checkbox"> A made-up person named Alex</label>
+          <label><input id="privacy-password" type="checkbox"> A real account password</label>
+          <label><input id="privacy-medical" type="checkbox"> A private medical document</label>
+          <label><input id="privacy-goal" type="checkbox"> A general learning goal without identifying details</label>
+        </fieldset>
+        <p class="btn-row"><button type="button" class="btn btn-primary" id="check-privacy">Check my choices</button></p>
+        <p id="privacy-feedback" class="form-status" role="status"></p>
+      </section>
+      <h2>Ready for another step?</h2>
+      <p>These are real links:</p>
+      <p class="btn-row">
+        <a class="btn" href="clear-start.html">Clear Start</a>
+        <a class="btn" href="course.html">Level 1: AI Essentials</a>
+        <a class="btn" href="waitlist.html">Join the waitlist</a>
+        <a class="btn" href="learn.html">Back to Learn</a>
+      </p>
+    
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-statement">CivicAscent AI is an IRS-recognized 501(c)(3) public charity, EIN 42-5300126. Verify our status in the <a href="https://apps.irs.gov/app/eos/" rel="noopener noreferrer" target="_blank">IRS Tax Exempt Organization Search</a>.</p>
+      <ul class="footer-nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="mission.html">Mission</a></li><li><a href="programs.html">Programs</a></li><li><a href="learn.html">Learn</a></li><li><a href="class.html">Class</a></li><li><a href="veterans.html">Veterans</a></li><li><a href="waitlist.html">Join the waitlist</a></li><li><a href="contact.html">Contact</a></li><li><a href="donate.html">Donate</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul>
+    </div>
+  </footer>
+  <script src="assets/js/site-config-loader.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/practice.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "class": {
+    "status": "unset",
+    "date_display": "",
+    "time_display": "",
+    "timezone_label": "Central Time",
+    "format": "online",
+    "banner_scheduled": "Our next free class is online: {{CLASS_DATE}}, {{CLASS_TIME}}. Sign up on the waitlist, or open the Class page to join with the single class link.",
+    "banner_unset": "The next class date will appear here as soon as it is set. Sign up on the waitlist and we will email you the class link.",
+    "teams": {
+      "join_url": "",
+      "meeting_id": "",
+      "passcode": ""
+    }
+  }
+}
