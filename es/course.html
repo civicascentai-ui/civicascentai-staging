@@ -264,11 +264,11 @@
       <nav aria-label="Principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="learn.html">Aprender</a></li>
-          <li><a href="class.html">Clase</a></li>
-          <li><a href="about.html">Acerca de</a></li>
-          <li><a href="contact.html">Contacto</a></li>
-          <li><a href="donate.html">Donar</a></li>
+          <li><a href="../learn.html">Aprender</a></li>
+          <li><a href="../class.html">Clase</a></li>
+          <li><a href="../about.html">Acerca de</a></li>
+          <li><a href="../contact.html">Contacto</a></li>
+          <li><a href="../donate.html">Donar</a></li>
           <li><a href="waitlist.html">Únete a la lista de espera</a></li>
         </ul>
       </nav>
@@ -299,12 +299,15 @@
         </div>
         <div class="tool-group">
           <span class="tool-group-label">Leer esta página</span>
+          <p class="es-audio-soon">Audio en español: pronto</p>
+          <div class="es-audio-pending" hidden>
           <div class="btn-row">
             <button type="button" id="read-aloud-btn">Leer en voz alta</button>
             <button type="button" id="stop-reading-btn">Dejar de leer</button>
           </div>
           <p class="tool-status" id="page-audio-status">Audio: listo</p>
           <audio id="page-audio" controls preload="metadata" src="../assets/audio/es/page-course.mp3" style="width: 100%; margin-top: 0.45rem;"></audio>
+          </div>
         </div>
         <div class="tool-group">
           <span class="tool-group-label">Imprimir</span>
@@ -333,7 +336,8 @@
         <h2>Escuchar y aprender</h2>
         <p>Cada una de las cinco tarjetas del camino que aparecen abajo es un control real. Al hacer clic o tocar una tarjeta, se abre el audio y la transcripción de esa lección en el reproductor Escuchar y aprender.</p>
 
-        <div class="player-box" id="listen-learn-player">
+        <p class="es-audio-soon">Audio en español: pronto</p>
+        <div class="player-box" id="listen-learn-player" hidden>
           <h3 id="lesson-title">1. Conoce al asistente</h3>
           <audio id="lesson-audio" controls preload="metadata" src="../assets/audio/es/lesson-1-meet-the-assistant.mp3" style="width: 100%; margin: 0.5rem 0;"></audio>
           <p class="tool-status" id="lesson-audio-status">Audio: listo</p>
@@ -420,8 +424,8 @@
         <h2>Sigue practicando</h2>
         <p>Prueba el espacio de práctica gratis con ejemplos inventados, o elige otra lección gratuita en nuestra página Aprender.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="sandbox.html">Abrir el espacio de práctica</a>
-          <a class="btn" href="learn.html">Volver a Aprender</a>
+          <a class="btn btn-primary" href="../practice-sandbox.html">Abrir el espacio de práctica</a>
+          <a class="btn" href="../learn.html">Volver a Aprender</a>
         </div>
       </section>
     </div>
@@ -512,17 +516,17 @@
       <p>CivicAscent AI es una organización benéfica pública 501(c)(3) reconocida por el IRS, EIN 42-5300126. <a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener noreferrer">Verifica nuestro estado en la IRS Tax Exempt Organization Search.</a></p>
       <ul class="footer-nav">
         <li><a href="index.html">Inicio</a></li>
-        <li><a href="about.html">Acerca de</a></li>
-        <li><a href="mission.html">Misión</a></li>
-        <li><a href="programs.html">Programas</a></li>
-        <li><a href="learn.html">Aprender</a></li>
-        <li><a href="class.html">Clase</a></li>
-        <li><a href="veterans.html">Veteranos</a></li>
+        <li><a href="../about.html">Acerca de</a></li>
+        <li><a href="../mission.html">Misión</a></li>
+        <li><a href="../programs.html">Programas</a></li>
+        <li><a href="../learn.html">Aprender</a></li>
+        <li><a href="../class.html">Clase</a></li>
+        <li><a href="../veterans.html">Veteranos</a></li>
         <li><a href="waitlist.html">Únete a la lista de espera</a></li>
-        <li><a href="contact.html">Contacto</a></li>
-        <li><a href="donate.html">Donar</a></li>
-        <li><a href="privacy.html">Privacidad</a></li>
-        <li><a href="accessibility.html">Accesibilidad</a></li>
+        <li><a href="../contact.html">Contacto</a></li>
+        <li><a href="../donate.html">Donar</a></li>
+        <li><a href="../privacy.html">Privacidad</a></li>
+        <li><a href="../accessibility.html">Accesibilidad</a></li>
       </ul>
     </div>
   </footer>

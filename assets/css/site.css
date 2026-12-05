@@ -686,6 +686,15 @@ html[data-theme="dark"] .step-num { color: #102025; }
 }
 .callout .q, .callout p { color: inherit; }
 
+/* Headings and links inside a callout use the callout's own text color.
+   The global heading and link colors are too close to the callout background. */
+.callout h2,
+.callout h3,
+.callout li,
+.callout a {
+  color: inherit;
+}
+
 .caution, .note-box, .notecard {
   background: var(--warn-bg);
   color: var(--warn-ink);
