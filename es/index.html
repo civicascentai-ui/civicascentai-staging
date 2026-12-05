@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<!-- APPROVED Spanish Phase 1 Text (Dec 4, 2026) — Staging Build -->
+<html lang="es" data-theme="light">
+<head>
+  <title>CivicAscent AI | Aprende IA, un paso a la vez</title>
+  <meta name="description" content="Aprendizaje de IA gratis y práctico. Elige una lección, únete a una clase gratuita en línea o dona para apoyar el trabajo.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    /* Inline fallback styles so standalone preview matches r4 layout even before ../assets/css/site.css is linked */
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --text: #111827;
+      --muted: #374151;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --primary-text: #ffffff;
+      --accent-bg: #eef5fc;
+      --focus: #d97706;
+      --font-scale: 1;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #475569;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --primary-text: #0f172a;
+      --accent-bg: #1e293b;
+      --focus: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: calc(16px * var(--font-scale)); }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--primary); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      padding: 0.75rem 1rem;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+    header.site-header {
+      border-bottom: 2px solid var(--border);
+      background: var(--surface);
+      padding: 1rem 0;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .brand-block { display: flex; flex-direction: column; }
+    .brand-name { font-size: 1.35rem; font-weight: 800; text-decoration: none; color: var(--text); }
+    .brand-tag { font-size: 0.95rem; color: var(--muted); }
+    .lang-switch {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+    }
+    .lang-switch a { text-decoration: none; }
+    .lang-switch a:hover { text-decoration: underline; }
+    .lang-switch [aria-current="page"] { color: var(--text); font-weight: 800; }
+    nav[aria-label="Principal"] ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.1rem;
+    }
+    nav[aria-label="Principal"] a { font-weight: 600; text-decoration: none; padding: 0.25rem 0; }
+    nav[aria-label="Principal"] a:hover { text-decoration: underline; }
+    .page-tools {
+      background: var(--accent-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    .page-tools h2 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+    .tools-note { margin: 0 0 0.75rem; font-size: 0.92rem; color: var(--muted); }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+    }
+    .tool-group {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+    .tool-group-label { font-weight: 700; font-size: 0.9rem; display: block; margin-bottom: 0.4rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    button, .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    button:hover, .btn:hover { background: var(--surface); }
+    button[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .tool-status { margin: 0.45rem 0 0; font-size: 0.85rem; color: var(--muted); }
+    main { padding: 2rem 0 3rem; }
+    section { margin-bottom: 2.25rem; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+    .eyebrow {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin: 0 0 0.35rem;
+    }
+    .hero h1 { margin: 0 0 0.75rem; font-size: 2rem; line-height: 1.25; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .card h3 { margin-top: 0; }
+    .lesson-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      display: block;
+      color: var(--text);
+    }
+    .lesson-card[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+      color: var(--text);
+    }
+    .lesson-card-title { font-weight: 700; font-size: 1.08rem; display: block; margin-bottom: 0.25rem; }
+    .lesson-card-desc { font-weight: 400; color: var(--muted); display: block; }
+    .player-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .transcript-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .transcript-label { font-weight: 700; margin: 0 0 0.4rem; }
+    .form-field { margin-bottom: 1.1rem; max-width: 520px; }
+    .form-field label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+    .form-field input {
+      width: 100%;
+      font: inherit;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+    .status-banner {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 600;
+    }
+    footer.site-footer {
+      border-top: 2px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 0 2.5rem;
+      font-size: 0.95rem;
+    }
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+    }
+    @media print {
+      .page-tools, .cta-row, nav, .lang-switch { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-block">
+          <a class="brand-name" href="index.html">CivicAscent AI</a>
+          <span class="brand-tag">Aprendizaje de IA gratis y práctico</span>
+        </div>
+        <div class="lang-switch" aria-label="Idioma">
+          <a href="../index.html" lang="en" hreflang="en">EN</a>
+          <span aria-hidden="true">|</span>
+          <span aria-current="page">ES</span>
+        </div>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="learn.html">Aprender</a></li>
+          <li><a href="class.html">Clase</a></li>
+          <li><a href="about.html">Acerca de</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+          <li><a href="donate.html">Donar</a></li>
+          <li><a href="waitlist.html">Únete a la lista de espera</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-tools" aria-label="Herramientas de la página">
+    <div class="container">
+      <h2>Haz que esta página sea más fácil de usar</h2>
+      <p class="tools-note">Estos ajustes funcionan en esta página.</p>
+      <div class="tools-grid">
+        <div class="tool-group">
+          <span class="tool-group-label">Tamaño del texto</span>
+          <div class="btn-row">
+            <button type="button" data-font="0.9" data-label="Más pequeño (90%)">A- Más pequeño</button>
+            <button type="button" data-font="1" data-label="Estándar (100%)" aria-pressed="true">A Estándar</button>
+            <button type="button" data-font="1.1" data-label="Más grande (110%)">A+ Más grande</button>
+            <button type="button" data-font="1.25" data-label="El más grande (125%)">A++ El más grande</button>
+          </div>
+          <p class="tool-status" id="text-size-status">Tamaño del texto: Estándar (100%)</p>
+        </div>
+        <div class="tool-group">
+          <span class="tool-group-label">Apariencia</span>
+          <div class="btn-row">
+            <button type="button" data-theme-btn="light" data-label="Claro" aria-pressed="true">Fondo claro</button>
+            <button type="button" data-theme-btn="dark" data-label="Oscuro" aria-pressed="false">Fondo oscuro</button>
+          </div>
+          <p class="tool-status" id="theme-status">Apariencia: Claro</p>
+        </div>
+        <div class="tool-group">
+          <span class="tool-group-label">Leer esta página</span>
+          <div class="btn-row">
+            <button type="button" id="read-aloud-btn">Leer en voz alta</button>
+            <button type="button" id="stop-reading-btn">Dejar de leer</button>
+          </div>
+          <p class="tool-status" id="page-audio-status">Audio: listo</p>
+          <audio id="page-audio" controls preload="metadata" src="../assets/audio/es/page-index.mp3" style="width: 100%; margin-top: 0.45rem;"></audio>
+        </div>
+        <div class="tool-group">
+          <span class="tool-group-label">Imprimir</span>
+          <div class="btn-row">
+            <button type="button" onclick="window.print()">Imprimir esta página</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="hero">
+        <p class="eyebrow">Te damos la bienvenida a CivicAscent AI</p>
+        <h1>Aprende IA, un paso a la vez.</h1>
+        <p>Elige algo que quieras aprender hoy. Puedes ir despacio, repetir las actividades y pedir ayuda cuando la necesites.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="learn.html">Empieza a aprender gratis</a>
+          <a class="btn" href="class.html">Únete a la próxima clase</a>
+          <a class="btn" href="donate.html">Donar</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Nuestra misión</h2>
+        <p>CivicAscent AI existe para que la inteligencia artificial sea sencilla, práctica y gratis de aprender para nuestra comunidad.</p>
+        <p>Eso significa tres cosas. Sencilla: sin jerga ni lenguaje técnico. Si un vecino no puede seguirla, la reescribimos. Práctica: cada lección trata de algo que de verdad puedes usar, como escribir una carta, planear un presupuesto, ayudar con la tarea o dirigir un negocio pequeño. Gratis para aprender: nuestras clases comunitarias siempre son gratis. Nadie paga por aprender.</p>
+        <p>CivicAscent AI es una organización benéfica pública 501(c)(3) reconocida por el IRS, EIN 42-5300126. Puedes leer más en nuestras páginas Acerca de y Misión, ver lo que ofrecemos en Programas, o comunicarte con nosotros en Contacto.</p>
+        <p>Las lecciones gratuitas de introducción ya están en este sitio web. Las lecciones no necesitan compra, contraseña ni información personal. Si decides comunicarte con nosotros, por ejemplo para unirte a la lista de espera, usamos tu mensaje solo para responderte.</p>
+        <p>Las donaciones apoyan nuestras lecciones y clases gratuitas.</p>
+        <p>La fecha de la próxima clase aparecerá aquí tan pronto como se fije. Regístrate en la lista de espera y te enviaremos el enlace de la clase por correo electrónico.</p>
+      </section>
+
+      <section>
+        <h2>¿Qué te gustaría hacer?</h2>
+        <p>Elige una. Puedes volver y elegir algo diferente más tarde.</p>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Aprende algo nuevo</h3>
+            <p>Ve lecciones cortas que explican la IA en lenguaje cotidiano.</p>
+            <a class="btn" href="learn.html">Empieza a aprender</a>
+          </div>
+          <div class="card">
+            <h3>Practica una habilidad</h3>
+            <p>Prueba actividades sencillas con ejemplos inventados. Practica a tu propio ritmo.</p>
+            <a class="btn" href="sandbox.html">Abrir el espacio de práctica</a>
+          </div>
+          <div class="card">
+            <h3>Únete a la clase</h3>
+            <p>Ve la hora de la próxima clase y el único enlace para unirte, o regístrate para que te enviemos los detalles por correo electrónico.</p>
+            <a class="btn" href="class.html">Abrir la página de la clase</a>
+          </div>
+          <div class="card">
+            <h3>Pide ayuda</h3>
+            <p>Recibe orientación si no sabes por dónde empezar, o si tienes una pregunta sobre una clase.</p>
+            <a class="btn" href="contact.html">Buscar ayuda</a>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="waitlist.html">Únete a la lista de espera</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>A quiénes servimos</h2>
+        <p>Enseñamos a personas comunes que quieren usar la IA en la vida diaria y no saben por dónde empezar. Eso incluye vecinos, veteranos, adultos mayores, estudiantes, trabajadores, familias, dueños de negocios pequeños y personas y comunidades de bajos ingresos. No necesitas experiencia técnica para empezar.</p>
+        <p>Hay una página para veteranos y familias militares.</p>
+        <div class="cta-row">
+          <a class="btn" href="veterans.html">Veteranos y familias militares</a>
+          <a class="btn" href="programs.html">Ver todos los programas</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Lo que hacemos hoy</h2>
+        <p>Publicamos lecciones gratuitas de IA en lenguaje sencillo en este sitio web. Cualquiera puede usarlas sin costo, a su propio ritmo, con ejemplos de práctica inventados. Las lecciones tratan de hacer preguntas claras, escribir prompts útiles, planear tareas cotidianas, redactar mensajes y revisar las respuestas de la IA para encontrar errores.</p>
+      </section>
+
+      <section>
+        <h2>Actividad reciente</h2>
+        <ul>
+          <li>Octubre de 2026: el IRS emitió nuestra carta de determinación 501(c)(3), reconociendo a CivicAscent AI como organización benéfica pública.</li>
+          <li>Las lecciones gratuitas de aprendizaje de IA están publicadas en este sitio web y abiertas a todos.</li>
+          <li>Hemos enviado solicitudes a clínicas jurídicas universitarias en SMU, UNH y Texas A&amp;M.</li>
+          <li>Probamos nuestra primera lección en Fort Worth en septiembre de 2026.</li>
+          <li>Nuestra primera clase pública en línea ya se llevó a cabo. Los detalles de la próxima clase están en el texto de la clase de arriba.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Recuerda</h2>
+        <p>No hay temporizador en esta página. Puedes leer las instrucciones de nuevo, tomar descansos o pedir ayuda. Las herramientas reales de IA pueden cometer errores. Verifica la información importante con una fuente confiable antes de usarla.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>CivicAscent AI es una organización benéfica pública 501(c)(3) reconocida por el IRS, EIN 42-5300126. <a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener noreferrer">Verifica nuestro estado en la IRS Tax Exempt Organization Search.</a></p>
+      <ul class="footer-nav">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Acerca de</a></li>
+        <li><a href="mission.html">Misión</a></li>
+        <li><a href="programs.html">Programas</a></li>
+        <li><a href="learn.html">Aprender</a></li>
+        <li><a href="class.html">Clase</a></li>
+        <li><a href="veterans.html">Veteranos</a></li>
+        <li><a href="waitlist.html">Únete a la lista de espera</a></li>
+        <li><a href="contact.html">Contacto</a></li>
+        <li><a href="donate.html">Donar</a></li>
+        <li><a href="privacy.html">Privacidad</a></li>
+        <li><a href="accessibility.html">Accesibilidad</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script>
+    (function () {
+      // r4 localStorage parity for text size and theme (same keys/behavior as English build)
+      var FONT_KEY = 'civicascent_text_size';
+      var THEME_KEY = 'civicascent_theme';
+
+      function applyFont(scale, label) {
+        document.documentElement.style.setProperty('--font-scale', scale);
+        var statusEl = document.getElementById('text-size-status');
+        if (statusEl && label) statusEl.textContent = 'Tamaño del texto: ' + label;
+        document.querySelectorAll('[data-font]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-font') === String(scale) ? 'true' : 'false');
+        });
+      }
+
+      function applyTheme(mode, label) {
+        document.documentElement.setAttribute('data-theme', mode);
+        var statusEl = document.getElementById('theme-status');
+        if (statusEl && label) statusEl.textContent = 'Apariencia: ' + label;
+        document.querySelectorAll('[data-theme-btn]').forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn') === mode ? 'true' : 'false');
+        });
+      }
+
+      try {
+        var savedFont = localStorage.getItem(FONT_KEY);
+        if (savedFont) {
+          var fontBtn = document.querySelector('[data-font="' + savedFont + '"]');
+          applyFont(savedFont, fontBtn ? fontBtn.getAttribute('data-label') : null);
+        }
+        var savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          var themeBtn = document.querySelector('[data-theme-btn="' + savedTheme + '"]');
+          applyTheme(savedTheme, themeBtn ? themeBtn.getAttribute('data-label') : null);
+        }
+      } catch (e) {}
+
+      document.querySelectorAll('[data-font]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var scale = btn.getAttribute('data-font');
+          var label = btn.getAttribute('data-label');
+          applyFont(scale, label);
+          try { localStorage.setItem(FONT_KEY, scale); } catch (e) {}
+        });
+      });
+
+      document.querySelectorAll('[data-theme-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-theme-btn');
+          var label = btn.getAttribute('data-label');
+          applyTheme(mode, label);
+          try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+        });
+      });
+
+      var pageAudio = document.getElementById('page-audio');
+      var pageAudioStatus = document.getElementById('page-audio-status');
+      var readBtn = document.getElementById('read-aloud-btn');
+      var stopBtn = document.getElementById('stop-reading-btn');
+      if (readBtn && pageAudio) {
+        readBtn.addEventListener('click', function () {
+          pageAudio.play().then(function () {
+            pageAudioStatus.textContent = 'Audio: reproduciendo';
+          }).catch(function () {
+            pageAudioStatus.textContent = 'Audio: listo';
+          });
+        });
+      }
+      if (stopBtn && pageAudio) {
+        stopBtn.addEventListener('click', function () {
+          pageAudio.pause();
+          pageAudio.currentTime = 0;
+          pageAudioStatus.textContent = 'Audio: listo';
+        });
+      }
+      if (pageAudio) {
+        pageAudio.addEventListener('ended', function () {
+          pageAudioStatus.textContent = 'Audio: listo';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
