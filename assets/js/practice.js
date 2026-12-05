@@ -58,7 +58,27 @@
   var output = document.getElementById("prompt-output");
   var feedback = document.getElementById("prompt-feedback");
   var copyBtn = document.getElementById("copy-prompt");
+  var resultRegion = document.getElementById("prompt-result") || output;
   if (!output || !feedback || !copyBtn) return;
+
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function revealResult() {
+    if (!resultRegion) return;
+    resultRegion.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start"
+    });
+    if (typeof resultRegion.focus === "function") {
+      try {
+        resultRegion.focus({ preventScroll: true });
+      } catch (err) {
+        resultRegion.focus();
+      }
+    }
+  }
 
   function resetOutput() {
     output.textContent = "Your practice prompt will appear here.";
@@ -93,6 +113,7 @@
     copyBtn.disabled = false;
     copyBtn.removeAttribute("aria-disabled");
     feedback.textContent = "Your practice prompt is ready. You still need to verify any facts when using a real AI tool.";
+    revealResult();
   });
 
   document.getElementById("reset-prompt").addEventListener("click", function () {
@@ -109,7 +130,7 @@
     }
     if (!navigator.clipboard || !navigator.clipboard.writeText) {
       feedback.textContent = "Clipboard access is unavailable. Select the assembled prompt and copy it manually.";
-      output.focus();
+      resultRegion.focus();
       return;
     }
     navigator.clipboard.writeText(output.textContent).then(function () {

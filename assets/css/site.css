@@ -57,6 +57,10 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 html[data-text-size="90"] { font-size: 90%; }
 html[data-text-size="100"] { font-size: 100%; }
 html[data-text-size="110"] { font-size: 110%; }
@@ -275,19 +279,49 @@ html[data-theme="dark"] .btn[aria-pressed="true"] { color: #102025; }
   cursor: not-allowed;
 }
 
-.btn-primary {
+/* button.btn is more specific than .btn-primary and was winning, so the
+   filled primary styles never applied at rest. Dark mode then painted
+   nearly-black text on the dark elevated background (about 1.2:1). */
+button.btn.btn-primary,
+a.btn.btn-primary,
+.btn.btn-primary {
   background: var(--brand);
   color: #fff;
 }
 
-html[data-theme="dark"] .btn-primary { color: #102025; }
+html[data-theme="dark"] button.btn.btn-primary,
+html[data-theme="dark"] a.btn.btn-primary,
+html[data-theme="dark"] .btn.btn-primary {
+  background: var(--brand);
+  color: #102025;
+  border-color: var(--brand-deep);
+}
 
-.btn-primary:hover {
+button.btn.btn-primary:hover,
+a.btn.btn-primary:hover,
+.btn.btn-primary:hover {
   background: var(--brand-deep);
   color: #fff;
 }
 
-html[data-theme="dark"] .btn-primary:hover { color: #102025; }
+html[data-theme="dark"] button.btn.btn-primary:hover,
+html[data-theme="dark"] a.btn.btn-primary:hover,
+html[data-theme="dark"] .btn.btn-primary:hover {
+  background: var(--brand-deep);
+  color: #102025;
+}
+
+button.btn.btn-primary:disabled,
+button.btn.btn-primary[aria-disabled="true"],
+a.btn.btn-primary[aria-disabled="true"],
+.btn.btn-primary:disabled,
+.btn.btn-primary[aria-disabled="true"] {
+  background: var(--line);
+  color: var(--muted);
+  border-color: var(--line);
+  opacity: 1;
+  cursor: not-allowed;
+}
 
 .btn-row {
   display: flex;
@@ -808,6 +842,12 @@ div.next .n {
 }
 
 .checklist input { margin-top: 0.3rem; flex: none; }
+
+.prompt-result:focus,
+.prompt-result:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
 
 .prompt-out {
   white-space: pre-wrap;

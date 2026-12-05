@@ -98,6 +98,7 @@
         <textarea id="prompt-limits"></textarea>
         <label for="prompt-format">4. The kind of answer you want</label>
         <textarea id="prompt-format"></textarea>
+        <p>This builder puts your answers together. It doesn't grade them. The Check the Facts and Privacy Challenge stations are the ones that tell you right from wrong.</p>
         <p class="btn-row">
           <button type="button" class="btn" id="load-example">Load example</button>
           <button type="button" class="btn btn-primary" id="build-prompt">Build prompt</button>
@@ -105,8 +106,10 @@
           <button type="button" class="btn" id="reset-prompt">Reset</button>
         </p>
         <p id="prompt-feedback" class="form-status" role="status">Build a prompt first.</p>
-        <h4>My assembled prompt</h4>
-        <p id="prompt-output" class="prompt-out" tabindex="0">Your practice prompt will appear here.</p>
+        <div id="prompt-result" class="prompt-result" tabindex="-1" aria-live="polite">
+          <h4>My assembled prompt</h4>
+          <p id="prompt-output" class="prompt-out">Your practice prompt will appear here.</p>
+        </div>
       </section>
       <section class="station" id="station-facts" hidden>
         <h3>Check the Facts</h3>
