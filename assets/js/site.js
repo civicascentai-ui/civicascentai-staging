@@ -181,7 +181,7 @@
         })
         .catch(function () {
           status.dataset.state = "err";
-          status.textContent = "The form could not be sent just now. You can try again, or email civicascentai@gmail.com.";
+          status.textContent = "The form could not be sent just now. You can try again, or email info@civicascentai.com.";
         });
     });
   }
