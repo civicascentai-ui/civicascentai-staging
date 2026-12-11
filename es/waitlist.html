@@ -389,8 +389,11 @@
       var form = document.getElementById("waitlist-form");
       var status = document.getElementById("waitlist-status");
       if (!form || !status) return;
+      var sending = false;
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        // A second submit while the first is still being sent is ignored.
+        if (sending) return;
         // Same trap check as the English handler (shared helpers in assets/js/site.js).
         if (window.CAIForms && window.CAIForms.honeypotFilled(form)) {
           status.hidden = false;
@@ -406,6 +409,7 @@
         var endpoint = form.getAttribute("action");
         status.hidden = false;
         status.textContent = "Enviando…";
+        sending = true;
         fetch(endpoint, {
           method: "POST",
           headers: { "Accept": "application/json" },
@@ -414,11 +418,15 @@
           if (res.ok) {
             status.textContent = "Gracias. Tu mensaje ha sido enviado.";
             form.reset();
+            // GA4 lead event, only after Formspree answered OK (shared helper in site.js).
+            if (window.CAIForms && window.CAIForms.trackWaitlistLead) window.CAIForms.trackWaitlistLead("waitlist_es", "es");
           } else {
             status.textContent = "El formulario no se pudo enviar por ahora. Puedes intentarlo de nuevo o escribir a info@civicascentai.com.";
           }
         }).catch(function () {
           status.textContent = "El formulario no se pudo enviar por ahora. Puedes intentarlo de nuevo o escribir a info@civicascentai.com.";
+        }).then(function () {
+          sending = false;
         });
       });
     })();

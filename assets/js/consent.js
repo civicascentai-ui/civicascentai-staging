@@ -28,6 +28,9 @@
 
   var GA_ID = "G-W9V85T7HPK";
   var gaStarted = false;
+  // True only while analytics is allowed on this page view: set when the tag is
+  // loaded after an Accept (stored or just made), cleared on No thanks.
+  var analyticsAllowed = false;
 
   var banner = null;
   var acceptBtn = null;
@@ -43,6 +46,9 @@
 
   // Loads the Google tag once. Called only after an Accept (stored or just made).
   function loadAnalytics() {
+    // Called only after an Accept, so analytics is allowed from here on, even if
+    // the tag was already loaded earlier in this page view (Accept, No thanks, Accept).
+    analyticsAllowed = true;
     if (gaStarted) return;
     if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) { gaStarted = true; return; }
     gaStarted = true;
@@ -161,6 +167,7 @@
       loadAnalytics();
     } else {
       // Nothing is granted. If the tag was loaded in this page view (accepted earlier), switch it off again.
+      analyticsAllowed = false;
       if (gaStarted || previous === "accept") sendConsent("denied");
       clearAnalyticsCookies();
     }
@@ -176,6 +183,12 @@
       try { acceptBtn.focus(); } catch (e) { /* ignore */ }
     }
   }
+
+  // Read-only consent check for other site scripts (used by the waitlist lead event).
+  // Returns true only if the visitor accepted and has not said No thanks since.
+  window.CAIConsent = {
+    analyticsAllowed: function () { return analyticsAllowed === true; }
+  };
 
   function start() {
     build();

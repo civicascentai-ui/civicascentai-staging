@@ -165,14 +165,42 @@
     seat.value = String(Math.min(max, Math.max(min, n)));
   }
 
+  // GA4 lead event for the waitlist forms only. Called by a handler only after
+  // Formspree has answered OK. Sends nothing unless the visitor accepted
+  // analytics (consent.js) and the Google tag was actually loaded on this page.
+  // It never queues anything in dataLayer for later, never loads gtag itself,
+  // and never reads the form, so no form value can reach Google Analytics.
+  var leadSent = false;
+  function trackWaitlistLead(formId, language) {
+    try {
+      if (leadSent) return false;
+      if (formId !== "waitlist_en" && formId !== "waitlist_es") return false;
+      if (language !== "en" && language !== "es") return false;
+      var c = window.CAIConsent;
+      if (!c || typeof c.analyticsAllowed !== "function" || c.analyticsAllowed() !== true) return false;
+      if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return false;
+      if (typeof window.gtag !== "function") return false;
+      leadSent = true;
+      window.gtag("event", "generate_lead", { form_id: formId, language: language });
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   // Shared by the English forms (bindForm below) and the Spanish waitlist handler.
-  window.CAIForms = { honeypotFilled: honeypotFilled, clampSeatCount: clampSeatCount };
+  window.CAIForms = { honeypotFilled: honeypotFilled, clampSeatCount: clampSeatCount, trackWaitlistLead: trackWaitlistLead };
 
   function bindForm(form) {
     var status = form.querySelector("[data-form-status]");
+    var sending = false;
+    // Only the English waitlist form counts as a lead; the contact form never does.
+    var isWaitlist = /(^|\/)waitlist\.html$/.test(location.pathname) && !/(^|\/)es\/waitlist\.html$/.test(location.pathname);
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (!status) return;
+      // A second submit while the first is still being sent is ignored.
+      if (sending) return;
       if (honeypotFilled(form)) {
         status.dataset.state = "ok";
         status.textContent = "Thank you. Your message has been sent.";
@@ -189,6 +217,7 @@
       var data = new FormData(form);
       status.dataset.state = "";
       status.textContent = "Sending...";
+      sending = true;
       fetch(action, {
         method: "POST",
         body: data,
@@ -199,11 +228,13 @@
           status.dataset.state = "ok";
           status.textContent = "Thank you. Your message has been sent.";
           form.reset();
+          if (isWaitlist) trackWaitlistLead("waitlist_en", "en");
         })
         .catch(function () {
           status.dataset.state = "err";
           status.textContent = "The form could not be sent just now. You can try again, or email info@civicascentai.com.";
-        });
+        })
+        .then(function () { sending = false; });
     });
   }
 
