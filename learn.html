@@ -7,9 +7,21 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try {
+    if (localStorage.getItem('civicascent_analytics_choice') === 'accept') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'G-W9V85T7HPK');
 </script>
+<script src="assets/js/consent.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Free AI lessons in plain language, including Level 1, Clear Start, and the research guide.">
 <title>Learn | CivicAscent AI</title>

@@ -7,9 +7,21 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try {
+    if (localStorage.getItem('civicascent_analytics_choice') === 'accept') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'G-W9V85T7HPK');
 </script>
+<script src="assets/js/consent.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="How CivicAscent AI handles information on this website.">
 <title>Privacy | CivicAscent AI</title>
@@ -91,6 +103,10 @@
       <h2>When you contact us or sign up</h2>
       <p>If you email us, use the contact form, or sign up for the class waitlist, we will receive the information you choose to send, such as your email address and the question you asked. We use that information to reply and to follow up about our programs. We do not sell it.</p>
       <p>Please do not send passwords, bank details, or other sensitive account information by email.</p>
+      <h2>Analytics and cookies</h2>
+      <p>We use Google Analytics to count visits and see which pages people use, so we can improve our lessons. Google Analytics sets cookies in your browser and collects information such as the pages you visit, your general area, your device and browser type, and how you found our site. It does not give us your name or email address. Google handles this information under the <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a>. You can block these cookies in your browser settings or use the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer" target="_blank">Google Analytics opt-out add-on</a>.</p>
+      <p>Analytics cookies are only set if you tap Accept, and you can change your choice at any time.</p>
+      <p><button class="btn" type="button" data-consent-change>Change my cookie choice</button></p>
       <h2>Questions</h2>
       <p>For privacy questions, use the company email above, or visit <a href="contact.html">Contact</a>. You can also read <a href="about.html">About</a>, <a href="mission.html">Mission</a>, and <a href="programs.html">Programs</a>.</p>
     

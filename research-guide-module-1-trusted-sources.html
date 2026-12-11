@@ -8,9 +8,21 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try {
+    if (localStorage.getItem('civicascent_analytics_choice') === 'accept') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'G-W9V85T7HPK');
 </script>
+<script src="assets/js/consent.js" defer></script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Module 1 of Finding and Verifying Information Online: start with trusted sources." name="description"/>
 <title>Module 1: Start with Trusted Sources</title>

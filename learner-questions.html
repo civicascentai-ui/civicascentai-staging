@@ -7,9 +7,21 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try {
+    if (localStorage.getItem('civicascent_analytics_choice') === 'accept') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (e) {}
   gtag('js', new Date());
   gtag('config', 'G-W9V85T7HPK');
 </script>
+<script src="assets/js/consent.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Help choosing a starting point for free CivicAscent AI lessons and classes.">
 <title>Questions and answers | CivicAscent AI</title>
@@ -109,7 +121,7 @@
         <p>How to start:</p>
         <ol>
           <li>Register at <a href="https://www.workintexas.com/">WorkInTexas.com</a>.</li>
-          <li>Contact Workforce Solutions for Tarrant County — 1400 Circle Drive, Suite 100, Fort Worth, (817) 413-4000 — and ask for a WIOA eligibility appointment.</li>
+          <li>Contact Workforce Solutions for Tarrant County at <a href="https://workforcesolutions.net/" rel="noopener noreferrer" target="_blank">workforcesolutions.net</a> and ask for a WIOA eligibility appointment.</li>
           <li>Bring a photo ID, your Social Security card, and income records or layoff papers. Veterans, bring your DD-214.</li>
           <li>A counselor will help you pick an approved training program.</li>
         </ol>
