@@ -1,11 +1,13 @@
 (function () {
   "use strict";
 
-  // Analytics choice banner (Google Consent Mode v2, analytics only).
-  // The page's Google tag snippet sets every consent type to denied before the
-  // tag is configured and restores an earlier "accept" from localStorage. This
-  // file shows the choice banner, records the choice, and sends the update.
-  // First-party only: no cookie of our own, no extra third-party script.
+  // Analytics choice banner, option B: nothing is requested from Google until
+  // the visitor accepts. The page's inline snippet only sets every consent type
+  // to denied; it has no Google script. This file loads the Google tag
+  // (gtag.js) only when a stored "accept" exists or the visitor taps Accept,
+  // loads it once, then grants analytics_storage and configures G-W9V85T7HPK.
+  // It also shows the choice banner and records the choice.
+  // First-party only: no cookie of our own.
   var KEY = "civicascent_analytics_choice";
 
   var lang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
@@ -24,6 +26,9 @@
         decline: "No thanks"
       };
 
+  var GA_ID = "G-W9V85T7HPK";
+  var gaStarted = false;
+
   var banner = null;
   var acceptBtn = null;
   var opener = null;
@@ -34,6 +39,25 @@
 
   function saveChoice(value) {
     try { window.localStorage.setItem(KEY, value); } catch (e) { /* storage blocked: the choice still applies to this page */ }
+  }
+
+  // Loads the Google tag once. Called only after an Accept (stored or just made).
+  function loadAnalytics() {
+    if (gaStarted) return;
+    if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) { gaStarted = true; return; }
+    gaStarted = true;
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== "function") {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+    sendConsent("granted");
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    s.setAttribute("data-consent-ga", "");
+    document.head.appendChild(s);
   }
 
   function sendConsent(state) {
@@ -134,10 +158,10 @@
     var previous = readChoice();
     saveChoice(value);
     if (value === "accept") {
-      sendConsent("granted");
+      loadAnalytics();
     } else {
-      // Nothing is granted. If analytics had been accepted before, switch it off again.
-      if (previous === "accept") sendConsent("denied");
+      // Nothing is granted. If the tag was loaded in this page view (accepted earlier), switch it off again.
+      if (gaStarted || previous === "accept") sendConsent("denied");
       clearAnalyticsCookies();
     }
     hide();
@@ -155,6 +179,7 @@
 
   function start() {
     build();
+    if (readChoice() === "accept") loadAnalytics();
     if (!readChoice()) show(null);
     document.querySelectorAll("[data-consent-change]").forEach(function (btn) {
       btn.addEventListener("click", function () { show(btn); });
