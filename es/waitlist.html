@@ -341,11 +341,11 @@
         <form id="waitlist-form" action="https://formspree.io/f/mbgoqqoe" method="POST">
           <div class="form-field">
             <label for="first-name">Primer nombre</label>
-            <input type="text" id="first-name" name="first_name" autocomplete="given-name" required>
+            <input type="text" id="first-name" name="first_name" autocomplete="given-name" required maxlength="80">
           </div>
           <div class="form-field">
             <label for="email">Correo electrónico</label>
-            <input type="email" id="email" name="email" autocomplete="email" required>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="254">
           </div>
           <div class="form-field">
             <label for="seat_count">¿Para cuántas personas, incluyéndote, debemos guardar un lugar? (opcional)</label>
@@ -353,7 +353,7 @@
           </div>
           <div class="hp-field" aria-hidden="true">
             <label for="company">Empresa</label>
-            <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+            <input type="text" id="company" name="_gotcha" data-honeypot maxlength="100" tabindex="-1" autocomplete="off">
           </div>
           <button type="submit" class="btn btn-primary">Regístrate para la clase</button>
           <div id="waitlist-status" class="status-banner" role="status" aria-live="polite" hidden></div>
@@ -387,10 +387,18 @@
       if (!form || !status) return;
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        // Same trap check as the English handler (shared helpers in assets/js/site.js).
+        if (window.CAIForms && window.CAIForms.honeypotFilled(form)) {
+          status.hidden = false;
+          status.textContent = "Gracias. Tu mensaje ha sido enviado.";
+          form.reset();
+          return;
+        }
         if (!form.checkValidity()) {
           form.reportValidity();
           return;
         }
+        if (window.CAIForms) window.CAIForms.clampSeatCount(form);
         var endpoint = form.getAttribute("action");
         status.hidden = false;
         status.textContent = "Enviando…";

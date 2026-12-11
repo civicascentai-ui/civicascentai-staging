@@ -54,7 +54,8 @@
     var mount = document.querySelector("[data-class-join]");
     if (!mount) return;
     mount.replaceChildren();
-    var teams = (cfg && cfg.class && cfg.class.teams) || {};
+    // Join link, meeting ID and passcode are only rendered when a class is scheduled.
+    var teams = isScheduled(cfg) ? ((cfg && cfg.class && cfg.class.teams) || {}) : {};
     var url = String(teams.join_url || "").trim();
     if (url) {
       var p = document.createElement("p");

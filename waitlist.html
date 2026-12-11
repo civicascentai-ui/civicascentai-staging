@@ -85,12 +85,12 @@
       <p class="class-banner" data-class-banner>The next class date will appear here as soon as it is set. Sign up on the waitlist and we will email you the class link.</p>
       <form class="form-card" action="https://formspree.io/f/mbgoqqoe" method="post" data-cai-form>
         <label for="waitlist-first-name">First name</label>
-        <input id="waitlist-first-name" name="first_name" type="text" required autocomplete="given-name">
+        <input id="waitlist-first-name" name="first_name" type="text" required maxlength="80" autocomplete="given-name">
         <label for="waitlist-email">Email</label>
-        <input id="waitlist-email" name="email" type="email" required autocomplete="email">
+        <input id="waitlist-email" name="email" type="email" required maxlength="254" autocomplete="email">
         <label for="waitlist-seats">How many people, including you, should we save a seat for? (optional)</label>
         <input id="waitlist-seats" name="seat_count" type="number" min="1" max="99" inputmode="numeric">
-        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" data-honeypot tabindex="-1" autocomplete="off"></label></div>
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="_gotcha" data-honeypot maxlength="100" tabindex="-1" autocomplete="off"></label></div>
         <p class="btn-row"><button class="btn btn-primary" type="submit">Sign up for the class</button></p>
         <p class="form-status" data-form-status role="status"></p>
       </form>

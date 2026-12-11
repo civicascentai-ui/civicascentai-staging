@@ -148,6 +148,26 @@
     return !!(trap && String(trap.value || "").trim());
   }
 
+  // Seat count cap: keeps the value inside the field's own min/max even if the
+  // browser's validation was bypassed (the HTML limits alone are not enforced).
+  function clampSeatCount(form) {
+    var seat = form.querySelector('input[name="seat_count"]');
+    if (!seat || String(seat.value).trim() === "") return;
+    var min = parseInt(seat.getAttribute("min"), 10);
+    var max = parseInt(seat.getAttribute("max"), 10);
+    if (isNaN(min)) min = 1;
+    if (isNaN(max)) max = 99;
+    var n = Math.floor(Number(seat.value));
+    if (!isFinite(n)) {
+      seat.value = "";
+      return;
+    }
+    seat.value = String(Math.min(max, Math.max(min, n)));
+  }
+
+  // Shared by the English forms (bindForm below) and the Spanish waitlist handler.
+  window.CAIForms = { honeypotFilled: honeypotFilled, clampSeatCount: clampSeatCount };
+
   function bindForm(form) {
     var status = form.querySelector("[data-form-status]");
     form.addEventListener("submit", function (event) {
@@ -163,9 +183,10 @@
         form.reportValidity();
         return;
       }
+      clampSeatCount(form);
       var action = form.getAttribute("action");
+      // The trap field (_gotcha) is sent through to Formspree, which ignores any submission where it is filled in.
       var data = new FormData(form);
-      data.delete("company");
       status.dataset.state = "";
       status.textContent = "Sending...";
       fetch(action, {

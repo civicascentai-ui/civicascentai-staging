@@ -101,12 +101,12 @@
       <p>Use this form to write to us. The form sends your message straight to our team. Do not include passwords, bank details, or other sensitive account information.</p>
       <form class="form-card" action="https://formspree.io/f/xvkaddad" method="post" data-cai-form>
         <label for="contact-first-name">First name</label>
-        <input id="contact-first-name" name="first_name" type="text" required autocomplete="given-name">
+        <input id="contact-first-name" name="first_name" type="text" required maxlength="80" autocomplete="given-name">
         <label for="contact-email">Email</label>
-        <input id="contact-email" name="email" type="email" required autocomplete="email">
+        <input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email">
         <label for="contact-message">Message</label>
-        <textarea id="contact-message" name="message" required></textarea>
-        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" data-honeypot tabindex="-1" autocomplete="off"></label></div>
+        <textarea id="contact-message" name="message" required maxlength="5000"></textarea>
+        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="_gotcha" data-honeypot maxlength="100" tabindex="-1" autocomplete="off"></label></div>
         <p class="btn-row"><button class="btn btn-primary" type="submit">Send message</button></p>
         <p class="form-status" data-form-status role="status"></p>
       </form>
