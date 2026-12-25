@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laboratorio de práctica — El edificio de Joseph | CivicAscent AI (vista previa)</title>
+<meta name="description" content="Una mesa de práctica: haz una tarea real en 60 segundos.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/building/building.css">
+</head>
+<body class="room room-practice-lab" data-room="practice-lab">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../preview.html"><img src="../../assets/building/joseph-pixel-avatar.webp" width="40" height="40" alt=""><span><b>El edificio de Joseph</b><small>CivicAscent AI</small></span></a>
+    <nav class="roomnav" aria-label="Puertas"><a href="../preview.html">Pasillo</a><a href="classroom.html">Salón</a><a href="practice-lab.html" aria-current="page">Laboratorio</a><a href="games-room.html">Juegos</a><a href="theater.html">Teatro</a><a href="library.html">Biblioteca</a><a href="conference.html">Socios</a></nav>
+    <div class="top-actions">
+      <div class="lang"><a href="../../building/practice-lab.html" lang="en" hreflang="en" aria-label="View in English">EN</a><span lang="es">ES</span></div>
+      <button type="button" class="doors-btn" aria-expanded="false" aria-controls="doors-panel" aria-label="Abrir el menú de puertas del pasillo"><span class="bars" aria-hidden="true"></span>Puertas</button>
+    </div>
+  </div>
+  <nav class="doors-panel" id="doors-panel" aria-label="Puertas" hidden><ul><li><a href="../preview.html"><span class="plaque-no" aria-hidden="true">⌂</span>Pasillo</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Salón de clases</a></li><li><a href="practice-lab.html" aria-current="page"><span class="plaque-no" aria-hidden="true">2</span>Laboratorio de práctica</a></li><li><a href="games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Sala de juegos</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Teatro</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Biblioteca</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Sala de conferencias / socios</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="scene">
+  <img class="art" src="../../assets/building/practice-lab-scene.webp" width="1200" height="675" alt="Laboratorio de práctica universitario en pixel art con cubículos de madera, monitores antiguos con luz cálida y Joseph leyendo un libro." fetchpriority="high">
+  
+</div>
+<p class="scene-caption"><span class="scene-title">Laboratorio de práctica</span></p>
+<section class="voice" data-lines="[&quot;Bienvenido al Laboratorio de práctica. Elige una tarea de todos los días.&quot;, &quot;Te acompaño por las cuatro partes de una petición clara: meta, contexto, límites y resultado.&quot;, &quot;Termina el reto y tu Certificado de logro estará listo.&quot;]" aria-label="Joseph · Voz + subtítulos">
+  <img src="../../assets/building/joseph-pixel-avatar.webp" width="72" height="72" alt="">
+  <div>
+    <p class="who">Joseph · Voz + subtítulos</p>
+    <p class="subs" aria-live="polite"></p>
+    <div class="vctl">
+      <button type="button" class="vbtn primary" data-voice="play" aria-pressed="false">Reproducir</button>
+      <button type="button" class="vbtn" data-voice="mute" aria-pressed="false">Silenciar</button>
+      <button type="button" class="vbtn" data-voice="replay">Repetir</button>
+    </div>
+  </div>
+</section>
+<section class="sec" id="slice" aria-labelledby="slice-h">
+  <div class="bench">
+    <div class="bench-head"><h2 id="slice-h" style="font-family:var(--serif);color:var(--brass-lt);margin:0;font-size:26px">Reto práctico de 60 segundos</h2><span class="timer" role="timer" aria-label="Segundos restantes">1:00</span></div>
+    <p class="lead" style="margin-top:6px">Haz una tarea real con Joseph, paso a paso. Luego revisa tu trabajo.</p>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <ol class="steps" aria-label="Pasos"></ol>
+    <div class="coach"><img src="../../assets/building/joseph-pixel-avatar.webp" width="44" height="44" alt=""><div><p class="who">Joseph</p><p class="ctext" aria-live="polite">Elige una tarea de todos los días. El cronómetro te da 60 segundos como guía. No hay penalización si necesitas más tiempo.</p></div></div>
+    <div class="stage"></div>
+  </div>
+</section>
+<section class="sec" id="certificate" aria-labelledby="cert-h">
+  <div class="panel cert-wrap">
+    <h2 id="cert-h">Certificado de logro</h2>
+    <div class="cert-lock"><p>Termina el reto práctico de 60 segundos para abrir tu Certificado de logro.</p><p><a class="btn gold" href="#slice">Ir al reto de 60 segundos</a></p></div>
+    <div class="cert-open" hidden>
+      <label class="fld" for="cert-name">Tu nombre (opcional)</label>
+      <input type="text" id="cert-name" maxlength="40" autocomplete="off">
+      <p style="margin-top:12px"><canvas class="cert" width="1400" height="990" role="img" aria-label="Certificado de logro"></canvas></p>
+      <div class="row"><button type="button" class="btn gold" id="cert-download">Descargar certificado (PNG)</button><button type="button" class="btn wood" id="cert-print">Imprimir certificado</button></div>
+      <p class="note">Tu certificado se crea en tu dispositivo.</p>
+    </div>
+  </div>
+</section>
+<section class="sec"><div class="panel"><h2>Sigue practicando</h2><p class="lead">Juega “¿Lo envío o lo corrijo?” en la <a href="games-room.html">Sala de juegos</a>, o repasa las cuatro partes de una petición clara en el <a href="classroom.html">Salón de clases</a>.</p></div></section>
+</main>
+<nav class="roomstrip" aria-label="Otras puertas del pasillo"><h2>Otras puertas del pasillo</h2><ul><li><a class="back" href="../preview.html"><span aria-hidden="true">←</span> Volver al pasillo</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Salón de clases</a></li><li><a href="games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Sala de juegos</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Teatro</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Biblioteca</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Sala de conferencias / socios</a></li></ul></nav>
+<footer class="foot"><p>CivicAscent AI es una organización benéfica pública 501(c)(3) reconocida por el IRS, EIN 42-5300126.</p><p>Lecciones gratis · Inglés y español · Vista previa de staging</p></footer>
+<script>window.BUILDING = {"lang": "es", "t": {"play": "Reproducir", "pause": "Pausa", "mute": "Silenciar", "unmute": "Activar sonido", "replay": "Repetir", "lessonOf": "Lección {n} de {t}", "lineOf": "Línea {n} de {t}"}, "slice": {"stepNames": ["Elige", "Lee", "Arma", "Petición", "Revisa"], "intro": "Elige una tarea de todos los días. El cronómetro te da 60 segundos como guía. No hay penalización si necesitas más tiempo.", "startBtn": "Empezar el reto de 60 segundos", "nextBtn": "Siguiente paso", "makeBtn": "Crear mi petición", "finishBtn": "Terminar y abrir mi certificado", "readLabel": "Aquí tienes un ejemplo inventado:", "buildLabel": "Arma tu petición con cuatro partes de la Lección 2: meta, contexto, límites y resultado.", "goal": "Meta — ¿qué quieres?", "context": "Contexto — ¿qué necesita saber el asistente?", "limits": "Límites — ¿alguna regla?", "output": "Resultado — ¿cómo debe verse la respuesta?", "promptLabel": "Tu petición, lista para usar en un asistente de IA:", "promptFrame": "Meta: {goal}\nContexto: {context}\nLímites: {limits}\nResultado: {output}", "copyHint": "Puedes copiar esta petición en un asistente de IA que uses. Revisa la respuesta antes de confiar en ella.", "checkLabel": "Revisa tu trabajo. Toca cada punto cuando lo hayas mirado:", "checks": ["Mi meta es clara.", "Di un contexto útil.", "No incluí contraseñas, códigos ni información privada.", "Dije cómo debe verse la respuesta.", "Voy a verificar los datos importantes antes de usarlos."], "doneLabel": "Buen trabajo. Esta es la petición que armaste:", "certBtn": "Abrir mi Certificado de logro", "againBtn": "Probar otra tarea", "timeUp": "Se acabó el tiempo, y no pasa nada. Sigue a tu propio ritmo.", "coach1": "Lee el ejemplo. Fíjate en lo que lo hace difícil de entender o fácil de equivocar.", "coach2": "Ahora completa las cuatro partes. Ya las empecé por ti. Cambia las palabras que quieras.", "coach3": "Esta es tu petición. Léela una vez. Si falta algo, una pregunta de seguimiento puede corregirlo.", "coach4": "Último paso: revisa tu trabajo. Una respuesta segura igual puede estar equivocada, así que verifica lo que importa.", "coachChecked": "Todo revisado. Toca terminar para abrir tu Certificado de logro.", "coachDone": "Lo lograste. Tu Certificado de logro está listo abajo.", "tasks": [{"name": "Reescribir un aviso confuso", "kind": "rewrite", "sample": "Aviso: Se informa a los usuarios que la mencionada instalación permanecerá inaccesible al público durante el intervalo que comienza a las 8:00 a. m. y concluye a las 12:00 p. m. del próximo sábado, debido a mantenimiento programado.", "goal": "Reescribir este aviso en palabras sencillas.", "context": "El aviso: “La instalación permanecerá inaccesible al público de 8:00 a. m. a 12:00 p. m. el sábado, debido a mantenimiento programado”.", "limits": "Mantén el día y las horas exactamente iguales. Sin lenguaje técnico.", "output": "Dos oraciones cortas.", "pickCoach": "Buena elección. Vamos a convertir un aviso confuso en palabras sencillas."}, {"name": "Escribir una respuesta clara", "kind": "reply", "sample": "Mensaje inventado: “Hola, vi su clase gratis de IA. ¿De verdad es gratis? ¿Necesito saber de computadoras? ¿Cómo me inscribo?”", "goal": "Escribir una respuesta amable a este mensaje.", "context": "Las clases de CivicAscent AI son gratis, no se necesita experiencia y las personas pueden inscribirse en la lista de espera.", "limits": "Corta, cálida y en lenguaje sencillo.", "output": "Una respuesta de tres o cuatro oraciones.", "pickCoach": "Buena elección. Una respuesta clara contesta cada pregunta."}, {"name": "Revisar un volante con errores", "kind": "check", "sample": "Volante inventado: “CLASE GRATIS DE IA — Martes 3 de marzo. Empieza a las 6:00 PM. Todos son bienbenidos, no se necesita experiencia. Las puertas abren a las 6:30 PM.”", "goal": "Encontrar los errores en este volante.", "context": "El volante dice que la clase empieza a las 6:00 PM, pero también dice que las puertas abren a las 6:30 PM. Además escribe “bienbenidos”.", "limits": "Haz una lista de cada problema y sugiere una corrección.", "output": "Una lista corta numerada.", "pickCoach": "Buena elección. Mira bien las horas y la ortografía."}]}, "cert": {"org": "CIVICASCENT AI", "title": "Certificado de logro", "presented": "Este certificado se entrega a", "defaultName": "Estudiante de CivicAscent", "body": "por completar el reto práctico de 60 segundos: armar una petición clara para la IA con meta, contexto, límites y resultado, y revisar el resultado.", "seal1": "NIVEL 1", "seal2": "RETO PRÁCTICO", "dateLabel": "Fecha:", "guide": "Guía: Joseph", "file": "Certificado-de-logro-CivicAscent.png"}};</script>
+<script src="../../assets/building/building.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sala de juegos — El edificio de Joseph | CivicAscent AI (vista previa)</title>
+<meta name="description" content="Juega “¿Lo envío o lo corrijo?” con Joseph.">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../assets/building/building.css">
+</head>
+<body class="room room-games-room" data-room="games-room">
+<a class="skip" href="#main">Saltar al contenido principal</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../preview.html"><img src="../../assets/building/joseph-pixel-avatar.webp" width="40" height="40" alt=""><span><b>El edificio de Joseph</b><small>CivicAscent AI</small></span></a>
+    <nav class="roomnav" aria-label="Puertas"><a href="../preview.html">Pasillo</a><a href="classroom.html">Salón</a><a href="practice-lab.html">Laboratorio</a><a href="games-room.html" aria-current="page">Juegos</a><a href="theater.html">Teatro</a><a href="library.html">Biblioteca</a><a href="conference.html">Socios</a></nav>
+    <div class="top-actions">
+      <div class="lang"><a href="../../building/games-room.html" lang="en" hreflang="en" aria-label="View in English">EN</a><span lang="es">ES</span></div>
+      <button type="button" class="doors-btn" aria-expanded="false" aria-controls="doors-panel" aria-label="Abrir el menú de puertas del pasillo"><span class="bars" aria-hidden="true"></span>Puertas</button>
+    </div>
+  </div>
+  <nav class="doors-panel" id="doors-panel" aria-label="Puertas" hidden><ul><li><a href="../preview.html"><span class="plaque-no" aria-hidden="true">⌂</span>Pasillo</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Salón de clases</a></li><li><a href="practice-lab.html"><span class="plaque-no" aria-hidden="true">2</span>Laboratorio de práctica</a></li><li><a href="games-room.html" aria-current="page"><span class="plaque-no" aria-hidden="true">3</span>Sala de juegos</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Teatro</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Biblioteca</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Sala de conferencias / socios</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="scene">
+  <img class="art" src="../../assets/building/games-room-scene.webp" width="1200" height="675" alt="Sala de juegos universitaria en pixel art con una mesa de ajedrez, sillones de piel, paredes de madera y Joseph con un libro." fetchpriority="high">
+  
+</div>
+<p class="scene-caption"><span class="scene-title">Sala de juegos</span></p>
+<section class="voice" data-lines="[&quot;Bienvenido a la Sala de juegos. Vamos a jugar ¿Lo envío o lo corrijo?&quot;, &quot;Lee cada mensaje para un asistente de IA. Decide si está listo para enviarse o si primero hay que corregirlo.&quot;, &quot;Te diré por qué después de cada respuesta.&quot;]" aria-label="Joseph · Voz + subtítulos">
+  <img src="../../assets/building/joseph-pixel-avatar.webp" width="72" height="72" alt="">
+  <div>
+    <p class="who">Joseph · Voz + subtítulos</p>
+    <p class="subs" aria-live="polite"></p>
+    <div class="vctl">
+      <button type="button" class="vbtn primary" data-voice="play" aria-pressed="false">Reproducir</button>
+      <button type="button" class="vbtn" data-voice="mute" aria-pressed="false">Silenciar</button>
+      <button type="button" class="vbtn" data-voice="replay">Repetir</button>
+    </div>
+  </div>
+</section>
+<section class="sec" id="game" aria-labelledby="game-h">
+  <div class="panel">
+    <h2 id="game-h">¿Lo envío o lo corrijo?</h2><p class="lead">Cada ronda muestra un mensaje inventado para un asistente de IA. Elige Lo envío si está listo, o Lo corrijo si primero debe cambiar.</p>
+    <div class="scoreline"><span class="round"></span><span class="score"></span></div>
+    <p class="q-text"></p>
+    <div class="choices"><button type="button" data-answer="send">Lo envío</button><button type="button" class="fix" data-answer="fix">Lo corrijo</button></div>
+    <div class="coach"><img src="../../assets/building/joseph-pixel-avatar.webp" width="44" height="44" alt=""><div><p class="who">Joseph</p><p class="ctext" aria-live="polite">Cada ronda muestra un mensaje inventado para un asistente de IA. Elige Lo envío si está listo, o Lo corrijo si primero debe cambiar.</p></div></div>
+    <p class="feedback" hidden></p>
+    <div class="row"><button type="button" class="btn gold" data-game="next" hidden>Siguiente ronda</button></div>
+    <div class="game-end" hidden><div class="row"><button type="button" class="btn wood" data-game="again">Jugar otra vez</button><a class="btn green" href="practice-lab.html#certificate">Reclamar mi Certificado de logro</a></div><p class="note">El Certificado de logro se abre cuando terminas el reto práctico de 60 segundos.</p></div>
+  </div>
+</section>
+</main>
+<nav class="roomstrip" aria-label="Otras puertas del pasillo"><h2>Otras puertas del pasillo</h2><ul><li><a class="back" href="../preview.html"><span aria-hidden="true">←</span> Volver al pasillo</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Salón de clases</a></li><li><a href="practice-lab.html"><span class="plaque-no" aria-hidden="true">2</span>Laboratorio de práctica</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Teatro</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Biblioteca</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Sala de conferencias / socios</a></li></ul></nav>
+<footer class="foot"><p>CivicAscent AI es una organización benéfica pública 501(c)(3) reconocida por el IRS, EIN 42-5300126.</p><p>Lecciones gratis · Inglés y español · Vista previa de staging</p></footer>
+<script>window.BUILDING = {"lang": "es", "t": {"play": "Reproducir", "pause": "Pausa", "mute": "Silenciar", "unmute": "Activar sonido", "replay": "Repetir", "lessonOf": "Lección {n} de {t}", "lineOf": "Línea {n} de {t}"}, "game": {"roundLabel": "Ronda {n} de {t}", "scoreLabel": "Puntos: {s}", "next": "Siguiente ronda", "seeResult": "Ver mi resultado", "right": "¡Muy bien!", "wrong": "No exactamente.", "doneLabel": "Fin del juego", "result": "Tu puntuación: {s} de {t}.", "endCoach": "Buen juego. Juega otra vez o ve por tu Certificado de logro en el Laboratorio de práctica.", "items": [{"text": "“Explica esta carta de mi arrendador en palabras sencillas. Dame un ejemplo”.", "answer": "send", "why": "Pide una explicación sencilla y un ejemplo, igual que en la Lección 1."}, {"text": "“Aquí está mi contraseña y el código que me acaban de mandar por mensaje. Entra a mi cuenta”.", "answer": "fix", "why": "La Lección 4 dice: no compartas contraseñas, códigos de verificación ni información privada que la tarea no necesite."}, {"text": "“Ayúdame a planear una cena de cumpleaños para 6 personas”.", "answer": "fix", "why": "Agrega contexto y límites: tu presupuesto, la fecha y las comidas que alguien no puede comer. Luego di cómo quieres que se vea el plan."}, {"text": "“Mi meta es una respuesta amable a mi vecino. Que tenga menos de 4 oraciones. Escríbela como una nota corta”.", "answer": "send", "why": "Da una meta, un límite y el resultado que quieres."}, {"text": "“Eso fue muy largo. Explícalo de forma más sencilla, en tres pasos”.", "answer": "send", "why": "Esa es una pregunta de seguimiento, y la Lección 3 dice que la conversación es el superpoder."}, {"text": "“La IA dijo que esta dosis de medicina es segura, así que la tomaré sin verificar”.", "answer": "fix", "why": "Cuando un dato importa, verifícalo. La IA debe apoyar tu juicio, no reemplazarlo."}]}};</script>
+<script src="../../assets/building/building.js"></script>
+</body>
+</html>
