@@ -1,4 +1,4 @@
-/* Joseph's Building — staging only. $0 static JS. No network calls, no storage on any server. */
+/* Joseph's Building — staging only. $0 static vanilla JS. Zero network calls, zero paywalls, zero click certificates. */
 (function(){
   'use strict';
   var D = window.BUILDING || {};
@@ -61,7 +61,6 @@
           u.onend = function(){ setTimeout(advance, 350); };
           u.onerror = function(){ self.timer = setTimeout(advance, readMs); };
           synth.speak(u);
-          /* fallback if the browser never starts speech */
           setTimeout(function(){ if (my === self.token && !started && !synth.speaking) { self.timer = setTimeout(advance, readMs); } }, 1200);
           return;
         } catch(e){}
@@ -104,23 +103,59 @@
   /* coach helper: show text and speak it */
   function coach(el, text, speak){
     if (!el) return;
-    $('.ctext', el).textContent = text;
+    var ct = $('.ctext', el);
+    if (ct) ct.textContent = text;
     if (speak && synth) {
       try { synth.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = lang === 'es' ? 'es-US' : 'en-US'; var v = pickVoice(); if (v) u.voice = v; u.rate = 0.95; synth.speak(u); } catch(e){}
     }
   }
 
-  /* ---------- 60-second Do-It Slice ---------- */
+  /* ---------- Inline Flyer-vs-AI first tap + unaided second exercise ---------- */
+  $$('[data-flyer-check]').forEach(function(box){
+    var buttons = $$('.fc-btn', box);
+    var reveal = $('.fc-reveal', box);
+    var noscript = $('.fc-noscript-reveal', box);
+    if (noscript) noscript.hidden = true;
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var choice = btn.getAttribute('data-choice');
+        var answer = box.getAttribute('data-answer');
+        buttons.forEach(function(x){ x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
+        if (!reveal) return;
+        var badge = $('.verdict-badge', reveal);
+        var msg = $('.fc-msg', reveal);
+        var rule = $('.fc-rule', reveal);
+        var isChanged = answer === 'change';
+        var right = choice === answer;
+        if (badge) {
+          badge.className = 'verdict-badge ' + (isChanged ? 'changed' : 'match');
+          badge.textContent = isChanged
+            ? (lang === 'es' ? 'CAMBIÓ' : 'CHANGED')
+            : (lang === 'es' ? 'COINCIDE' : 'MATCH');
+        }
+        if (msg) {
+          msg.textContent = right ? (box.getAttribute('data-right') || '') : (box.getAttribute('data-wrong') || '');
+        }
+        if (rule) {
+          rule.textContent = box.getAttribute('data-rule') || '';
+        }
+        reveal.hidden = false;
+      });
+    });
+  });
+
+  /* ---------- 60-second Do-It Slice (no click certificates) ---------- */
   var bench = $('#slice');
-  if (bench) {
+  if (bench && D.slice) {
     var S = D.slice;
     var task = null, step = 0, left = 60, tick = null, running = false, finished = false;
     var timerEl = $('.timer', bench), prog = $('.progress span', bench), stepsEl = $('.steps', bench);
     var stage = $('.stage', bench), coachEl = $('.coach', bench);
     var stepNames = S.stepNames;
     function fmt(n){ return '0:' + (n < 10 ? '0' : '') + n; }
-    function setProgress(){ prog.style.width = Math.round((step / 5) * 100) + '%'; }
+    function setProgress(){ if (prog) prog.style.width = Math.round((step / 5) * 100) + '%'; }
     function renderSteps(){
+      if (!stepsEl) return;
       stepsEl.innerHTML = stepNames.map(function(n, i){
         var cls = (i + 1) < step ? 'done' : ((i + 1) === step ? 'now' : '');
         return '<li class="' + cls + '">' + esc(n) + '</li>';
@@ -130,8 +165,8 @@
       if (running || finished) return;
       running = true;
       tick = setInterval(function(){
-        if (left > 0) { left--; timerEl.textContent = fmt(left); }
-        if (left === 0) { clearInterval(tick); running = false; timerEl.setAttribute('data-done', '1'); if (!finished) coach(coachEl, S.timeUp, false); }
+        if (left > 0) { left--; if (timerEl) timerEl.textContent = fmt(left); }
+        if (left === 0) { clearInterval(tick); running = false; if (timerEl) timerEl.setAttribute('data-done', '1'); if (!finished) coach(coachEl, S.timeUp, false); }
       }, 1000);
     }
     function render(){
@@ -152,7 +187,6 @@
           '<label class="fld" for="f-output">' + esc(S.output) + '</label><input type="text" id="f-output" value="' + esc(task.output) + '">' +
           '<div class="row"><button type="button" class="btn gold" data-act="next">' + esc(S.makeBtn) + '</button></div>';
       } else if (step === 3) {
-        var p = S.promptFrame.replace('{goal}', $('#f-goal') ? window.__g : task.goal);
         h = '<p class="note">' + esc(S.promptLabel) + '</p><div class="paper" id="prompt-out">' + esc(window.__prompt || '') + '</div>' +
           '<p class="note" style="margin-top:10px">' + esc(S.copyHint) + '</p>' +
           '<div class="row"><button type="button" class="btn gold" data-act="next">' + esc(S.nextBtn) + '</button></div>';
@@ -161,8 +195,9 @@
           return '<li><label><input type="checkbox" data-check="' + i + '"><span>' + esc(c) + '</span></label></li>';
         }).join('') + '</ul><div class="row"><button type="button" class="btn gold" data-act="finish" disabled>' + esc(S.finishBtn) + '</button></div>';
       } else if (step === 5) {
-        h = '<p class="note">' + esc(S.doneLabel) + '</p><div class="paper">' + esc(window.__prompt || '') + '</div>' +
-          '<div class="row"><a class="btn green" href="#certificate" data-act="tocert">' + esc(S.certBtn) + '</a><button type="button" class="btn wood" data-act="again">' + esc(S.againBtn) + '</button></div>';
+        var copyLabel = lang === 'es' ? 'Copiar mi petición' : 'Copy my prompt';
+        h = '<p class="note">' + esc(S.doneLabel) + '</p><div class="paper" id="prompt-done">' + esc(window.__prompt || '') + '</div>' +
+          '<div class="row"><button type="button" class="btn green" data-act="copy">' + esc(copyLabel) + '</button><button type="button" class="btn wood" data-act="again">' + esc(S.againBtn) + '</button></div>';
       }
       stage.innerHTML = h;
     }
@@ -177,7 +212,7 @@
       if (b.hasAttribute('data-task')) {
         task = S.tasks[+b.getAttribute('data-task')];
         $$('[data-task]', bench).forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        $('[data-act=start]', bench).disabled = false;
+        var st = $('[data-act=start]', bench); if (st) st.disabled = false;
         coach(coachEl, task.pickCoach, true);
         return;
       }
@@ -190,95 +225,31 @@
       } else if (act === 'finish') {
         step = 5; finished = true; if (tick) clearInterval(tick); running = false; render(); setProgress();
         coach(coachEl, S.coachDone, true);
-        unlockCert();
+      } else if (act === 'copy') {
+        var txt = window.__prompt || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function(){
+            b.textContent = lang === 'es' ? 'Copiado' : 'Copied';
+          }).catch(function(){});
+        }
       } else if (act === 'again') {
-        step = 0; task = null; finished = false; left = 60; timerEl.textContent = fmt(left); if (tick) clearInterval(tick); running = false;
+        step = 0; task = null; finished = false; left = 60; if (timerEl) timerEl.textContent = fmt(left); if (tick) clearInterval(tick); running = false;
         window.__prompt = ''; render(); coach(coachEl, S.intro, false);
       }
     });
     bench.addEventListener('change', function(e){
       if (e.target.matches('[data-check]')) {
         var all = $$('[data-check]', bench), done = all.filter(function(x){ return x.checked; }).length;
-        $('[data-act=finish]', bench).disabled = done < all.length;
+        var fin = $('[data-act=finish]', bench); if (fin) fin.disabled = done < all.length;
         if (done === all.length) coach(coachEl, S.coachChecked, true);
       }
     });
     render();
   }
 
-  /* ---------- Win Certificate ---------- */
-  var cert = $('#certificate');
-  var unlocked = false;
-  try { unlocked = sessionStorage.getItem('jb_win') === '1'; } catch(e){}
-  function drawCert(){
-    var cv = $('canvas.cert', cert); if (!cv) return;
-    var ctx = cv.getContext('2d');
-    var W = cv.width = 1400, H = cv.height = 990;
-    var name = ($('#cert-name', cert) || {}).value || '';
-    name = name.trim();
-    var d = new Date();
-    var dateStr = d.toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-    var C = D.cert;
-    ctx.fillStyle = '#FBF6EA'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#111E17'; ctx.lineWidth = 18; ctx.strokeRect(34, 34, W - 68, H - 68);
-    ctx.strokeStyle = '#B85124'; ctx.lineWidth = 4; ctx.strokeRect(62, 62, W - 124, H - 124);
-    ctx.strokeStyle = '#C9A15B'; ctx.lineWidth = 2; ctx.strokeRect(76, 76, W - 152, H - 152);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#B85124'; ctx.font = '700 30px Georgia, serif'; ctx.fillText(C.org, W / 2, 170);
-    ctx.fillStyle = '#111E17'; ctx.font = '500 92px Georgia, serif'; ctx.fillText(C.title, W / 2, 300);
-    ctx.fillStyle = '#3a443d'; ctx.font = '34px Georgia, serif'; ctx.fillText(C.presented, W / 2, 390);
-    ctx.fillStyle = '#111E17'; ctx.font = 'italic 64px Georgia, serif'; ctx.fillText(name || C.defaultName, W / 2, 485);
-    ctx.strokeStyle = '#C9A15B'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 380, 515); ctx.lineTo(W / 2 + 380, 515); ctx.stroke();
-    ctx.fillStyle = '#2c3830'; ctx.font = '32px Georgia, serif';
-    wrapText(ctx, C.body, W / 2, 585, 1040, 44);
-    /* seal */
-    var sx = W / 2, sy = 800;
-    ctx.beginPath(); ctx.arc(sx, sy, 78, 0, Math.PI * 2); ctx.fillStyle = '#111E17'; ctx.fill();
-    ctx.beginPath(); ctx.arc(sx, sy, 66, 0, Math.PI * 2); ctx.strokeStyle = '#C9A15B'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = '#F1DCA4'; ctx.font = '700 24px Georgia, serif'; ctx.fillText(C.seal1, sx, sy - 6); ctx.font = '700 22px Georgia, serif'; ctx.fillText(C.seal2, sx, sy + 26);
-    ctx.fillStyle = '#3a443d'; ctx.font = '28px Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText(C.dateLabel + ' ' + dateStr, 130, 880);
-    ctx.textAlign = 'right'; ctx.fillText(C.guide, W - 130, 880);
-    cv.setAttribute('aria-label', C.title + ' — ' + (name || C.defaultName));
-  }
-  function wrapText(ctx, text, x, y, max, lh){
-    var words = text.split(' '), line = '', yy = y;
-    for (var i = 0; i < words.length; i++) {
-      var test = line + words[i] + ' ';
-      if (ctx.measureText(test).width > max && line) { ctx.fillText(line.trim(), x, yy); line = words[i] + ' '; yy += lh; }
-      else line = test;
-    }
-    ctx.fillText(line.trim(), x, yy);
-  }
-  function showCert(){
-    if (!cert) return;
-    $('.cert-lock', cert).hidden = true;
-    $('.cert-open', cert).hidden = false;
-    drawCert();
-  }
-  function unlockCert(){
-    unlocked = true;
-    try { sessionStorage.setItem('jb_win', '1'); } catch(e){}
-    showCert();
-  }
-  if (cert) {
-    if (unlocked) showCert();
-    var nm = $('#cert-name', cert); if (nm) nm.addEventListener('input', drawCert);
-    var dl = $('#cert-download', cert);
-    if (dl) dl.addEventListener('click', function(){
-      drawCert();
-      var cv = $('canvas.cert', cert);
-      var a = document.createElement('a');
-      a.download = D.cert.file;
-      a.href = cv.toDataURL('image/png');
-      document.body.appendChild(a); a.click(); a.remove();
-    });
-    var pr = $('#cert-print', cert);
-    if (pr) pr.addEventListener('click', function(){ drawCert(); window.print(); });
-  }
-
   /* ---------- Games Room ---------- */
   var game = $('#game');
-  if (game) {
+  if (game && D.game) {
     var G = D.game, qi = 0, score = 0, answered = false;
     var qEl = $('.q-text', game), fb = $('.feedback', game), ch = $('.choices', game), sc = $('.score', game), rd = $('.round', game), nx = $('[data-game=next]', game);
     function showQ(){
@@ -320,12 +291,12 @@
 
   /* ---------- Theater ---------- */
   var th = $('#theater');
-  if (th) {
+  if (th && D.lessons) {
     var L = D.lessons, li = 0;
     var audio = $('audio', th), sub = $('.subscreen', th), title = $('.lesson-title', th), nowEl = $('.now', th);
     var pp = $('[data-th=play]', th), rp = $('[data-th=replay]', th), pv = $('[data-th=prev]', th), nxb = $('[data-th=next]', th);
     var seek = $('.seek', th), cur = $('.t-cur', th), dur = $('.t-dur', th);
-    var sent = [], weights = [], speech = null, speechIdx = 0, speechPlaying = false, speechTimer = null, speechTok = 0;
+    var sent = [], weights = [], speechIdx = 0, speechPlaying = false, speechTimer = null, speechTok = 0;
     function tfmt(s){ s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
     function setSentences(){
       sent = splitSentences(L[li].transcript);
@@ -356,7 +327,6 @@
       pp.textContent = playing ? T.pause : T.play;
       pp.setAttribute('aria-pressed', playing ? 'true' : 'false');
     }
-    /* Spanish: device voice reads sentence by sentence */
     function stopSpeech(){ speechPlaying = false; speechTok++; if (speechTimer) clearTimeout(speechTimer); if (synth) { try { synth.cancel(); } catch(e){} } updatePlayLabel(); }
     function speakIdx(i){
       var my = ++speechTok;

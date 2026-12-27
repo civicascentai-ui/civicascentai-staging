@@ -23,12 +23,13 @@
   <nav class="doors-panel" id="doors-panel" aria-label="Puertas" hidden><ul><li><a href="../preview.html"><span class="plaque-no" aria-hidden="true">⌂</span>Pasillo</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Salón de clases</a></li><li><a href="practice-lab.html" aria-current="page"><span class="plaque-no" aria-hidden="true">2</span>Laboratorio de práctica</a></li><li><a href="games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Sala de juegos</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Teatro</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Biblioteca</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Sala de conferencias / socios</a></li></ul></nav>
 </header>
 <main id="main">
-<div class="scene">
+<div class="scene" data-cutout-slot="joseph-2d">
   <img class="art" src="../../assets/building/practice-lab-scene.webp" width="1200" height="675" alt="Laboratorio de práctica universitario en pixel art con cubículos de madera, monitores antiguos con luz cálida y Joseph leyendo un libro." fetchpriority="high">
   
+  <img class="joseph-cutout" alt="" hidden aria-hidden="true">
 </div>
 <p class="scene-caption"><span class="scene-title">Laboratorio de práctica</span></p>
-<section class="voice" data-lines="[&quot;Bienvenido al Laboratorio de práctica. Elige una tarea de todos los días.&quot;, &quot;Te acompaño por las cuatro partes de una petición clara: meta, contexto, límites y resultado.&quot;, &quot;Termina el reto y tu Certificado de logro estará listo.&quot;]" aria-label="Joseph · Voz + subtítulos">
+<section class="voice" data-lines="[&quot;Bienvenido al Laboratorio de práctica. Elige una tarea de todos los días.&quot;, &quot;Te acompaño por las cuatro partes de una petición clara: meta, contexto, límites y resultado.&quot;, &quot;Termina el reto para revisar y copiar tu petición lista.&quot;]" aria-label="Joseph · Voz + subtítulos">
   <img src="../../assets/building/joseph-pixel-avatar.webp" width="72" height="72" alt="">
   <div>
     <p class="who">Joseph · Voz + subtítulos</p>
@@ -37,6 +38,74 @@
       <button type="button" class="vbtn primary" data-voice="play" aria-pressed="false">Reproducir</button>
       <button type="button" class="vbtn" data-voice="mute" aria-pressed="false">Silenciar</button>
       <button type="button" class="vbtn" data-voice="replay">Repetir</button>
+    </div>
+  </div>
+</section>
+<section class="sec" id="flyer-preview" aria-labelledby="flyer-h">
+  <div class="flyer-check" data-flyer-check data-answer="change"
+       data-right="Buen ojo. Detectaste el cambio antes de que alguien recibiera la hora o el precio equivocados."
+       data-wrong="Vuelve a mirar el día, la hora y el costo. Compara siempre los borradores de IA palabra por palabra antes de enviar."
+       data-rule="Regla para corregir: Compara fechas, horas, lugares y precios línea por línea con tu fuente original.">
+    <p class="eyebrow-lt">Prueba una lección aquí · Sin registro</p>
+    <h2 id="flyer-h">Volante vs. recordatorio de IA: primera revisión</h2>
+    <p class="fc-lead">Imagina que le pediste a una IA convertir tu volante en un mensaje corto. ¿Lo enviarías así o lo cambiarías primero?</p>
+    <div class="flyer-grid">
+      <div class="flyer-sheet">
+        <span class="fs-label">Volante original</span>
+        <p class="fs-title">Introducción a la IA</p>
+        <p><strong>Viernes, 2:00 PM</strong> · Salón Este · <strong>Gratis</strong></p>
+      </div>
+      <div class="flyer-sheet ai">
+        <span class="fs-label">Borrador de IA</span>
+        <p class="fs-title">Recordatorio: Clase de IA</p>
+        <p><strong>Jueves, 3:00 PM</strong> · Salón Este · <strong>$15</strong></p>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="fc-btn send" data-choice="send" aria-pressed="false">Lo enviaría</button>
+      <button type="button" class="fc-btn change" data-choice="change" aria-pressed="false">Lo cambiaría</button>
+    </div>
+    <div class="fc-reveal" role="status" aria-live="polite" hidden>
+      <span class="verdict-badge changed">CAMBIÓ</span>
+      <p class="fc-msg"></p>
+      <p class="fc-rule"></p>
+    </div>
+    <details class="fc-noscript-reveal">
+      <summary>Ver la respuesta</summary>
+      <p><strong>CAMBIÓ:</strong> El borrador de IA cambió <strong>Viernes, 2:00 PM, Gratis</strong> por <strong>Jueves, 3:00 PM, $15</strong>. Compara siempre fechas, horas, lugares y precios con tu fuente original.</p>
+    </details>
+
+    <div class="second-exercise" data-flyer-check data-answer="send"
+         data-right="Buena decisión. Todos los datos clave — día, hora, salón y costo — coinciden con el aviso original."
+         data-wrong="Mira de nuevo: el día, la hora, el salón y el costo se mantuvieron exactos aquí. Revisar confirma cuándo es seguro enviar."
+         data-rule="Hábito de revisión: Incluso cuando nada cambió, una revisión de 5 segundos te da seguridad al enviar.">
+      <h3>Ahora prueba uno por tu cuenta</h3>
+      <p class="fc-lead">Sin pistas esta vez. Compara el aviso y el resumen de IA de abajo.</p>
+      <div class="flyer-grid">
+        <div class="flyer-sheet">
+          <span class="fs-label">Aviso original</span>
+          <p class="fs-title">Ayuda con tu currículum</p>
+          <p>Martes, 10:00 AM · Salón 204 · Sin costo</p>
+        </div>
+        <div class="flyer-sheet ai">
+          <span class="fs-label">Resumen de IA</span>
+          <p class="fs-title">Ayuda con tu currículum</p>
+          <p>Martes, 10:00 AM · Salón 204 · Gratis</p>
+        </div>
+      </div>
+      <div class="fc-actions">
+        <button type="button" class="fc-btn send" data-choice="send" aria-pressed="false">Lo enviaría</button>
+        <button type="button" class="fc-btn change" data-choice="change" aria-pressed="false">Lo cambiaría</button>
+      </div>
+      <div class="fc-reveal" role="status" aria-live="polite" hidden>
+        <span class="verdict-badge match">COINCIDE</span>
+        <p class="fc-msg"></p>
+        <p class="fc-rule"></p>
+      </div>
+      <details class="fc-noscript-reveal">
+        <summary>Ver la respuesta</summary>
+        <p><strong>COINCIDE:</strong> El día (martes), la hora (10:00 AM), el salón (Salón 204) y el costo (sin costo / gratis) coinciden con el aviso original.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -50,24 +119,11 @@
     <div class="stage"></div>
   </div>
 </section>
-<section class="sec" id="certificate" aria-labelledby="cert-h">
-  <div class="panel cert-wrap">
-    <h2 id="cert-h">Certificado de logro</h2>
-    <div class="cert-lock"><p>Termina el reto práctico de 60 segundos para abrir tu Certificado de logro.</p><p><a class="btn gold" href="#slice">Ir al reto de 60 segundos</a></p></div>
-    <div class="cert-open" hidden>
-      <label class="fld" for="cert-name">Tu nombre (opcional)</label>
-      <input type="text" id="cert-name" maxlength="40" autocomplete="off">
-      <p style="margin-top:12px"><canvas class="cert" width="1400" height="990" role="img" aria-label="Certificado de logro"></canvas></p>
-      <div class="row"><button type="button" class="btn gold" id="cert-download">Descargar certificado (PNG)</button><button type="button" class="btn wood" id="cert-print">Imprimir certificado</button></div>
-      <p class="note">Tu certificado se crea en tu dispositivo.</p>
-    </div>
-  </div>
-</section>
 <section class="sec"><div class="panel"><h2>Sigue practicando</h2><p class="lead">Juega “¿Lo envío o lo corrijo?” en la <a href="games-room.html">Sala de juegos</a>, o repasa las cuatro partes de una petición clara en el <a href="classroom.html">Salón de clases</a>.</p></div></section>
 </main>
 <nav class="roomstrip" aria-label="Otras puertas del pasillo"><h2>Otras puertas del pasillo</h2><ul><li><a class="back" href="../preview.html"><span aria-hidden="true">←</span> Volver al pasillo</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Salón de clases</a></li><li><a href="games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Sala de juegos</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Teatro</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Biblioteca</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Sala de conferencias / socios</a></li></ul></nav>
 <footer class="foot"><p>CivicAscent AI es una organización benéfica pública 501(c)(3) reconocida por el IRS, EIN 42-5300126.</p><p>Lecciones gratis · Inglés y español · Vista previa de staging</p></footer>
-<script>window.BUILDING = {"lang": "es", "t": {"play": "Reproducir", "pause": "Pausa", "mute": "Silenciar", "unmute": "Activar sonido", "replay": "Repetir", "lessonOf": "Lección {n} de {t}", "lineOf": "Línea {n} de {t}"}, "slice": {"stepNames": ["Elige", "Lee", "Arma", "Petición", "Revisa"], "intro": "Elige una tarea de todos los días. El cronómetro te da 60 segundos como guía. No hay penalización si necesitas más tiempo.", "startBtn": "Empezar el reto de 60 segundos", "nextBtn": "Siguiente paso", "makeBtn": "Crear mi petición", "finishBtn": "Terminar y abrir mi certificado", "readLabel": "Aquí tienes un ejemplo inventado:", "buildLabel": "Arma tu petición con cuatro partes de la Lección 2: meta, contexto, límites y resultado.", "goal": "Meta — ¿qué quieres?", "context": "Contexto — ¿qué necesita saber el asistente?", "limits": "Límites — ¿alguna regla?", "output": "Resultado — ¿cómo debe verse la respuesta?", "promptLabel": "Tu petición, lista para usar en un asistente de IA:", "promptFrame": "Meta: {goal}\nContexto: {context}\nLímites: {limits}\nResultado: {output}", "copyHint": "Puedes copiar esta petición en un asistente de IA que uses. Revisa la respuesta antes de confiar en ella.", "checkLabel": "Revisa tu trabajo. Toca cada punto cuando lo hayas mirado:", "checks": ["Mi meta es clara.", "Di un contexto útil.", "No incluí contraseñas, códigos ni información privada.", "Dije cómo debe verse la respuesta.", "Voy a verificar los datos importantes antes de usarlos."], "doneLabel": "Buen trabajo. Esta es la petición que armaste:", "certBtn": "Abrir mi Certificado de logro", "againBtn": "Probar otra tarea", "timeUp": "Se acabó el tiempo, y no pasa nada. Sigue a tu propio ritmo.", "coach1": "Lee el ejemplo. Fíjate en lo que lo hace difícil de entender o fácil de equivocar.", "coach2": "Ahora completa las cuatro partes. Ya las empecé por ti. Cambia las palabras que quieras.", "coach3": "Esta es tu petición. Léela una vez. Si falta algo, una pregunta de seguimiento puede corregirlo.", "coach4": "Último paso: revisa tu trabajo. Una respuesta segura igual puede estar equivocada, así que verifica lo que importa.", "coachChecked": "Todo revisado. Toca terminar para abrir tu Certificado de logro.", "coachDone": "Lo lograste. Tu Certificado de logro está listo abajo.", "tasks": [{"name": "Reescribir un aviso confuso", "kind": "rewrite", "sample": "Aviso: Se informa a los usuarios que la mencionada instalación permanecerá inaccesible al público durante el intervalo que comienza a las 8:00 a. m. y concluye a las 12:00 p. m. del próximo sábado, debido a mantenimiento programado.", "goal": "Reescribir este aviso en palabras sencillas.", "context": "El aviso: “La instalación permanecerá inaccesible al público de 8:00 a. m. a 12:00 p. m. el sábado, debido a mantenimiento programado”.", "limits": "Mantén el día y las horas exactamente iguales. Sin lenguaje técnico.", "output": "Dos oraciones cortas.", "pickCoach": "Buena elección. Vamos a convertir un aviso confuso en palabras sencillas."}, {"name": "Escribir una respuesta clara", "kind": "reply", "sample": "Mensaje inventado: “Hola, vi su clase gratis de IA. ¿De verdad es gratis? ¿Necesito saber de computadoras? ¿Cómo me inscribo?”", "goal": "Escribir una respuesta amable a este mensaje.", "context": "Las clases de CivicAscent AI son gratis, no se necesita experiencia y las personas pueden inscribirse en la lista de espera.", "limits": "Corta, cálida y en lenguaje sencillo.", "output": "Una respuesta de tres o cuatro oraciones.", "pickCoach": "Buena elección. Una respuesta clara contesta cada pregunta."}, {"name": "Revisar un volante con errores", "kind": "check", "sample": "Volante inventado: “CLASE GRATIS DE IA — Martes 3 de marzo. Empieza a las 6:00 PM. Todos son bienbenidos, no se necesita experiencia. Las puertas abren a las 6:30 PM.”", "goal": "Encontrar los errores en este volante.", "context": "El volante dice que la clase empieza a las 6:00 PM, pero también dice que las puertas abren a las 6:30 PM. Además escribe “bienbenidos”.", "limits": "Haz una lista de cada problema y sugiere una corrección.", "output": "Una lista corta numerada.", "pickCoach": "Buena elección. Mira bien las horas y la ortografía."}]}, "cert": {"org": "CIVICASCENT AI", "title": "Certificado de logro", "presented": "Este certificado se entrega a", "defaultName": "Estudiante de CivicAscent", "body": "por completar el reto práctico de 60 segundos: armar una petición clara para la IA con meta, contexto, límites y resultado, y revisar el resultado.", "seal1": "NIVEL 1", "seal2": "RETO PRÁCTICO", "dateLabel": "Fecha:", "guide": "Guía: Joseph", "file": "Certificado-de-logro-CivicAscent.png"}};</script>
+<script>window.BUILDING = {"lang": "es", "t": {"play": "Reproducir", "pause": "Pausa", "mute": "Silenciar", "unmute": "Activar sonido", "replay": "Repetir", "lessonOf": "Lección {n} de {t}", "lineOf": "Línea {n} de {t}"}, "slice": {"stepNames": ["Elige", "Lee", "Arma", "Petición", "Revisa"], "intro": "Elige una tarea de todos los días. El cronómetro te da 60 segundos como guía. No hay penalización si necesitas más tiempo.", "startBtn": "Empezar el reto de 60 segundos", "nextBtn": "Siguiente paso", "makeBtn": "Crear mi petición", "finishBtn": "Terminar y revisar mi petición", "readLabel": "Aquí tienes un ejemplo inventado:", "buildLabel": "Arma tu petición con cuatro partes de la Lección 2: meta, contexto, límites y resultado.", "goal": "Meta — ¿qué quieres?", "context": "Contexto — ¿qué necesita saber el asistente?", "limits": "Límites — ¿alguna regla?", "output": "Resultado — ¿cómo debe verse la respuesta?", "promptLabel": "Tu petición, lista para usar en un asistente de IA:", "promptFrame": "Meta: {goal}\nContexto: {context}\nLímites: {limits}\nResultado: {output}", "copyHint": "Puedes copiar esta petición en un asistente de IA que uses. Revisa la respuesta antes de confiar en ella.", "checkLabel": "Revisa tu trabajo. Toca cada punto cuando lo hayas mirado:", "checks": ["Mi meta es clara.", "Di un contexto útil.", "No incluí contraseñas, códigos ni información privada.", "Dije cómo debe verse la respuesta.", "Voy a verificar los datos importantes antes de usarlos."], "doneLabel": "Buen trabajo. Esta es la petición que armaste:", "againBtn": "Probar otra tarea", "timeUp": "Se acabó el tiempo, y no pasa nada. Sigue a tu propio ritmo.", "coach1": "Lee el ejemplo. Fíjate en lo que lo hace difícil de entender o fácil de equivocar.", "coach2": "Ahora completa las cuatro partes. Ya las empecé por ti. Cambia las palabras que quieras.", "coach3": "Esta es tu petición. Léela una vez. Si falta algo, una pregunta de seguimiento puede corregirlo.", "coach4": "Último paso: revisa tu trabajo. Una respuesta segura igual puede estar equivocada, así que verifica lo que importa.", "coachChecked": "Todo revisado. Toca terminar para revisar y copiar tu petición.", "coachDone": "Buen trabajo. Tu petición está lista para copiar y verificar antes de usarla.", "tasks": [{"name": "Reescribir un aviso confuso", "kind": "rewrite", "sample": "Aviso: Se informa a los usuarios que la mencionada instalación permanecerá inaccesible al público durante el intervalo que comienza a las 8:00 a. m. y concluye a las 12:00 p. m. del próximo sábado, debido a mantenimiento programado.", "goal": "Reescribir este aviso en palabras sencillas.", "context": "El aviso: “La instalación permanecerá inaccesible al público de 8:00 a. m. a 12:00 p. m. el sábado, debido a mantenimiento programado”.", "limits": "Mantén el día y las horas exactamente iguales. Sin lenguaje técnico.", "output": "Dos oraciones cortas.", "pickCoach": "Buena elección. Vamos a convertir un aviso confuso en palabras sencillas."}, {"name": "Escribir una respuesta clara", "kind": "reply", "sample": "Mensaje inventado: “Hola, vi su clase gratis de IA. ¿De verdad es gratis? ¿Necesito saber de computadoras? ¿Cómo me inscribo?”", "goal": "Escribir una respuesta amable a este mensaje.", "context": "Las clases de CivicAscent AI son gratis, no se necesita experiencia y las personas pueden inscribirse en la lista de espera.", "limits": "Corta, cálida y en lenguaje sencillo.", "output": "Una respuesta de tres o cuatro oraciones.", "pickCoach": "Buena elección. Una respuesta clara contesta cada pregunta."}, {"name": "Revisar un volante con errores", "kind": "check", "sample": "Volante inventado: “CLASE GRATIS DE IA — Martes 3 de marzo. Empieza a las 6:00 PM. Todos son bienbenidos, no se necesita experiencia. Las puertas abren a las 6:30 PM.”", "goal": "Encontrar los errores en este volante.", "context": "El volante dice que la clase empieza a las 6:00 PM, pero también dice que las puertas abren a las 6:30 PM. Además escribe “bienbenidos”.", "limits": "Haz una lista de cada problema y sugiere una corrección.", "output": "Una lista corta numerada.", "pickCoach": "Buena elección. Mira bien las horas y la ortografía."}]}};</script>
 <script src="../../assets/building/building.js"></script>
 </body>
 </html>

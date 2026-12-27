@@ -23,12 +23,13 @@
   <nav class="doors-panel" id="doors-panel" aria-label="Doors" hidden><ul><li><a href="../preview.html"><span class="plaque-no" aria-hidden="true">⌂</span>Hallway</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Classroom</a></li><li><a href="practice-lab.html" aria-current="page"><span class="plaque-no" aria-hidden="true">2</span>Practice Lab</a></li><li><a href="games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Games Room</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Theater</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Library</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Conference / Partner Room</a></li></ul></nav>
 </header>
 <main id="main">
-<div class="scene">
+<div class="scene" data-cutout-slot="joseph-2d">
   <img class="art" src="../assets/building/practice-lab-scene.webp" width="1200" height="675" alt="Pixel-art college practice lab with wooden study carrels, warm glowing computer monitors, and Joseph reading a book." fetchpriority="high">
   
+  <img class="joseph-cutout" alt="" hidden aria-hidden="true">
 </div>
 <p class="scene-caption"><span class="scene-title">Practice Lab</span></p>
-<section class="voice" data-lines="[&quot;Welcome to the Practice Lab. Pick one everyday task.&quot;, &quot;I&#x27;ll coach you through four parts of a clear request: goal, context, limits, and output.&quot;, &quot;Finish the slice and your Win Certificate is ready.&quot;]" aria-label="Joseph · Voice + subtitles">
+<section class="voice" data-lines="[&quot;Welcome to the Practice Lab. Pick one everyday task.&quot;, &quot;I&#x27;ll coach you through four parts of a clear request: goal, context, limits, and output.&quot;, &quot;Finish the slice to review and copy your finished prompt.&quot;]" aria-label="Joseph · Voice + subtitles">
   <img src="../assets/building/joseph-pixel-avatar.webp" width="72" height="72" alt="">
   <div>
     <p class="who">Joseph · Voice + subtitles</p>
@@ -37,6 +38,74 @@
       <button type="button" class="vbtn primary" data-voice="play" aria-pressed="false">Play</button>
       <button type="button" class="vbtn" data-voice="mute" aria-pressed="false">Mute</button>
       <button type="button" class="vbtn" data-voice="replay">Replay</button>
+    </div>
+  </div>
+</section>
+<section class="sec" id="flyer-preview" aria-labelledby="flyer-h">
+  <div class="flyer-check" data-flyer-check data-answer="change"
+       data-right="Good eye. You caught the mismatch before anyone got the wrong time or price."
+       data-wrong="Take a second look at the day, time, and cost. Always check AI rewrites word for word before sending."
+       data-rule="Fix rule: Compare dates, times, places, and prices line by line against your original source.">
+    <p class="eyebrow-lt">Try a lesson right here · No signup</p>
+    <h2 id="flyer-h">Flyer vs. AI reminder: first check</h2>
+    <p class="fc-lead">Suppose you asked an AI tool to turn your flyer into a short text reminder. Would you send it as written, or change it first?</p>
+    <div class="flyer-grid">
+      <div class="flyer-sheet">
+        <span class="fs-label">Original flyer</span>
+        <p class="fs-title">Neighborhood AI Intro</p>
+        <p><strong>Friday, 2 PM</strong> · East Hall · <strong>Free</strong></p>
+      </div>
+      <div class="flyer-sheet ai">
+        <span class="fs-label">AI reminder draft</span>
+        <p class="fs-title">Reminder: AI Class</p>
+        <p><strong>Thursday, 3 PM</strong> · East Hall · <strong>$15</strong></p>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="fc-btn send" data-choice="send" aria-pressed="false">I&#x27;d send it</button>
+      <button type="button" class="fc-btn change" data-choice="change" aria-pressed="false">I&#x27;d change it</button>
+    </div>
+    <div class="fc-reveal" role="status" aria-live="polite" hidden>
+      <span class="verdict-badge changed">CHANGED</span>
+      <p class="fc-msg"></p>
+      <p class="fc-rule"></p>
+    </div>
+    <details class="fc-noscript-reveal">
+      <summary>Show the answer</summary>
+      <p><strong>CHANGED:</strong> The AI draft changed <strong>Friday, 2 PM, Free</strong> into <strong>Thursday, 3 PM, $15</strong>. Always compare dates, times, places, and prices against your original source.</p>
+    </details>
+
+    <div class="second-exercise" data-flyer-check data-answer="send"
+         data-right="Right call. Every key fact — day, time, room, and cost — matches the original notice."
+         data-wrong="Look closer: the day, time, room, and cost all stayed exact here. Checking confirms when a draft is safe to send."
+         data-rule="Check habit: Even when nothing changed, a quick 5-second match check lets you send with confidence.">
+      <h3>Now try one on your own</h3>
+      <p class="fc-lead">No hints this time. Compare the notice and the AI summary below.</p>
+      <div class="flyer-grid">
+        <div class="flyer-sheet">
+          <span class="fs-label">Original notice</span>
+          <p class="fs-title">Resume Help Desk</p>
+          <p>Tuesday, 10 AM · Room 204 · No cost</p>
+        </div>
+        <div class="flyer-sheet ai">
+          <span class="fs-label">AI summary</span>
+          <p class="fs-title">Resume Help Desk</p>
+          <p>Tuesday, 10 AM · Room 204 · Free</p>
+        </div>
+      </div>
+      <div class="fc-actions">
+        <button type="button" class="fc-btn send" data-choice="send" aria-pressed="false">I&#x27;d send it</button>
+        <button type="button" class="fc-btn change" data-choice="change" aria-pressed="false">I&#x27;d change it</button>
+      </div>
+      <div class="fc-reveal" role="status" aria-live="polite" hidden>
+        <span class="verdict-badge match">MATCH</span>
+        <p class="fc-msg"></p>
+        <p class="fc-rule"></p>
+      </div>
+      <details class="fc-noscript-reveal">
+        <summary>Show the answer</summary>
+        <p><strong>MATCH:</strong> The day (Tuesday), time (10 AM), room (Room 204), and cost (no cost / free) match the original notice.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -50,24 +119,11 @@
     <div class="stage"></div>
   </div>
 </section>
-<section class="sec" id="certificate" aria-labelledby="cert-h">
-  <div class="panel cert-wrap">
-    <h2 id="cert-h">Win Certificate</h2>
-    <div class="cert-lock"><p>Finish the 60-second do-it slice to unlock your Win Certificate.</p><p><a class="btn gold" href="#slice">Go to the 60-second slice</a></p></div>
-    <div class="cert-open" hidden>
-      <label class="fld" for="cert-name">Your name (optional)</label>
-      <input type="text" id="cert-name" maxlength="40" autocomplete="off">
-      <p style="margin-top:12px"><canvas class="cert" width="1400" height="990" role="img" aria-label="Win Certificate"></canvas></p>
-      <div class="row"><button type="button" class="btn gold" id="cert-download">Download certificate (PNG)</button><button type="button" class="btn wood" id="cert-print">Print certificate</button></div>
-      <p class="note">Your certificate is made on your device.</p>
-    </div>
-  </div>
-</section>
 <section class="sec"><div class="panel"><h2>Keep practicing</h2><p class="lead">Play “Send It or Fix It” in the <a href="games-room.html">Games Room</a>, or review the four parts of a clear request in the <a href="classroom.html">Classroom</a>.</p></div></section>
 </main>
 <nav class="roomstrip" aria-label="Other doors in the hallway"><h2>Other doors in the hallway</h2><ul><li><a class="back" href="../preview.html"><span aria-hidden="true">←</span> Back to the Hallway</a></li><li><a href="classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Classroom</a></li><li><a href="games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Games Room</a></li><li><a href="theater.html"><span class="plaque-no" aria-hidden="true">4</span>Theater</a></li><li><a href="library.html"><span class="plaque-no" aria-hidden="true">5</span>Library</a></li><li><a href="conference.html"><span class="plaque-no" aria-hidden="true">6</span>Conference / Partner Room</a></li></ul></nav>
 <footer class="foot"><p>CivicAscent AI is an IRS-recognized 501(c)(3) public charity, EIN 42-5300126.</p><p>Free lessons · English and Spanish · Staging preview</p></footer>
-<script>window.BUILDING = {"lang": "en", "t": {"play": "Play", "pause": "Pause", "mute": "Mute", "unmute": "Unmute", "replay": "Replay", "lessonOf": "Lesson {n} of {t}", "lineOf": "Line {n} of {t}"}, "slice": {"stepNames": ["Pick", "Read", "Build", "Prompt", "Check"], "intro": "Pick one everyday task. The timer gives you 60 seconds as a guide. There is no penalty if you need more time.", "startBtn": "Start the 60-second slice", "nextBtn": "Next step", "makeBtn": "Make my prompt", "finishBtn": "Finish and unlock my certificate", "readLabel": "Here is a made-up example:", "buildLabel": "Build your request with four parts from Lesson 2: goal, context, limits, and output.", "goal": "Goal — what do you want?", "context": "Context — what does the assistant need to know?", "limits": "Limits — any rules?", "output": "Output — what should the answer look like?", "promptLabel": "Your prompt, ready to use in an AI assistant:", "promptFrame": "Goal: {goal}\nContext: {context}\nLimits: {limits}\nOutput: {output}", "copyHint": "You can copy this prompt into an AI assistant you use. Check the answer before you rely on it.", "checkLabel": "Check your work. Tap each one when you have looked:", "checks": ["My goal is clear.", "I gave useful context.", "I did not include passwords, codes, or private information.", "I said what the answer should look like.", "I will verify important facts before I use them."], "doneLabel": "Nice work. Here is the prompt you built:", "certBtn": "Open my Win Certificate", "againBtn": "Try another task", "timeUp": "Time is up, and that is fine. Keep going at your own pace.", "coach1": "Read the example. Notice what makes it hard to understand or easy to get wrong.", "coach2": "Now fill in the four parts. I already started them for you. Change any words you like.", "coach3": "This is your prompt. Read it once. If something is missing, a follow-up question can fix it.", "coach4": "Last step: check your work. A confident answer can still be wrong, so verify what matters.", "coachChecked": "All checked. Tap finish to unlock your Win Certificate.", "coachDone": "You did it. Your Win Certificate is ready below.", "tasks": [{"name": "Rewrite a confusing notice", "kind": "rewrite", "sample": "Notice: Patrons are hereby advised that the aforementioned facility shall be inaccessible to the public during the interval commencing at 8:00 a.m. and concluding at 12:00 p.m. on the forthcoming Saturday, owing to scheduled maintenance.", "goal": "Rewrite this notice in plain words.", "context": "The notice: “The facility shall be inaccessible to the public from 8:00 a.m. to 12:00 p.m. on Saturday, owing to scheduled maintenance.”", "limits": "Keep the day and times exactly the same. No jargon.", "output": "Two short sentences.", "pickCoach": "Good pick. Let's turn a confusing notice into plain words."}, {"name": "Draft a clear reply", "kind": "reply", "sample": "Made-up message: “Hi, I saw your free AI class. Is it really free? Do I need to know computers? How do I sign up?”", "goal": "Draft a friendly reply to this message.", "context": "CivicAscent AI classes are free, no experience is needed, and people can sign up on the waitlist.", "limits": "Short, warm, and plain language.", "output": "A reply of three or four sentences.", "pickCoach": "Good pick. A clear reply answers every question."}, {"name": "Check a flyer for mistakes", "kind": "check", "sample": "Made-up flyer: “FREE AI CLASS — Tuesday, March 3. Starts 6:00 PM. Everyone welcome, no experiance needed. Doors open at 6:30 PM.”", "goal": "Find the mistakes in this flyer.", "context": "The flyer says the class starts at 6:00 PM, but also says doors open at 6:30 PM. It also spells “experiance”.", "limits": "List each problem and suggest a fix.", "output": "A short numbered list.", "pickCoach": "Good pick. Look closely at the times and the spelling."}]}, "cert": {"org": "CIVICASCENT AI", "title": "Win Certificate", "presented": "This certificate is presented to", "defaultName": "A CivicAscent Learner", "body": "for completing the 60-Second Do-It Slice: building a clear AI request with a goal, context, limits, and output, and checking the result.", "seal1": "LEVEL 1", "seal2": "DO-IT SLICE", "dateLabel": "Date:", "guide": "Guide: Joseph", "file": "CivicAscent-Win-Certificate.png"}};</script>
+<script>window.BUILDING = {"lang": "en", "t": {"play": "Play", "pause": "Pause", "mute": "Mute", "unmute": "Unmute", "replay": "Replay", "lessonOf": "Lesson {n} of {t}", "lineOf": "Line {n} of {t}"}, "slice": {"stepNames": ["Pick", "Read", "Build", "Prompt", "Check"], "intro": "Pick one everyday task. The timer gives you 60 seconds as a guide. There is no penalty if you need more time.", "startBtn": "Start the 60-second slice", "nextBtn": "Next step", "makeBtn": "Make my prompt", "finishBtn": "Finish and review my prompt", "readLabel": "Here is a made-up example:", "buildLabel": "Build your request with four parts from Lesson 2: goal, context, limits, and output.", "goal": "Goal — what do you want?", "context": "Context — what does the assistant need to know?", "limits": "Limits — any rules?", "output": "Output — what should the answer look like?", "promptLabel": "Your prompt, ready to use in an AI assistant:", "promptFrame": "Goal: {goal}\nContext: {context}\nLimits: {limits}\nOutput: {output}", "copyHint": "You can copy this prompt into an AI assistant you use. Check the answer before you rely on it.", "checkLabel": "Check your work. Tap each one when you have looked:", "checks": ["My goal is clear.", "I gave useful context.", "I did not include passwords, codes, or private information.", "I said what the answer should look like.", "I will verify important facts before I use them."], "doneLabel": "Nice work. Here is the prompt you built:", "againBtn": "Try another task", "timeUp": "Time is up, and that is fine. Keep going at your own pace.", "coach1": "Read the example. Notice what makes it hard to understand or easy to get wrong.", "coach2": "Now fill in the four parts. I already started them for you. Change any words you like.", "coach3": "This is your prompt. Read it once. If something is missing, a follow-up question can fix it.", "coach4": "Last step: check your work. A confident answer can still be wrong, so verify what matters.", "coachChecked": "All checked. Tap finish to review and copy your prompt.", "coachDone": "Nice work. Your prompt is ready to copy and verify before you rely on it.", "tasks": [{"name": "Rewrite a confusing notice", "kind": "rewrite", "sample": "Notice: Patrons are hereby advised that the aforementioned facility shall be inaccessible to the public during the interval commencing at 8:00 a.m. and concluding at 12:00 p.m. on the forthcoming Saturday, owing to scheduled maintenance.", "goal": "Rewrite this notice in plain words.", "context": "The notice: “The facility shall be inaccessible to the public from 8:00 a.m. to 12:00 p.m. on Saturday, owing to scheduled maintenance.”", "limits": "Keep the day and times exactly the same. No jargon.", "output": "Two short sentences.", "pickCoach": "Good pick. Let's turn a confusing notice into plain words."}, {"name": "Draft a clear reply", "kind": "reply", "sample": "Made-up message: “Hi, I saw your free AI class. Is it really free? Do I need to know computers? How do I sign up?”", "goal": "Draft a friendly reply to this message.", "context": "CivicAscent AI classes are free, no experience is needed, and people can sign up on the waitlist.", "limits": "Short, warm, and plain language.", "output": "A reply of three or four sentences.", "pickCoach": "Good pick. A clear reply answers every question."}, {"name": "Check a flyer for mistakes", "kind": "check", "sample": "Made-up flyer: “FREE AI CLASS — Tuesday, March 3. Starts 6:00 PM. Everyone welcome, no experiance needed. Doors open at 6:30 PM.”", "goal": "Find the mistakes in this flyer.", "context": "The flyer says the class starts at 6:00 PM, but also says doors open at 6:30 PM. It also spells “experiance”.", "limits": "List each problem and suggest a fix.", "output": "A short numbered list.", "pickCoach": "Good pick. Look closely at the times and the spelling."}]}};</script>
 <script src="../assets/building/building.js"></script>
 </body>
 </html>

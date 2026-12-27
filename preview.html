@@ -23,7 +23,7 @@
   <nav class="doors-panel" id="doors-panel" aria-label="Doors" hidden><ul><li><a href="preview.html" aria-current="page"><span class="plaque-no" aria-hidden="true">⌂</span>Hallway</a></li><li><a href="building/classroom.html"><span class="plaque-no" aria-hidden="true">1</span>Classroom</a></li><li><a href="building/practice-lab.html"><span class="plaque-no" aria-hidden="true">2</span>Practice Lab</a></li><li><a href="building/games-room.html"><span class="plaque-no" aria-hidden="true">3</span>Games Room</a></li><li><a href="building/theater.html"><span class="plaque-no" aria-hidden="true">4</span>Theater</a></li><li><a href="building/library.html"><span class="plaque-no" aria-hidden="true">5</span>Library</a></li><li><a href="building/conference.html"><span class="plaque-no" aria-hidden="true">6</span>Conference / Partner Room</a></li></ul></nav>
 </header>
 <main id="main">
-<div class="scene">
+<div class="scene" data-cutout-slot="joseph-2d">
   <img class="art" src="assets/building/hallway-scene.webp" width="1200" height="675" alt="Pixel-art college library hallway with Joseph standing in the room, welcoming visitors beside wooden doors and arched bookshelves." fetchpriority="high">
   <a class="marker" style="left:11.5%;top:41%" href="building/classroom.html" aria-label="Classroom"><span class="pin" aria-hidden="true">1</span><span class="lbl" aria-hidden="true">Classroom</span></a>
 <a class="marker" style="left:25.5%;top:42%" href="building/practice-lab.html" aria-label="Practice Lab"><span class="pin" aria-hidden="true">2</span><span class="lbl" aria-hidden="true">Practice Lab</span></a>
@@ -32,6 +32,7 @@
 <a class="marker" style="left:11.5%;top:72%" href="building/library.html" aria-label="Library"><span class="pin" aria-hidden="true">5</span><span class="lbl" aria-hidden="true">Library</span></a>
 <a class="marker" style="left:93.5%;top:72%" href="building/conference.html" aria-label="Conference / Partner Room"><span class="pin" aria-hidden="true">6</span><span class="lbl" aria-hidden="true">Partners</span></a>
 
+  <img class="joseph-cutout" alt="" hidden aria-hidden="true">
 </div>
 <p class="scene-caption"><span class="scene-title">Joseph&#x27;s Building</span></p>
 <section class="voice" data-lines="[&quot;Welcome to Joseph&#x27;s Building. I&#x27;m Joseph, your guide.&quot;, &quot;Six doors open off this hallway, and every one of them is free.&quot;, &quot;Door one, the Classroom, is where we learn Level 1 together.&quot;, &quot;Door two, the Practice Lab, is a sixty-second do-it slice. You try one real task.&quot;, &quot;Door three, the Games Room, is a quick game called Send It or Fix It.&quot;, &quot;Door four, the Theater, plays the five Level 1 lessons with my voice and subtitles.&quot;, &quot;Door five, the Library, holds plain-language words and safe habits.&quot;, &quot;Door six, the Conference Room, is for partners and community organizations.&quot;, &quot;New here? Start with the Classroom. Take your time.&quot;]" aria-label="Joseph · Voice + subtitles">
@@ -44,6 +45,56 @@
       <button type="button" class="vbtn" data-voice="mute" aria-pressed="false">Mute</button>
       <button type="button" class="vbtn" data-voice="replay">Replay</button>
     </div>
+  </div>
+</section>
+<section class="goal-router-wrap" id="goal-router" aria-labelledby="router-h">
+  <div class="goal-router">
+    <p class="eyebrow-dk">Start by goal · Free · No signup</p>
+    <h2 id="router-h">Where do you want to start?</h2>
+    <p class="router-lead">Pick one everyday goal. Joseph opens the right room so you can try one practical step right away.</p>
+    <ul class="router-doors">
+      <li><a href="building/classroom.html#flyer-preview"><span class="rno">01</span><span><span class="rtitle">Spot mistakes in AI drafts</span><span class="rsub">Try the 30-second flyer-vs-AI check before you send a message.</span></span><span class="rgo" aria-hidden="true">→</span></a></li>
+      <li><a href="building/practice-lab.html#slice"><span class="rno">02</span><span><span class="rtitle">Write a clearer message or notice</span><span class="rsub">Build one 4-part prompt in the 60-Second Do-It Slice.</span></span><span class="rgo" aria-hidden="true">→</span></a></li>
+      <li><a href="building/games-room.html#game"><span class="rno">03</span><span><span class="rtitle">Practice safe habits</span><span class="rsub">Play Send It or Fix It with real-world privacy and fact checks.</span></span><span class="rgo" aria-hidden="true">→</span></a></li>
+      <li><a href="building/theater.html"><span class="rno">04</span><span><span class="rtitle">Watch and listen first</span><span class="rsub">Play five short Level 1 audio lessons with full subtitles.</span></span><span class="rgo" aria-hidden="true">→</span></a></li>
+      <li><a href="building/conference.html"><span class="rno">05</span><span><span class="rtitle">Bring free classes to your group</span><span class="rsub">Visit the Conference Room for libraries, nonprofits, and partners.</span></span><span class="rgo" aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="spine-wrap" id="spine" aria-labelledby="spine-h">
+  <div class="spine-box">
+    <p class="eyebrow-lt">3-stage learning spine</p>
+    <h2 id="spine-h">Simple path from first try to real life</h2>
+    <p class="spine-lead">No jargon, no account, and no paywall. Move down the three stages at your own pace.</p>
+    <ol class="spine-path">
+      <li class="spine-stage">
+        <span class="stage-tag">Stage 1</span>
+        <h3>Foundations &amp; Thinking</h3>
+        <p class="stage-sub">Understand what AI does well and why you always check facts that matter.</p>
+        <ol class="spine-rows">
+          <li><a href="building/classroom.html#lessons-h"><span class="sno">01</span><span><span class="stitle">Meet the assistant</span><span class="sdesc">Ask in plain language and verify key facts.</span></span><span class="sgo" aria-hidden="true">›</span></a></li>
+          <li><a href="building/classroom.html#flyer-preview"><span class="sno">02</span><span><span class="stitle">Spot what changed</span><span class="sdesc">Compare a real flyer with an AI draft.</span></span><span class="sgo" aria-hidden="true">›</span></a></li>
+        </ol>
+      </li>
+      <li class="spine-stage">
+        <span class="stage-tag">Stage 2</span>
+        <h3>Practice &amp; Build</h3>
+        <p class="stage-sub">Shape clear requests using Goal, Context, Limits, and Output.</p>
+        <ol class="spine-rows">
+          <li><a href="building/practice-lab.html#slice"><span class="sno">03</span><span><span class="stitle">60-Second Do-It Slice</span><span class="sdesc">Build one useful prompt step by step.</span></span><span class="sgo" aria-hidden="true">›</span></a></li>
+          <li><a href="building/games-room.html#game"><span class="sno">04</span><span><span class="stitle">Send It or Fix It</span><span class="sdesc">Six quick rounds on privacy and clarity.</span></span><span class="sgo" aria-hidden="true">›</span></a></li>
+        </ol>
+      </li>
+      <li class="spine-stage">
+        <span class="stage-tag">Stage 3</span>
+        <h3>Real-World &amp; Scale</h3>
+        <p class="stage-sub">Use safe habits every day and share free learning with your community.</p>
+        <ol class="spine-rows">
+          <li><a href="building/library.html"><span class="sno">05</span><span><span class="stitle">Plain-language Library</span><span class="sdesc">Keep safe habits and glossary terms handy.</span></span><span class="sgo" aria-hidden="true">›</span></a></li>
+          <li><a href="building/conference.html"><span class="sno">06</span><span><span class="stitle">Community &amp; Partners</span><span class="sdesc">Host or support free bilingual classes.</span></span><span class="sgo" aria-hidden="true">›</span></a></li>
+        </ol>
+      </li>
+    </ol>
   </div>
 </section>
 <section class="hall" aria-labelledby="dir-h"><h2 id="dir-h">Hallway directory</h2><p class="lead">Joseph is in the room. Choose a door on the wall, or use the directory.</p>

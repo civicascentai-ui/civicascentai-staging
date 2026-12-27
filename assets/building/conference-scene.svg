@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Sunlit architectural conference room with warm ivory walls, deep forest green paneling, walnut oval meeting table, and brushed copper pendant lighting">
+  <defs>
+    <!-- Soft sky & daylight gradients -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE8E2"/>
+      <stop offset="55%" stop-color="#EFF4EE"/>
+      <stop offset="100%" stop-color="#FAF6EC"/>
+    </linearGradient>
+    <linearGradient id="wallBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="68%" stop-color="#F1EADF"/>
+      <stop offset="100%" stop-color="#E8DEC9"/>
+    </linearGradient>
+    <linearGradient id="wallLeft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EFE7D8"/>
+      <stop offset="100%" stop-color="#F8F3EA"/>
+    </linearGradient>
+    <linearGradient id="wallRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EDE4D4"/>
+      <stop offset="100%" stop-color="#E0D5C2"/>
+    </linearGradient>
+    <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8E1D5"/>
+      <stop offset="100%" stop-color="#FBF8F2"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFD2BE"/>
+      <stop offset="45%" stop-color="#D4C2A8"/>
+      <stop offset="100%" stop-color="#BFA889"/>
+    </linearGradient>
+    <linearGradient id="forestPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#193025"/>
+      <stop offset="100%" stop-color="#111E17"/>
+    </linearGradient>
+    <linearGradient id="walnutTop" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#6B472E"/>
+      <stop offset="32%" stop-color="#865B3C"/>
+      <stop offset="56%" stop-color="#9A6B49"/>
+      <stop offset="100%" stop-color="#5E3D26"/>
+    </linearGradient>
+    <linearGradient id="walnutEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4B301E"/>
+      <stop offset="100%" stop-color="#2E1C10"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8F3C18"/>
+      <stop offset="35%" stop-color="#C96436"/>
+      <stop offset="65%" stop-color="#B85124"/>
+      <stop offset="100%" stop-color="#7D3313"/>
+    </linearGradient>
+    <linearGradient id="chairFabric" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#254234"/>
+      <stop offset="100%" stop-color="#14261D"/>
+    </linearGradient>
+    <linearGradient id="chairBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F5140"/>
+      <stop offset="100%" stop-color="#1B3227"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.22" cy="0.32" r="0.62">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.52"/>
+      <stop offset="55%" stop-color="#FAF4E6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FAF4E6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pendantGlow" cx="0.5" cy="0.20" r="0.36">
+      <stop offset="0%" stop-color="#F7C59B" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#E6A16B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#E6A16B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floorSun" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#FFFBF2" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#FFF8EB" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFF8EB" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="tableSheen" x1="0.1" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFF8EE" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#FFF8EE" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="rug" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECE4D5"/>
+      <stop offset="100%" stop-color="#DED3BE"/>
+    </linearGradient>
+    <!-- Clip paths so outdoor foliage stays crisply inside each window pane -->
+    <clipPath id="winClip1">
+      <polygon points="22,68 106,104 106,462 22,520"/>
+    </clipPath>
+    <clipPath id="winClip2">
+      <polygon points="122,110 184,134 184,412 122,452"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ceiling -->
+  <polygon points="0,0 1200,0 990,108 210,108" fill="url(#ceiling)"/>
+  <line x1="210" y1="108" x2="990" y2="108" stroke="#D9CEBA" stroke-width="2"/>
+
+  <!-- Left Wall (Windows looking onto quiet daylight garden) -->
+  <polygon points="0,0 210,108 210,432 0,580" fill="url(#wallLeft)"/>
+
+  <!-- Right Wall (Warm ivory architectural paneling) -->
+  <polygon points="990,108 1200,0 1200,580 990,432" fill="url(#wallRight)"/>
+  <polygon points="1012,165 1178,94 1178,430 1012,374" fill="none" stroke="#CEC0A9" stroke-width="1.5"/>
+  <polygon points="1028,176 1162,118 1162,412 1028,365" fill="#E8DFCE" fill-opacity="0.35" stroke="#D5C8B3" stroke-width="1"/>
+  <rect x="1090" y="218" width="12" height="54" rx="6" fill="url(#copper)"/>
+  <ellipse cx="1096" cy="215" rx="18" ry="26" fill="#F8D2AE" opacity="0.28"/>
+
+  <!-- Back Wall -->
+  <rect x="210" y="108" width="780" height="324" fill="url(#wallBack)"/>
+  <rect x="210" y="108" width="780" height="8" fill="#E6DCCB"/>
+  <rect x="210" y="420" width="780" height="12" fill="#D9CEB9"/>
+
+  <!-- Floor -->
+  <polygon points="0,580 210,432 990,432 1200,580 1200,675 0,675" fill="url(#floor)"/>
+  <g stroke="#C6B296" stroke-width="1" opacity="0.45">
+    <line x1="210" y1="432" x2="0" y2="580"/>
+    <line x1="308" y1="432" x2="105" y2="675"/>
+    <line x1="405" y1="432" x2="290" y2="675"/>
+    <line x1="502" y1="432" x2="475" y2="675"/>
+    <line x1="600" y1="432" x2="600" y2="675"/>
+    <line x1="698" y1="432" x2="725" y2="675"/>
+    <line x1="795" y1="432" x2="910" y2="675"/>
+    <line x1="892" y1="432" x2="1095" y2="675"/>
+    <line x1="990" y1="432" x2="1200" y2="580"/>
+    <line x1="145" y1="478" x2="1055" y2="478"/>
+    <line x1="72" y1="530" x2="1128" y2="530"/>
+    <line x1="0" y1="596" x2="1200" y2="596"/>
+  </g>
+
+  <!-- Large woven cream area rug under table -->
+  <polygon points="215,498 985,498 1098,642 102,642" fill="url(#rug)" stroke="#CBBDA6" stroke-width="2"/>
+  <polygon points="234,507 966,507 1070,632 130,632" fill="none" stroke="#BDB098" stroke-width="1" opacity="0.6"/>
+
+  <!-- Left Wall Tall Mullioned Windows (clipped cleanly!) -->
+  <polygon points="22,68 106,104 106,462 22,520" fill="url(#sky)"/>
+  <g clip-path="url(#winClip1)">
+    <ellipse cx="52" cy="300" rx="36" ry="90" fill="#B7CBBF" opacity="0.55"/>
+    <ellipse cx="86" cy="348" rx="32" ry="72" fill="#A1BAA9" opacity="0.48"/>
+  </g>
+  <polygon points="22,68 106,104 106,462 22,520" fill="none" stroke="#D0C3AE" stroke-width="3"/>
+  <rect x="22" y="210" width="84" height="5" fill="#D5C8B3"/>
+  <rect x="22" y="346" width="84" height="5" fill="#D5C8B3"/>
+  <line x1="64" y1="86" x2="64" y2="491" stroke="#D5C8B3" stroke-width="4"/>
+
+  <polygon points="122,110 184,134 184,412 122,452" fill="url(#sky)"/>
+  <g clip-path="url(#winClip2)">
+    <ellipse cx="148" cy="296" rx="26" ry="66" fill="#B7CBBF" opacity="0.55"/>
+    <ellipse cx="172" cy="332" rx="22" ry="52" fill="#A1BAA9" opacity="0.44"/>
+  </g>
+  <polygon points="122,110 184,134 184,412 122,452" fill="none" stroke="#D0C3AE" stroke-width="3"/>
+  <rect x="122" y="226" width="62" height="4" fill="#D5C8B3"/>
+  <rect x="122" y="338" width="62" height="4" fill="#D5C8B3"/>
+  <line x1="153" y1="122" x2="153" y2="432" stroke="#D5C8B3" stroke-width="3"/>
+
+  <!-- Sunlight shafts spilling onto floor -->
+  <polygon points="22,520 106,462 470,515 240,655" fill="url(#floorSun)"/>
+  <polygon points="122,452 184,412 560,468 380,520" fill="url(#floorSun)" opacity="0.65"/>
+
+  <!-- Back Wall: Deep Forest Green Feature Paneling -->
+  <rect x="330" y="138" width="540" height="282" rx="2" fill="url(#forestPanel)"/>
+  <g stroke="#223C2F" stroke-width="1.5" opacity="0.55">
+    <line x1="360" y1="138" x2="360" y2="420"/>
+    <line x1="390" y1="138" x2="390" y2="420"/>
+    <line x1="420" y1="138" x2="420" y2="420"/>
+    <line x1="450" y1="138" x2="450" y2="420"/>
+    <line x1="750" y1="138" x2="750" y2="420"/>
+    <line x1="780" y1="138" x2="780" y2="420"/>
+    <line x1="810" y1="138" x2="810" y2="420"/>
+    <line x1="840" y1="138" x2="840" y2="420"/>
+  </g>
+  <!-- Framed clean cream centerpiece panel (clear below pendant!) -->
+  <rect x="478" y="190" width="244" height="136" rx="3" fill="#FAF7F2" stroke="#B85124" stroke-width="2"/>
+  <rect x="492" y="204" width="216" height="108" fill="#F4EDE0" stroke="#E0D5C2" stroke-width="1"/>
+  <circle cx="566" cy="258" r="30" fill="#111E17" opacity="0.9"/>
+  <path d="M566 258 L612 224 L654 290 L566 290 Z" fill="#B85124" opacity="0.88"/>
+  <line x1="518" y1="290" x2="682" y2="290" stroke="#111E17" stroke-width="1.5" opacity="0.5"/>
+  <!-- Copper accent trim bar above feature wall -->
+  <rect x="330" y="138" width="540" height="3" fill="#B85124"/>
+
+  <!-- Left & Right minimalist bookshelves -->
+  <g fill="#E9E0D1" stroke="#D1C4AE" stroke-width="1.5">
+    <rect x="238" y="168" width="68" height="252"/>
+    <rect x="894" y="168" width="68" height="252"/>
+  </g>
+  <g stroke="#CBBCA5" stroke-width="2">
+    <line x1="238" y1="226" x2="306" y2="226"/>
+    <line x1="238" y1="286" x2="306" y2="286"/>
+    <line x1="238" y1="346" x2="306" y2="346"/>
+    <line x1="894" y1="226" x2="962" y2="226"/>
+    <line x1="894" y1="286" x2="962" y2="286"/>
+    <line x1="894" y1="346" x2="962" y2="346"/>
+  </g>
+  <g>
+    <rect x="246" y="192" width="10" height="33" rx="1" fill="#233C2F"/>
+    <rect x="258" y="198" width="8" height="27" rx="1" fill="#B85124" opacity="0.82"/>
+    <rect x="268" y="188" width="11" height="37" rx="1" fill="#5D4430"/>
+    <rect x="282" y="200" width="14" height="25" rx="1" fill="#D5C8B3"/>
+    <rect x="248" y="254" width="12" height="31" rx="1" fill="#6F5B48"/>
+    <rect x="262" y="248" width="9" height="37" rx="1" fill="#1D3327"/>
+    <ellipse cx="288" cy="274" rx="9" ry="11" fill="#F6F1E6" stroke="#CBBCA5" stroke-width="1"/>
+    <rect x="904" y="196" width="10" height="29" rx="1" fill="#1D3327"/>
+    <rect x="916" y="190" width="11" height="35" rx="1" fill="#6F5B48"/>
+    <rect x="929" y="200" width="9" height="25" rx="1" fill="#B85124" opacity="0.82"/>
+    <rect x="942" y="193" width="10" height="32" rx="1" fill="#2E4A3B"/>
+    <ellipse cx="916" cy="274" rx="9" ry="11" fill="#F6F1E6" stroke="#CBBCA5" stroke-width="1"/>
+    <rect x="932" y="252" width="11" height="33" rx="1" fill="#4E3826"/>
+    <rect x="945" y="258" width="9" height="27" rx="1" fill="#C9B89F"/>
+  </g>
+
+  <!-- Minimalist walnut credenza -->
+  <rect x="430" y="362" width="340" height="58" rx="2" fill="#5C3D27"/>
+  <rect x="424" y="356" width="352" height="8" rx="2" fill="#7A5236"/>
+  <line x1="543" y1="364" x2="543" y2="418" stroke="#3D2718" stroke-width="2"/>
+  <line x1="657" y1="364" x2="657" y2="418" stroke="#3D2718" stroke-width="2"/>
+  <rect x="530" y="388" width="7" height="2" rx="1" fill="#C9A15B"/>
+  <rect x="549" y="388" width="7" height="2" rx="1" fill="#C9A15B"/>
+  <rect x="644" y="388" width="7" height="2" rx="1" fill="#C9A15B"/>
+  <rect x="663" y="388" width="7" height="2" rx="1" fill="#C9A15B"/>
+  <ellipse cx="476" cy="342" rx="12" ry="14" fill="#FAF7F2" stroke="#D1C4AE" stroke-width="1"/>
+  <rect x="472" y="324" width="8" height="8" fill="#FAF7F2"/>
+  <path d="M476 324 Q465 305 454 300 M476 324 Q484 304 494 298" fill="none" stroke="#4D6654" stroke-width="2"/>
+  <ellipse cx="454" cy="298" rx="5" ry="3" fill="#5C7A63" transform="rotate(-20 454 298)"/>
+  <ellipse cx="494" cy="297" rx="5" ry="3" fill="#5C7A63" transform="rotate(20 494 297)"/>
+  <rect x="698" y="348" width="44" height="8" rx="1" fill="#FAF7F2" stroke="#CBBCA5" stroke-width="1"/>
+  <rect x="703" y="341" width="34" height="7" rx="1" fill="#1D3327"/>
+
+  <!-- Potted olive tree near sunlit left window -->
+  <ellipse cx="222" cy="462" rx="22" ry="6" fill="#000" opacity="0.10"/>
+  <path d="M204 416 L240 416 L234 460 L210 460 Z" fill="#EFE8DA" stroke="#CFC2AC" stroke-width="1.5"/>
+  <path d="M222 416 Q220 375 212 344 M222 384 Q238 358 248 338" fill="none" stroke="#5D4430" stroke-width="3.5" stroke-linecap="round"/>
+  <g fill="#3E5C48">
+    <ellipse cx="206" cy="336" rx="16" ry="9" transform="rotate(-22 206 336)"/>
+    <ellipse cx="228" cy="328" rx="18" ry="10" transform="rotate(14 228 328)"/>
+    <ellipse cx="248" cy="334" rx="15" ry="8" transform="rotate(28 248 334)"/>
+    <ellipse cx="198" cy="356" rx="14" ry="8" transform="rotate(-35 198 356)"/>
+    <ellipse cx="238" cy="354" rx="14" ry="8" transform="rotate(18 238 354)"/>
+    <ellipse cx="218" cy="348" rx="16" ry="9" transform="rotate(-8 218 348)"/>
+  </g>
+  <g fill="#5C7D66" opacity="0.72">
+    <ellipse cx="214" cy="324" rx="11" ry="6" transform="rotate(-12 214 324)"/>
+    <ellipse cx="240" cy="326" rx="10" ry="5" transform="rotate(22 240 326)"/>
+  </g>
+
+  <!-- Back-row chairs -->
+  <g id="back-chairs">
+    <rect x="404" y="424" width="66" height="58" rx="14" fill="url(#chairBack)" stroke="#0E1A14" stroke-width="1"/>
+    <rect x="412" y="432" width="50" height="44" rx="10" fill="url(#chairFabric)" opacity="0.6"/>
+    <rect x="504" y="420" width="66" height="60" rx="14" fill="url(#chairBack)" stroke="#0E1A14" stroke-width="1"/>
+    <rect x="512" y="428" width="50" height="44" rx="10" fill="url(#chairFabric)" opacity="0.6"/>
+    <rect x="630" y="420" width="66" height="60" rx="14" fill="url(#chairBack)" stroke="#0E1A14" stroke-width="1"/>
+    <rect x="638" y="428" width="50" height="44" rx="10" fill="url(#chairFabric)" opacity="0.6"/>
+    <rect x="730" y="424" width="66" height="58" rx="14" fill="url(#chairBack)" stroke="#0E1A14" stroke-width="1"/>
+    <rect x="738" y="432" width="50" height="44" rx="10" fill="url(#chairFabric)" opacity="0.6"/>
+  </g>
+
+  <!-- Table shadow & sculptural pedestal legs -->
+  <ellipse cx="600" cy="588" rx="285" ry="34" fill="#1A120A" opacity="0.16"/>
+  <rect x="424" y="510" width="44" height="74" rx="4" fill="#2A1B12"/>
+  <rect x="732" y="510" width="44" height="74" rx="4" fill="#2A1B12"/>
+  <ellipse cx="446" cy="584" rx="52" ry="9" fill="#1D120C"/>
+  <ellipse cx="754" cy="584" rx="52" ry="9" fill="#1D120C"/>
+
+  <!-- Oval walnut conference table -->
+  <ellipse cx="600" cy="500" rx="304" ry="52" fill="url(#walnutEdge)"/>
+  <ellipse cx="600" cy="492" rx="304" ry="50" fill="url(#walnutTop)"/>
+  <ellipse cx="600" cy="492" rx="304" ry="50" fill="url(#tableSheen)"/>
+  <ellipse cx="600" cy="492" rx="303" ry="49" fill="none" stroke="#C89E74" stroke-width="1" opacity="0.45"/>
+
+  <!-- Clean table objects -->
+  <g>
+    <ellipse cx="600" cy="486" rx="30" ry="7" fill="#FAF7F2" stroke="#D1C4AE" stroke-width="1"/>
+    <ellipse cx="600" cy="482" rx="26" ry="4" fill="#E8DFCE"/>
+    <polygon points="416,494 470,490 482,506 424,512" fill="#FAF7F2" stroke="#CFC2AC" stroke-width="1"/>
+    <line x1="486" y1="504" x2="496" y2="492" stroke="#B85124" stroke-width="2" stroke-linecap="round"/>
+    <polygon points="718,490 772,494 762,512 706,506" fill="#FAF7F2" stroke="#CFC2AC" stroke-width="1"/>
+    <rect x="526" y="476" width="12" height="16" rx="2" fill="#E6EFEA" fill-opacity="0.72" stroke="#B8C9BF" stroke-width="1"/>
+    <rect x="664" y="476" width="12" height="16" rx="2" fill="#E6EFEA" fill-opacity="0.72" stroke="#B8C9BF" stroke-width="1"/>
+  </g>
+
+  <!-- Left & Right end chairs -->
+  <g>
+    <path d="M248 482 C248 456 290 456 296 480 L306 520 L254 520 Z" fill="url(#chairBack)"/>
+    <line x1="262" y1="520" x2="254" y2="578" stroke="#3D291A" stroke-width="5" stroke-linecap="round"/>
+    <line x1="296" y1="520" x2="304" y2="578" stroke="#3D291A" stroke-width="5" stroke-linecap="round"/>
+    <path d="M952 482 C952 456 910 456 904 480 L894 520 L946 520 Z" fill="url(#chairBack)"/>
+    <line x1="938" y1="520" x2="946" y2="578" stroke="#3D291A" stroke-width="5" stroke-linecap="round"/>
+    <line x1="904" y1="520" x2="896" y2="578" stroke="#3D291A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foreground sculpted conference chairs -->
+  <g>
+    <ellipse cx="456" cy="596" rx="34" ry="7" fill="#000" opacity="0.14"/>
+    <line x1="432" y1="556" x2="424" y2="594" stroke="#332115" stroke-width="5" stroke-linecap="round"/>
+    <line x1="480" y1="556" x2="488" y2="594" stroke="#332115" stroke-width="5" stroke-linecap="round"/>
+    <rect x="418" y="510" width="76" height="48" rx="14" fill="url(#chairFabric)" stroke="#0E1A14" stroke-width="1"/>
+    <path d="M424 520 Q456 512 488 520" fill="none" stroke="#395E4B" stroke-width="1.5" opacity="0.7"/>
+    <ellipse cx="600" cy="602" rx="36" ry="7" fill="#000" opacity="0.14"/>
+    <line x1="576" y1="560" x2="568" y2="600" stroke="#332115" stroke-width="5" stroke-linecap="round"/>
+    <line x1="624" y1="560" x2="632" y2="600" stroke="#332115" stroke-width="5" stroke-linecap="round"/>
+    <rect x="560" y="514" width="80" height="50" rx="14" fill="url(#chairFabric)" stroke="#0E1A14" stroke-width="1"/>
+    <path d="M566 524 Q600 516 634 524" fill="none" stroke="#395E4B" stroke-width="1.5" opacity="0.7"/>
+    <ellipse cx="744" cy="596" rx="34" ry="7" fill="#000" opacity="0.14"/>
+    <line x1="720" y1="556" x2="712" y2="594" stroke="#332115" stroke-width="5" stroke-linecap="round"/>
+    <line x1="768" y1="556" x2="776" y2="594" stroke="#332115" stroke-width="5" stroke-linecap="round"/>
+    <rect x="706" y="510" width="76" height="48" rx="14" fill="url(#chairFabric)" stroke="#0E1A14" stroke-width="1"/>
+    <path d="M712 520 Q744 512 776 520" fill="none" stroke="#395E4B" stroke-width="1.5" opacity="0.7"/>
+  </g>
+
+  <!-- Brushed copper linear pendant chandelier (raised cleanly above framed art!) -->
+  <g>
+    <line x1="484" y1="0" x2="484" y2="112" stroke="#5A4535" stroke-width="2"/>
+    <line x1="716" y1="0" x2="716" y2="112" stroke="#5A4535" stroke-width="2"/>
+    <ellipse cx="600" cy="140" rx="220" ry="88" fill="url(#pendantGlow)"/>
+    <rect x="444" y="110" width="312" height="10" rx="5" fill="url(#copper)"/>
+    <circle cx="508" cy="132" r="14" fill="#FFF8EC" stroke="#B85124" stroke-width="2"/>
+    <circle cx="600" cy="132" r="16" fill="#FFF8EC" stroke="#B85124" stroke-width="2"/>
+    <circle cx="692" cy="132" r="14" fill="#FFF8EC" stroke="#B85124" stroke-width="2"/>
+  </g>
+
+  <!-- Overall soft natural daylight wash -->
+  <rect x="0" y="0" width="1200" height="675" fill="url(#sunGlow)" pointer-events="none"/>
+</svg>

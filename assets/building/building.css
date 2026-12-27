@@ -1,5 +1,12 @@
-/* Joseph's Building — staging only. Pixel-art college library rooms + clean premium conference room. */
+/* Joseph's Building — staging only ($0 static CSS).
+ * Palette: warm ivory #FAF7F2, deep forest #111E17, single copper accent #B85124 (light) / #E07A4B (dark).
+ * Includes: non-overlapping EN/ES top bar (390px & >=1100px), cutout-over-room hooks,
+ * 3-stage vertical learning spine, #111E17 goal-routing panel, inline flyer-vs-AI player,
+ * and clean zero-pixel executive Conference Room framing. Zero click certificates. */
 :root{
+  --ivory:#FAF7F2; --ivory-2:#EFE8DC;
+  --forest:#111E17; --forest-2:#192B21; --forest-3:#22382C;
+  --copper:#B85124; --copper-dk:#E07A4B;
   --wood-900:#1d110a; --wood-800:#2a1a10; --wood-700:#3d2616; --wood-600:#55351d;
   --brass:#c9a15b; --brass-lt:#ecd39a; --brass-dk:#8a6a2f;
   --cream:#f8f0df; --cream-2:#efe2c8; --ink:#241609;
@@ -10,8 +17,8 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--cream);background:var(--wood-900);
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;overflow-x:clip;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--cream);background:var(--wood-900);
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 46px),linear-gradient(#241509,#1a0f08);}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--brass-lt)}
@@ -21,55 +28,109 @@ button{font:inherit}
 .skip:focus{left:8px;top:8px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- top bar ---------- */
+/* ---------- top bar (non-overlapping EN/ES at 390px and >=1100px) ---------- */
 .top{position:sticky;top:0;z-index:50;background:linear-gradient(#2e1c10,#22140b);border-bottom:3px solid var(--brass-dk);box-shadow:0 2px 0 #0d0704}
-.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:60px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream);min-width:0}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:60px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--cream);flex:0 0 auto;min-width:0}
 .brand img{width:40px;height:40px;border-radius:6px;border:2px solid var(--brass);image-rendering:auto;flex:none}
 .brand b{display:block;font-family:var(--serif);font-size:17px;line-height:1.1;white-space:nowrap}
 .brand small{display:block;font-size:12px;color:var(--brass-lt);letter-spacing:.04em;white-space:nowrap}
-.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.lang{display:inline-flex;align-items:stretch;border:2px solid var(--brass);border-radius:6px;overflow:hidden}
-.lang a,.lang span{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;font-weight:700;font-size:15px;text-decoration:none;min-width:44px;text-align:center}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.lang{display:inline-flex;align-items:stretch;border:2px solid var(--brass);border-radius:6px;overflow:hidden;flex:0 0 auto}
+.lang a,.lang span{display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;font-weight:700;font-size:14px;text-decoration:none;min-width:40px;min-height:40px;text-align:center}
 .lang span{background:var(--brass);color:var(--ink)}
 .lang a{color:var(--brass-lt);background:transparent}
-.doors-btn{display:inline-flex;align-items:center;gap:6px;background:var(--wood-700);color:var(--cream);border:2px solid var(--brass);border-radius:6px;padding:7px 11px;font-weight:700;cursor:pointer;min-height:44px}
-.doors-btn .bars{display:inline-block;width:16px;height:12px;border-top:2px solid var(--brass-lt);border-bottom:2px solid var(--brass-lt);background:linear-gradient(var(--brass-lt),var(--brass-lt)) center/100% 2px no-repeat}
+.doors-btn{display:inline-flex;align-items:center;gap:6px;background:var(--wood-700);color:var(--cream);border:2px solid var(--brass);border-radius:6px;padding:7px 10px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;white-space:nowrap;flex:0 0 auto}
+.doors-btn .bars{display:inline-block;width:15px;height:11px;border-top:2px solid var(--brass-lt);border-bottom:2px solid var(--brass-lt);background:linear-gradient(var(--brass-lt),var(--brass-lt)) center/100% 2px no-repeat}
 .roomnav{display:none}
 .doors-panel{background:#22140b;border-top:1px solid var(--brass-dk)}
 .doors-panel[hidden]{display:none}
-.doors-panel ul{list-style:none;margin:0;padding:8px 12px 12px;max-width:1180px;margin:0 auto}
+.doors-panel ul{list-style:none;margin:0 auto;padding:8px 12px 12px;max-width:1180px}
 .doors-panel li a{display:flex;align-items:center;gap:10px;padding:11px 12px;margin:4px 0;text-decoration:none;color:var(--cream);background:linear-gradient(#4a2e19,#38220f);border:2px solid var(--brass-dk);border-radius:4px;font-weight:600;min-height:48px}
 .doors-panel li a[aria-current=page]{border-color:var(--brass-lt);box-shadow:inset 0 0 0 1px var(--brass-lt)}
 .plaque-no{flex:none;width:28px;height:22px;border-radius:3px;background:linear-gradient(#ecd39a,#b8903f);color:#2a1a10;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #6e5220}
 
-/* ---------- scene ---------- */
+@media (max-width:430px){
+  .top-in{gap:6px;padding:7px 8px;min-height:56px}
+  .brand{gap:6px}
+  .brand img,.premium .brand .mono{width:34px;height:34px;font-size:13px}
+  .brand b{font-size:14.5px}
+  .brand small{font-size:11px}
+  .top-actions{gap:5px}
+  .lang a,.lang span{padding:5px 7px;min-width:34px;min-height:38px;font-size:13px}
+  .doors-btn{padding:6px 8px;font-size:13.5px;min-height:40px;gap:5px}
+  .doors-btn .bars{width:13px;height:10px}
+}
+
+/* ---------- scene & cutout-over-room styling hooks ---------- */
 main{display:block}
-.scene{position:relative;max-width:1180px;margin:0 auto;background:#120a05}
+.scene{position:relative;max-width:1180px;margin:0 auto;background:#120a05;overflow:hidden}
 .scene img.art{width:100%;aspect-ratio:16/9;object-fit:cover}
-.scene-caption{max-width:1180px;margin:0 auto;padding:10px 12px 0;display:flex}
+/* Opt-in hook when a transparent 2D Joseph cutout is dropped over a room backdrop */
+.scene.has-cutout img.art{filter:blur(2px) brightness(.88);transform:scale(1.03)}
+.joseph-cutout{position:absolute;bottom:0;right:4%;height:88%;max-height:520px;width:auto;pointer-events:none;z-index:2;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45))}
+.joseph-cutout[hidden]{display:none}
+.stage-cutout{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.stage-cutout:empty{display:none}
+.scene-caption{max-width:1180px;margin:0 auto;padding:10px 12px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .scene-title{display:inline-block;margin:0;padding:6px 12px;font-family:var(--serif);font-weight:700;font-size:18px;color:#2a1a10;
-  background:linear-gradient(#f1dca4,#c9a15b 55%,#a8833c);border:2px solid #6e5220;border-radius:4px;box-shadow:0 2px 0 #3a2708,0 3px 8px rgba(0,0,0,.5);max-width:calc(100% - 20px)}
+  background:linear-gradient(#f1dca4,#c9a15b 55%,#a8833c);border:2px solid #6e5220;border-radius:4px;box-shadow:0 2px 0 #3a2708,0 3px 8px rgba(0,0,0,.5);max-width:calc(100% - 12px)}
 .scene-title::before,.scene-title::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#6e5220;vertical-align:middle;margin:0 7px 0 0}
 .scene-title::after{margin:0 0 0 7px}
+.scene-note{margin:0;font-size:14px;color:var(--cream-2)}
 
 /* spatial door markers on hallway */
-.marker{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;min-width:44px;min-height:44px;justify-content:flex-end}
+.marker{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;min-width:44px;min-height:44px;justify-content:flex-end;z-index:3}
 .marker .pin{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#2a1a10;
-  background:radial-gradient(circle at 35% 30%,#fff1c4,#d9b25f 55%,#9c7630);border:2px solid #5e4517;box-shadow:0 0 0 3px rgba(20,10,4,.55),0 0 14px rgba(255,214,120,.75)}
+  background:radial-gradient(circle at 35% 30%,#fff1c4,#d9b25f 55%,#9c7630);border:2px solid #5e4517;box-shadow:0 0 0 3px rgba(20,10,4,.55),0 0 14px rgba(255,214,120,.75);transition:transform .16s ease}
 .marker .lbl{display:none;margin-top:3px;padding:2px 7px;font-size:13px;font-weight:700;color:#2a1a10;background:linear-gradient(#f1dca4,#c9a15b);border:1px solid #6e5220;border-radius:3px;white-space:nowrap}
 .marker:hover .pin,.marker:focus-visible .pin{transform:scale(1.12)}
 
 /* ---------- voice + subtitles bar ---------- */
-.voice{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:56px 1fr;gap:10px;padding:12px;background:linear-gradient(#1b2a20,#12201a);border-top:3px solid var(--brass-dk);border-bottom:3px solid var(--brass-dk)}
+.voice{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:56px 1fr;gap:10px;padding:12px;background:linear-gradient(#1b2a20,#111E17);border-top:3px solid var(--brass-dk);border-bottom:3px solid var(--brass-dk)}
 .voice img{width:56px;height:56px;border-radius:8px;border:2px solid var(--brass)}
 .voice .who{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-lt);font-weight:700}
-.subs{margin:3px 0 8px;min-height:3.2em;font-size:18px;line-height:1.4;color:#fff8ea}
+.subs{margin:3px 0 8px;min-height:3em;font-size:18px;line-height:1.4;color:#fff8ea}
 .subs .said{color:#cdbf9f}
 .vctl{display:flex;flex-wrap:wrap;gap:8px}
 .vbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border-radius:6px;border:2px solid var(--brass);background:#2a1a10;color:var(--cream);font-weight:700;cursor:pointer}
 .vbtn.primary{background:linear-gradient(#e6c67f,#c29a4c);color:#241609;border-color:#7a5a22}
 .vbtn[aria-pressed=true]{background:#3d2616;color:var(--brass-lt)}
+
+/* ---------- Dark forest (#111E17) goal-routing panel ---------- */
+.goal-router-wrap{max-width:1180px;margin:0 auto;padding:18px 12px 6px}
+.goal-router{background:var(--forest);border:1px solid #2c4336;border-radius:10px;padding:24px 18px;color:var(--ivory);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.goal-router .eyebrow-dk{margin:0 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--copper-dk)}
+.goal-router h2{margin:0 0 8px;font-family:var(--serif);font-size:28px;line-height:1.18;color:var(--ivory);font-weight:500}
+.goal-router .router-lead{margin:0 0 18px;color:#d6ddd7;max-width:660px;font-size:16.5px}
+.router-doors{list-style:none;margin:0;padding:0;border-top:1px solid #2b4235}
+.router-doors li{border-bottom:1px solid #2b4235}
+.router-doors a{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:14px 4px;min-height:60px;text-decoration:none;color:var(--ivory);transition:background-color .16s ease}
+.router-doors a:hover,.router-doors a:focus-visible{background:rgba(224,122,75,.09)}
+.router-doors .rno{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--copper-dk);width:36px;text-align:center}
+.router-doors .rtitle{display:block;font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.2;color:var(--ivory)}
+.router-doors .rsub{display:block;font-size:14.5px;color:#c9d3cc;margin-top:2px;line-height:1.35}
+.router-doors .rgo{font-size:20px;color:var(--copper-dk);font-weight:700;padding-right:4px}
+
+/* ---------- 3-stage vertical learning spine (numbered rows) ---------- */
+.spine-wrap{max-width:1180px;margin:0 auto;padding:18px 12px 6px}
+.spine-box{background:var(--ivory);color:var(--forest);border-radius:10px;padding:24px 18px;border:1px solid #ddd4c6}
+.spine-box .eyebrow-lt{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--copper)}
+.spine-box h2{margin:0 0 6px;font-family:var(--serif);font-size:28px;line-height:1.18;color:var(--forest);font-weight:500}
+.spine-box .spine-lead{margin:0 0 18px;color:#38443d;max-width:680px;font-size:16.5px}
+.spine-path{position:relative;display:flex;flex-direction:column;gap:18px;padding-left:0;margin:0;list-style:none}
+.spine-stage{position:relative;border-left:3px solid var(--copper);padding:2px 0 6px 18px}
+.spine-stage .stage-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin:0 0 3px}
+.spine-stage h3{margin:0 0 4px;font-family:var(--serif);font-size:22px;color:var(--forest);line-height:1.2}
+.spine-stage .stage-sub{margin:0 0 10px;font-size:15px;color:#414d46}
+.spine-rows{list-style:none;margin:0;padding:0;border-top:1px solid #dfd7c9}
+.spine-rows li{border-bottom:1px solid #dfd7c9}
+.spine-rows a,.spine-rows .srow{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:11px 2px;text-decoration:none;color:var(--forest);min-height:52px}
+.spine-rows a:hover .stitle{color:var(--copper)}
+.spine-rows .sno{font-variant-numeric:tabular-nums;font-weight:800;font-size:14px;color:var(--copper);font-family:var(--serif)}
+.spine-rows .stitle{display:block;font-weight:700;font-size:16.5px;line-height:1.25}
+.spine-rows .sdesc{display:block;font-size:14px;color:#45524a;line-height:1.35}
+.spine-rows .sgo{color:var(--copper);font-weight:700;font-size:18px}
 
 /* ---------- hallway directory: wood-and-brass door plaques in one list ---------- */
 .hall{max-width:1180px;margin:0 auto;padding:18px 12px 8px}
@@ -91,16 +152,46 @@ main{display:block}
 .btn.gold{background:linear-gradient(#f1dca4,#c9a15b 60%,#b08a3e);color:#241609;box-shadow:0 3px 0 #5e4517}
 .btn.wood{background:#2a1a10;color:var(--cream);border-color:var(--brass);box-shadow:0 3px 0 #0d0704}
 .btn.green{background:linear-gradient(#3b7d52,#245a38);color:#fff;border-color:#173d25;box-shadow:0 3px 0 #0f2a19}
+.btn.copper{background:var(--copper);color:#fff;border-color:#7d3415;box-shadow:0 3px 0 #55210c}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 
 /* ---------- room sections: wood panels, not cards ---------- */
-.sec{max-width:1180px;margin:0 auto;padding:20px 12px}
+.sec{max-width:1180px;margin:0 auto;padding:18px 12px}
 .panel{background:linear-gradient(#33200f,#27180b);border:3px solid #5a3a1f;outline:2px solid var(--brass-dk);border-radius:6px;padding:16px 14px;box-shadow:inset 0 0 30px rgba(0,0,0,.45)}
 .panel + .panel{margin-top:18px}
 h3{font-family:var(--serif);font-size:21px;margin:14px 0 6px;color:var(--brass-lt)}
 .note{font-size:15px;color:var(--cream-2)}
 
-/* chalkboard lesson list */
+/* ---------- inline flyer-vs-AI lesson preview player (no signup) ---------- */
+.flyer-check{background:var(--ivory);color:var(--forest);border-radius:10px;border:2px solid var(--brass-dk);padding:20px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.flyer-check .eyebrow-lt{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--copper)}
+.flyer-check h2{margin:0 0 6px;font-family:var(--serif);font-size:26px;line-height:1.2;color:var(--forest)}
+.flyer-check .fc-lead{margin:0 0 14px;color:#35423b;font-size:16px}
+.flyer-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0 14px}
+.flyer-sheet{background:#fff;border:1px solid #d5cbbd;border-radius:8px;padding:14px}
+.flyer-sheet .fs-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#525e57;margin:0 0 6px}
+.flyer-sheet.ai{border-color:var(--copper);background:#fffaf6}
+.flyer-sheet.ai .fs-label{color:var(--copper)}
+.flyer-sheet .fs-title{margin:0 0 4px;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--forest)}
+.flyer-sheet p{margin:0;color:#233028;font-size:16px;line-height:1.45}
+.fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fc-btn{min-height:52px;padding:10px 12px;border-radius:8px;font-weight:800;font-size:16px;cursor:pointer;border:2px solid var(--forest);transition:background-color .15s ease,color .15s ease}
+.fc-btn.send{background:#fff;color:var(--forest)}
+.fc-btn.change{background:var(--forest);color:var(--ivory)}
+.fc-btn[aria-pressed=true]{outline:3px solid var(--copper);outline-offset:2px}
+.fc-reveal{margin-top:12px;padding:14px;border-radius:8px;background:var(--forest);color:var(--ivory);border-left:5px solid var(--copper-dk)}
+.fc-reveal[hidden]{display:none}
+.verdict-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.verdict-badge.match{background:#2d6f47;color:#fff}
+.verdict-badge.changed{background:var(--copper);color:#fff}
+.fc-reveal p{margin:6px 0 0;color:#eef2ee;font-size:15.5px;line-height:1.45}
+.fc-noscript-reveal{margin-top:12px;border:1px solid #d5cbbd;border-radius:8px;background:#fff;padding:10px 14px}
+.fc-noscript-reveal summary{cursor:pointer;font-weight:700;color:var(--forest);min-height:40px;display:flex;align-items:center}
+.fc-noscript-reveal p{margin:6px 0 4px;color:#2b3830;font-size:15.5px}
+.second-exercise{margin-top:18px;padding-top:16px;border-top:2px dashed #cfc4b3}
+.second-exercise h3{margin:0 0 6px;font-family:var(--serif);font-size:21px;color:var(--forest)}
+
+/* ---------- chalkboard lesson list (numbered rows inside learning rooms) ---------- */
 .board{background:#1d3a2b;border:10px solid #6b4526;border-radius:4px;padding:12px 10px;box-shadow:inset 0 0 30px rgba(0,0,0,.5),0 3px 0 #2a190d}
 .board h2{color:#f4f0dc}
 .board .lead{color:#d9e4d3}
@@ -108,7 +199,7 @@ h3{font-family:var(--serif);font-size:21px;margin:14px 0 6px;color:var(--brass-l
 .lesson:last-child{border-bottom:1px dashed rgba(244,240,220,.35)}
 .lesson summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 4px;min-height:56px;color:#f7f3e2}
 .lesson summary::-webkit-details-marker{display:none}
-.lesson .ln{width:32px;height:32px;border-radius:50%;border:2px solid #e9dcb0;display:flex;align-items:center;justify-content:center;font-weight:800}
+.lesson .ln{width:32px;height:32px;border-radius:50%;border:2px solid #e9dcb0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .lesson .lt{font-family:var(--serif);font-size:19px;font-weight:700;display:block}
 .lesson .ld{font-size:15px;color:#d9e4d3;display:block}
 .lesson .lx{font-size:22px;transition:transform .2s}
@@ -132,7 +223,7 @@ h3{font-family:var(--serif);font-size:21px;margin:14px 0 6px;color:var(--brass-l
 .task-pick .tk{flex:none;width:30px;height:30px;border-radius:4px;background:linear-gradient(#ecd39a,#b8903f);color:#2a1a10;display:flex;align-items:center;justify-content:center;font-weight:800}
 .paper{background:#fbf5e6;color:#241609;border:1px solid #c9b58a;border-radius:3px;padding:12px 14px;font-family:var(--serif);font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.35);white-space:pre-wrap}
 .paper.bad{border-left:6px solid #9a3412}
-.coach{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;margin:12px 0;padding:10px;background:#12201a;border-left:4px solid var(--brass);border-radius:4px}
+.coach{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;margin:12px 0;padding:10px;background:#111E17;border-left:4px solid var(--brass);border-radius:4px}
 .coach img{width:44px;height:44px;border-radius:6px;border:2px solid var(--brass)}
 .coach p{margin:0}
 .coach .who{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass-lt);font-weight:700}
@@ -145,18 +236,13 @@ textarea{min-height:96px;resize:vertical}
 .checks input{width:24px;height:24px;flex:none;accent-color:#3b7d52;margin-top:1px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 
-/* ---------- certificate ---------- */
-.cert-wrap{margin-top:8px}
-.cert-lock{padding:12px;border:2px dashed var(--brass-dk);border-radius:6px;color:var(--cream-2)}
-canvas.cert{width:100%;height:auto;border:3px solid var(--brass);border-radius:4px;background:#fbf6ea}
-
 /* ---------- games ---------- */
 .scoreline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;color:var(--brass-lt)}
 .q-text{font-family:var(--serif);font-size:20px;margin:8px 0 12px}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .choices button{min-height:60px;font-weight:800;font-size:18px;border-radius:6px;cursor:pointer;border:2px solid #7a5a22;background:linear-gradient(#f1dca4,#c9a15b);color:#241609}
 .choices button.fix{background:linear-gradient(#3b7d52,#245a38);color:#fff;border-color:#173d25}
-.feedback{margin-top:12px;padding:10px 12px;border-radius:5px;background:#12201a;border-left:4px solid var(--brass)}
+.feedback{margin-top:12px;padding:10px 12px;border-radius:5px;background:#111E17;border-left:4px solid var(--brass)}
 .feedback.good{border-left-color:#7fc08f}
 .feedback.bad{border-left-color:#e08a5a}
 
@@ -206,7 +292,7 @@ canvas.cert{width:100%;height:auto;border:3px solid var(--brass);border-radius:4
 footer.foot{border-top:3px solid var(--brass-dk);background:#140c07;padding:18px 12px 26px;text-align:center;color:#cdbf9f;font-size:15px}
 footer.foot p{max-width:760px;margin:0 auto 6px}
 
-/* ---------- conference: clean premium, no pixel art ---------- */
+/* ---------- conference: clean premium executive scene, zero pixel art ---------- */
 body.premium{background:#FAF7F2;color:#111E17;font-family:var(--sans)}
 .premium .top{background:#FAF7F2;border-bottom:1px solid #e2d9cb;box-shadow:none}
 .premium .brand{color:#111E17}
@@ -223,8 +309,10 @@ body.premium{background:#FAF7F2;color:#111E17;font-family:var(--sans)}
 .premium .plaque-no{background:#F3ECE1;color:#B85124;border:1px solid #e2d9cb}
 .premium :focus-visible{outline-color:#B85124}
 .premium .skip{background:#111E17;color:#FAF7F2}
+.conf-scene{max-width:1180px;margin:0 auto;padding:18px 20px 0}
+.conf-scene img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid #dfd5c5;box-shadow:0 12px 32px rgba(17,30,23,.09);background:#FAF7F2}
 .conf{max-width:1040px;margin:0 auto;padding:0 20px}
-.conf-hero{padding:44px 0 30px;border-bottom:1px solid #e2d9cb}
+.conf-hero{padding:36px 0 30px;border-bottom:1px solid #e2d9cb}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#B85124;font-weight:700;margin:0 0 12px}
 .conf h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.12;margin:0 0 16px;letter-spacing:-.01em;color:#111E17}
 .conf .deck{font-family:var(--serif);font-size:21px;line-height:1.45;color:#2c3830;margin:0;max-width:760px}
@@ -252,26 +340,31 @@ body.premium{background:#FAF7F2;color:#111E17;font-family:var(--sans)}
 
 /* ---------- larger screens ---------- */
 @media (min-width:760px){
-  .doors-btn{display:none}
-  .roomnav{display:flex;gap:4px;margin-left:18px}
-  .roomnav a{color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;padding:8px 9px;border-radius:4px;white-space:nowrap}
-  .roomnav a[aria-current=page]{color:#241609;background:var(--brass)}
-  .premium .roomnav a{color:#111E17}
-  .premium .roomnav a[aria-current=page]{background:#111E17;color:#FAF7F2}
   .marker .lbl{display:block}
   .marker .pin{width:34px;height:34px}
   .voice{grid-template-columns:72px 1fr;padding:16px 20px}
   .voice img{width:72px;height:72px}
   .subs{font-size:20px}
+  .flyer-grid{grid-template-columns:1fr 1fr}
+  .goal-router,.spine-box,.flyer-check{padding:28px 26px}
   .promise{grid-template-columns:repeat(3,1fr)}
-  .conf h1{font-size:54px}
-  .scene-title{font-size:24px;left:18px;top:18px}
+  .conf h1{font-size:52px}
+  .scene-title{font-size:24px}
   .directory{display:block}
   .roomstrip ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 }
-@media (min-width:760px) and (max-width:1040px){
-  .roomnav a{font-size:14px;padding:8px 6px}
+/* Inline room nav only at >=1100px so brand + EN/ES toggle never collide */
+@media (min-width:1100px){
+  .doors-btn{display:none}
+  .doors-panel{display:none!important}
+  .roomnav{display:flex;gap:4px;margin-left:18px}
+  .roomnav a{color:var(--cream);text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;border-radius:4px;white-space:nowrap}
+  .roomnav a[aria-current=page]{color:#241609;background:var(--brass)}
+  .premium .roomnav a{color:#111E17}
+  .premium .roomnav a[aria-current=page]{background:#111E17;color:#FAF7F2}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
 
-section[id],#certificate,#slice{scroll-margin-top:76px}
+section[id],#slice,#flyer-preview,#goal-router,#spine{scroll-margin-top:76px}
