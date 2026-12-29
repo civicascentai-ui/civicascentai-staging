@@ -409,3 +409,22 @@ section[id],#slice,#flyer-preview,#goal-router,#spine{scroll-margin-top:76px}
     height: 117px;
   }
 }
+
+/* ---------- Conference / Partner Room: matched Joseph's Building wood-and-brass theme (staging) ---------- */
+.room-conference:not(.premium) .panel .eyebrow{color:var(--brass-lt);margin:0 0 8px}
+.room-conference:not(.premium) .panel h1{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.18;margin:0 0 12px;color:var(--brass-lt)}
+.room-conference:not(.premium) .panel .deck{font-family:var(--serif);font-size:19px;line-height:1.45;color:var(--cream);margin:0 0 12px;max-width:760px}
+.room-conference:not(.premium) .panel p{margin:0 0 10px;max-width:760px;color:var(--cream)}
+.room-conference:not(.premium) .panel p:last-child{margin-bottom:0}
+.room-conference:not(.premium) .promise div{border-top:2px solid var(--brass-dk);padding-top:10px}
+.room-conference:not(.premium) .promise h3{margin:0 0 6px;color:var(--brass-lt)}
+.room-conference:not(.premium) .facts li{border-bottom:1px solid rgba(201,161,91,.28);color:var(--cream)}
+.room-conference:not(.premium) .facts li:last-child{border-bottom:0}
+.room-conference:not(.premium) .facts li::before{background:var(--brass)}
+.room-conference:not(.premium) .tour li a{color:var(--cream);border-bottom:1px solid rgba(201,161,91,.28);padding:12px 4px;min-height:48px;align-items:center}
+.room-conference:not(.premium) .tour li:last-child a{border-bottom:0}
+.room-conference:not(.premium) .tour li a span:last-child{color:var(--brass-lt);font-weight:700}
+.room-conference:not(.premium) .tour li a:hover,.room-conference:not(.premium) .tour li a:focus-visible{color:var(--brass-lt)}
+@media (min-width:760px){
+  .room-conference:not(.premium) .panel h1{font-size:38px}
+}
