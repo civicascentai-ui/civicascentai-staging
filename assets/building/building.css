@@ -368,3 +368,44 @@ body.premium{background:#FAF7F2;color:#111E17;font-family:var(--sans)}
 }
 
 section[id],#slice,#flyer-preview,#goal-router,#spine{scroll-margin-top:76px}
+
+/* ---------- Option A Editorial Joseph Host / Guide Cutout (dual-Joseph staging) ---------- */
+.voice.has-host-cutout {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px 18px;
+  align-items: end;
+  background: linear-gradient(135deg, var(--forest), var(--forest-2));
+  border: 2px solid var(--copper-dk);
+  border-radius: 12px;
+  padding: 14px 18px 0 14px;
+  overflow: hidden;
+}
+.voice.has-host-cutout .joseph-host-cutout {
+  width: 120px;
+  height: 160px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  align-self: end;
+}
+.voice.has-host-cutout > .voice-body {
+  padding-bottom: 14px;
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .voice.has-host-cutout {
+    grid-template-columns: 88px 1fr;
+    gap: 10px 12px;
+    padding: 12px 12px 0 10px;
+  }
+  .voice.has-host-cutout .joseph-host-cutout {
+    width: 88px;
+    height: 117px;
+  }
+}
