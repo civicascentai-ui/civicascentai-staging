@@ -1101,8 +1101,13 @@
     renderCertificateUI();
   }
 
-  /* ---------- Meet Your Teachers — Hallway & Room Spotlight ---------- */
-  var teacherBtns = $$('.teacher-pick');
+  /* ---------- Hallway Walk — Door-by-Door Teacher Rooms ---------- */
+  var hallwayOrder = ['joseph', 'delgado', 'whitfield', 'rivera', 'brooks', 'carter'];
+  var hallwayWalkEl = $('#hallway-walk');
+  var hallwayPrev = $('#hallway-prev');
+  var hallwayNext = $('#hallway-next');
+  var hallwayStatus = $('#hallway-status');
+  var hallwayDots = $$('.hallway-dot');
   var roomSpotImg = $('#room-spot-scene');
   var roomSpotPortrait = $('#room-spot-portrait');
   var roomSpotName = $('#room-spot-name');
@@ -1110,19 +1115,29 @@
   var roomSpotIntro = $('#room-spot-intro');
   var roomSpotCta = $('#room-spot-cta');
   var roomSpotSpeak = $('#room-spot-speak');
-  var activeSpotId = 'joseph';
+  var activeDoorIndex = 0;
 
-  function showTeacherRoom(id) {
+  function showDoor(index) {
+    var total = hallwayOrder.length;
+    activeDoorIndex = ((index % total) + total) % total;
+    var id = hallwayOrder[activeDoorIndex];
     var inst = INSTRUCTORS[id];
     if (!inst || inst.artPending) return;
-    activeSpotId = id;
-    teacherBtns.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-teacher') === id ? 'true' : 'false');
+
+    var roomLabel = (inst.room && inst.room[lang]) || '';
+    if (hallwayStatus) {
+      hallwayStatus.textContent = (lang === 'es'
+        ? ('Puerta ' + (activeDoorIndex + 1) + ' de ' + total)
+        : ('Door ' + (activeDoorIndex + 1) + ' of ' + total)) + (roomLabel ? (' · ' + roomLabel) : '');
+    }
+    hallwayDots.forEach(function (dot, idx) {
+      if (idx === activeDoorIndex) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
     });
     if (roomSpotImg && inst.scene) {
       roomSpotImg.src = resolveAsset(inst.scene);
       if (inst.scene2x) roomSpotImg.srcset = resolveAsset(inst.scene) + ' 1x, ' + resolveAsset(inst.scene2x) + ' 2x';
-      roomSpotImg.alt = (inst.room && inst.room[lang]) ? inst.room[lang] : inst.name;
+      roomSpotImg.alt = roomLabel || inst.name;
     }
     if (roomSpotPortrait && inst.portrait) {
       roomSpotPortrait.src = resolveAsset(inst.portrait);
@@ -1130,7 +1145,7 @@
       roomSpotPortrait.alt = (inst.avatarAlt && inst.avatarAlt[lang]) || inst.name;
     }
     if (roomSpotName) roomSpotName.textContent = inst.name;
-    if (roomSpotRoom) roomSpotRoom.textContent = (inst.room && inst.room[lang]) || '';
+    if (roomSpotRoom) roomSpotRoom.textContent = roomLabel;
     if (roomSpotIntro) roomSpotIntro.textContent = (inst.intro && inst.intro[lang]) || '';
     if (roomSpotCta) {
       if (inst.jumpsToLab) {
@@ -1138,23 +1153,53 @@
       } else {
         roomSpotCta.setAttribute('href', (inst.roomHref && inst.roomHref[lang]) || '#lab');
       }
-      roomSpotCta.textContent = ((inst.roomCta && inst.roomCta[lang]) || (lang === 'es' ? 'Abrir salón' : 'Open room')) + ' →';
+      roomSpotCta.textContent = (lang === 'es' ? 'Entrar al salón' : 'Enter room') + ' →';
     }
   }
 
-  if (teacherBtns.length) {
-    teacherBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var tid = btn.getAttribute('data-teacher');
-        showTeacherRoom(tid);
+  if (hallwayWalkEl) {
+    if (hallwayPrev) {
+      hallwayPrev.addEventListener('click', function () { showDoor(activeDoorIndex - 1); });
+    }
+    if (hallwayNext) {
+      hallwayNext.addEventListener('click', function () { showDoor(activeDoorIndex + 1); });
+    }
+    hallwayDots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(dot.getAttribute('data-door-index'), 10);
+        if (!isNaN(idx)) showDoor(idx);
       });
     });
-    showTeacherRoom('joseph');
+    hallwayWalkEl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); showDoor(activeDoorIndex + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); showDoor(activeDoorIndex - 1); }
+    });
+    var swipeStartX = null;
+    var swipeStartY = null;
+    hallwayWalkEl.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length === 1) {
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    hallwayWalkEl.addEventListener('touchend', function (e) {
+      if (swipeStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - swipeStartX;
+      var dy = e.changedTouches[0].clientY - swipeStartY;
+      swipeStartX = null;
+      swipeStartY = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) showDoor(activeDoorIndex + 1);
+        else showDoor(activeDoorIndex - 1);
+      }
+    }, { passive: true });
+
+    showDoor(0);
   }
 
   if (roomSpotSpeak) {
     roomSpotSpeak.addEventListener('click', function () {
-      var inst = INSTRUCTORS[activeSpotId];
+      var inst = INSTRUCTORS[hallwayOrder[activeDoorIndex]];
       if (!inst || !inst.intro || !inst.intro[lang]) return;
       if (typeof speakLine === 'function') {
         speakLine(inst.intro[lang], inst);

@@ -44,20 +44,22 @@
   <!-- 1. Hero -->
   <section class="opening" id="top">
     <div class="wrap">
-      <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span><strong>100% Gratis</strong> · Instructor de IA · English &amp; Español</span></div>
-      <h1>Tu instructor de IA dirige toda la clase. <span class="accent-line">Sin maestro humano.</span></h1>
-      <p class="hero-copy"><strong>Conoce a Joseph, tu instructor.</strong> Enseña cada lección paso a paso con voz y subtítulos, revisa tus respuestas, explica el porqué y te evalúa con una prueba de 80%.</p>
-      <p class="hero-copy"><strong>Aprende a tu propio ritmo.</strong> Gratis en inglés y español para veteranos, adultos mayores, estudiantes de ESL, personas con discapacidad y cualquiera que empiece de cero.</p>
-      <div class="hero-cta-row">
-        <a class="btn-pill btn-pill-lg" href="#lab">Empezar Clase con Joseph</a>
-        <button type="button" class="play-inline-btn" data-play-clip="0">
-          <span class="play-orb" aria-hidden="true">▶</span>
-          <span>Escuchar Lección 1</span>
-        </button>
-      </div>
-      <p class="hero-trust-note"><span aria-hidden="true">✓</span> Siempre gratis · Sin maestro humano · Sin cuenta · Organización 501(c)(3)</p>
-      <div class="hero-stage">
-        <img class="hero-stage-full" src="../assets/pixar3d/01-frontdoor-joseph.webp" srcset="../assets/pixar3d/01-frontdoor-joseph.webp 1x, ../assets/pixar3d/01-frontdoor-joseph-2x.webp 2x" alt="Mr. Joseph, tu anfitrión de IA, recibiéndote en la puerta principal de CivicAscent AI" width="960" height="540">
+      <div class="hero-grid">
+        <figure class="hero-stage-wrap">
+          <div class="hero-stage">
+            <img class="hero-stage-full" src="../assets/pixar3d/01-frontdoor-joseph.webp" srcset="../assets/pixar3d/01-frontdoor-joseph.webp 1x, ../assets/pixar3d/01-frontdoor-joseph-2x.webp 2x" alt="Sr. Joseph, tu anfitrión de IA, dándote la bienvenida en la puerta principal de CivicAscent AI" width="960" height="540" fetchpriority="high">
+          </div>
+          <figcaption class="hero-welcome">“Bienvenido — soy el Sr. Joseph. Pasa adelante y aprendamos IA cotidiana un paso tranquilo a la vez.”</figcaption>
+        </figure>
+        <div class="hero-copy-col">
+          <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span><strong>100% Gratis</strong> · Instructor de IA · English &amp; Español</span></div>
+          <h1>Tu instructor de IA dirige toda la clase. <span class="accent-line">Sin maestro humano.</span></h1>
+          <p class="hero-copy">Lecciones gratis con voz, subtítulos, preguntas de repaso y pruebas al 80% — en inglés y español, a tu propio ritmo.</p>
+          <div class="hero-cta-row">
+            <a class="btn-pill btn-pill-lg" href="#lab">Empezar clase con Joseph</a>
+          </div>
+          <p class="hero-trust-note"><span aria-hidden="true">✓</span> Siempre gratis · Sin cuenta · Organización sin fines de lucro 501(c)(3)</p>
+        </div>
       </div>
     </div>
   </section>
@@ -79,65 +81,49 @@
   </section>
 
   <!-- 3. The Learner's Path + Featured Track + Explore by Goal -->
-    <!-- 2b. Hallway: Meet Your Teachers -->
+    <!-- 2b. Hallway Walk: Meet Your Teachers -->
   <section class="hallway-teachers" id="teachers">
     <div class="wrap">
-      <div class="section-eyebrow">El Pasillo · Seis Maestros de IA</div>
-      <h2>Conoce a tus maestros</h2>
-      <p class="hallway-sub">Mr. Joseph te recibe en la puerta principal y te guía por el pasillo hacia seis salones. Elige un maestro para ver su salón y escuchar su bienvenida.</p>
+      <div class="section-eyebrow">Por el pasillo · Seis maestros de IA</div>
+      <h2>Recorre el pasillo</h2>
+      <p class="hallway-sub">Sigue al Sr. Joseph por el pasillo, una puerta a la vez. Desliza o toca Siguiente puerta para entrar a cada salón.</p>
       <div class="hallway-banner">
-        <img src="../assets/pixar3d/02-hallway.webp" srcset="../assets/pixar3d/02-hallway.webp 1x, ../assets/pixar3d/02-hallway-2x.webp 2x" alt="Pasillo universitario de CivicAscent AI con puertas hacia los seis salones" width="960" height="540" loading="lazy">
+        <img src="../assets/pixar3d/02-hallway.webp" srcset="../assets/pixar3d/02-hallway.webp 1x, ../assets/pixar3d/02-hallway-2x.webp 2x" alt="Pasillo de CivicAscent AI hacia seis salones con maestros de IA" width="960" height="540" loading="lazy">
       </div>
-      <div class="teacher-strip" role="group" aria-label="Elegir maestro de IA">
-        <button type="button" class="teacher-pick" data-teacher="joseph" aria-pressed="true">
-          <span class="teacher-pick-frame"><img src="../assets/teachers/joseph-3d-head.webp" srcset="../assets/teachers/joseph-3d-head.webp 1x, ../assets/teachers/joseph-3d-head-2x.webp 2x" alt="Mr. Joseph" width="78" height="78"></span>
-          <span class="teacher-pick-name">Mr. Joseph</span>
-          <span class="teacher-pick-room">Salón de Clases</span>
-        </button>
-        <button type="button" class="teacher-pick" data-teacher="delgado" aria-pressed="false">
-          <span class="teacher-pick-frame"><img src="../assets/teachers/delgado.webp" srcset="../assets/teachers/delgado.webp 1x, ../assets/teachers/delgado-2x.webp 2x" alt="Mr. Delgado" width="78" height="78"></span>
-          <span class="teacher-pick-name">Mr. Delgado</span>
-          <span class="teacher-pick-room">Laboratorio</span>
-        </button>
-        <button type="button" class="teacher-pick" data-teacher="whitfield" aria-pressed="false">
-          <span class="teacher-pick-frame"><img src="../assets/teachers/whitfield.webp" srcset="../assets/teachers/whitfield.webp 1x, ../assets/teachers/whitfield-2x.webp 2x" alt="Mrs. Whitfield" width="78" height="78"></span>
-          <span class="teacher-pick-name">Mrs. Whitfield</span>
-          <span class="teacher-pick-room">Biblioteca</span>
-        </button>
-        <button type="button" class="teacher-pick" data-teacher="rivera" aria-pressed="false">
-          <span class="teacher-pick-frame"><img src="../assets/teachers/rivera.webp" srcset="../assets/teachers/rivera.webp 1x, ../assets/teachers/rivera-2x.webp 2x" alt="Mrs. Rivera" width="78" height="78"></span>
-          <span class="teacher-pick-name">Mrs. Rivera</span>
-          <span class="teacher-pick-room">Teatro</span>
-        </button>
-        <button type="button" class="teacher-pick" data-teacher="brooks" aria-pressed="false">
-          <span class="teacher-pick-frame"><img src="../assets/teachers/brooks.webp" srcset="../assets/teachers/brooks.webp 1x, ../assets/teachers/brooks-2x.webp 2x" alt="Mr. Brooks" width="78" height="78"></span>
-          <span class="teacher-pick-name">Mr. Brooks</span>
-          <span class="teacher-pick-room">Sala de Juegos</span>
-        </button>
-        <button type="button" class="teacher-pick" data-teacher="carter" aria-pressed="false">
-          <span class="teacher-pick-frame"><img src="../assets/teachers/carter.webp" srcset="../assets/teachers/carter.webp 1x, ../assets/teachers/carter-2x.webp 2x" alt="Mr. Carter" width="78" height="78"></span>
-          <span class="teacher-pick-name">Mr. Carter</span>
-          <span class="teacher-pick-room">Conferencias</span>
-        </button>
-      </div>
-      <div class="room-spotlight" id="room-spotlight" aria-live="polite">
-        <div class="room-spot-media">
-          <img id="room-spot-scene" src="../assets/pixar3d/03-classroom101.webp" srcset="../assets/pixar3d/03-classroom101.webp 1x, ../assets/pixar3d/03-classroom101-2x.webp 2x" alt="Salón de Clases" width="960" height="540" loading="lazy">
+      <div class="hallway-walk" id="hallway-walk" tabindex="0" aria-roledescription="carousel" aria-label="Recorrido por el pasillo: seis salones con maestros de IA">
+        <div class="hallway-nav">
+          <button type="button" class="hallway-step-btn" id="hallway-prev" aria-label="Puerta anterior">← Atrás</button>
+          <div class="hallway-status" id="hallway-status">Puerta 1 de 6 · Salón 101</div>
+          <button type="button" class="hallway-step-btn hallway-step-next" id="hallway-next" aria-label="Siguiente puerta">Siguiente puerta →</button>
         </div>
-        <div class="room-spot-body">
-          <div class="room-spot-head">
-            <div class="room-spot-portrait-frame">
-              <img id="room-spot-portrait" src="../assets/teachers/joseph-keyframe.webp" srcset="../assets/teachers/joseph-keyframe.webp 1x, ../assets/teachers/joseph-keyframe-2x.webp 2x" alt="Mr. Joseph, anfitrión de IA e instructor del Salón de Clases" width="76" height="96" loading="lazy">
-            </div>
-            <div>
-              <div class="room-spot-room" id="room-spot-room">Anfitrión y Salón de Clases</div>
-              <h3 class="room-spot-name" id="room-spot-name">Mr. Joseph</h3>
+        <div class="hallway-dots" role="group" aria-label="Elige una puerta del pasillo">
+          <button type="button" class="hallway-dot" data-door-index="0" data-teacher="joseph" aria-label="Puerta 1: Salón 101 — Sr. Joseph" aria-current="step"></button>
+          <button type="button" class="hallway-dot" data-door-index="1" data-teacher="delgado" aria-label="Puerta 2: Laboratorio de Práctica — Sr. Delgado"></button>
+          <button type="button" class="hallway-dot" data-door-index="2" data-teacher="whitfield" aria-label="Puerta 3: Biblioteca — Sra. Whitfield"></button>
+          <button type="button" class="hallway-dot" data-door-index="3" data-teacher="rivera" aria-label="Puerta 4: Teatro — Sra. Rivera"></button>
+          <button type="button" class="hallway-dot" data-door-index="4" data-teacher="brooks" aria-label="Puerta 5: Sala de Juegos — Sr. Brooks"></button>
+          <button type="button" class="hallway-dot" data-door-index="5" data-teacher="carter" aria-label="Puerta 6: Sala de Conferencias — Sr. Carter"></button>
+        </div>
+        <div class="room-spotlight" id="room-spotlight" aria-live="polite" aria-atomic="true">
+          <div class="room-spot-media">
+            <img id="room-spot-scene" src="../assets/pixar3d/03-classroom101.webp" srcset="../assets/pixar3d/03-classroom101.webp 1x, ../assets/pixar3d/03-classroom101-2x.webp 2x" alt="Salón 101" width="960" height="540">
+            <div class="room-spot-portrait-inset">
+              <img id="room-spot-portrait" src="../assets/teachers/joseph-keyframe.webp" srcset="../assets/teachers/joseph-keyframe.webp 1x, ../assets/teachers/joseph-keyframe-2x.webp 2x" alt="Sr. Joseph" width="120" height="160">
             </div>
           </div>
-          <p class="room-spot-intro" id="room-spot-intro">Hola, soy Mr. Joseph, tu anfitrión de IA e instructor del Salón de Clases. Enseño cada paso, reviso tus respuestas y te guío en cada prueba. No necesitas un maestro humano.</p>
-          <div class="room-spot-actions">
-            <a class="btn-pill" id="room-spot-cta" href="#lab">Empezar Lecciones del Salón →</a>
-            <button type="button" class="ctrl-btn" id="room-spot-speak">Escuchar bienvenida</button>
+          <div class="room-spot-body">
+            <div>
+              <div class="room-spot-room" id="room-spot-room">Salón 101 · Anfitrión</div>
+              <h3 class="room-spot-name" id="room-spot-name">Sr. Joseph</h3>
+            </div>
+            <p class="room-spot-intro" id="room-spot-intro">Bienvenido. Soy el Sr. Joseph, tu anfitrión en CivicAscent AI. Te recibo en la puerta principal y enseño IA cotidiana paso a paso en el Salón 101.</p>
+            <div class="room-spot-actions">
+              <a class="btn-pill" id="room-spot-cta" href="#lab">Entrar al salón →</a>
+              <button type="button" class="play-inline-btn" id="room-spot-speak">
+                <span class="play-orb" aria-hidden="true">▶</span>
+                <span>Escuchar bienvenida</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
