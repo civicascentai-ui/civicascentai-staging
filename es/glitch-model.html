@@ -102,19 +102,18 @@
 
       <!-- Paso 4: Enseñanza (Folleto real vs Folleto de IA lado a lado) -->
       <div class="teach-wrap" id="stage-teach" hidden>
-        <div class="teach-hero">
-          <video class="stage-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph enseñando la Lección 1"></video>
-          <div class="stage-scrim" aria-hidden="true"></div>
-          <div class="stage-top-bar">
-            <div class="stage-teacher-tag">Clase · Detecta el error de la IA</div>
-            <div class="stage-tiny-controls" id="teach-tiny-controls" hidden>
-              <button type="button" class="tiny-btn" id="teach-pause">⏸ Pausar</button>
-              <button type="button" class="tiny-btn" id="teach-mute" aria-pressed="false">🔊 Silenciar</button>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph enseñando la Lección 1"></video>
+            <div class="stage-top-bar">
+              <div class="stage-teacher-tag">Clase · Detecta el error de la IA</div>
+              <div class="stage-tiny-controls" id="teach-tiny-controls" hidden>
+                <button type="button" class="tiny-btn" id="teach-pause">⏸ Pausar</button>
+                <button type="button" class="tiny-btn" id="teach-mute" aria-pressed="false">🔊 Silenciar</button>
+              </div>
             </div>
           </div>
-          <div class="stage-overlay">
-            <p class="subtitle-box" id="teach-subtitle" aria-live="polite"></p>
-          </div>
+          <div class="joseph-strip-bar" id="teach-subtitle" aria-live="polite"></div>
         </div>
 
         <div class="flyer-compare" aria-label="Folleto real comparado lado a lado con folleto de IA">
@@ -146,6 +145,12 @@
 
       <!-- Paso 5: Comprobación -->
       <div class="flow-card" id="stage-check" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph revisando tu respuesta"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Sr. Joseph · Comprobación</span></div>
+        </div>
         <div class="flow-kicker">Comprobación</div>
         <h2 class="flow-title" id="check-question"></h2>
         <div class="choice-list" id="check-options"></div>
@@ -155,6 +160,12 @@
 
       <!-- Paso 6: Práctica interactiva -->
       <div class="flow-card" id="stage-practice" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph guiando tu práctica"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Sr. Joseph · Práctica interactiva</span></div>
+        </div>
         <div class="flow-kicker">Práctica interactiva</div>
         <h2 class="flow-title">Toca cada dato incorrecto en el folleto de IA</h2>
         <p class="flow-lead">Compara con el folleto real a la izquierda y toca los 3 errores en el folleto de la IA.</p>
@@ -190,6 +201,12 @@
 
       <!-- Paso 7: Pregunta a Joseph -->
       <div class="flow-card" id="stage-qa" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph respondiendo preguntas comunes"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Sr. Joseph · Pregunta a Joseph</span></div>
+        </div>
         <div class="flow-kicker">Pregunta a Joseph · P&amp;R</div>
         <h2 class="flow-title">Preguntas comunes sobre los errores de la IA</h2>
         <p class="flow-lead">Toca cualquier pregunta para leer y escuchar la respuesta del Sr. Joseph, y luego haz la prueba final.</p>
@@ -200,6 +217,12 @@
 
       <!-- Paso 8: Prueba final (80%) -->
       <div class="flow-card" id="stage-quiz" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph acompañándote en la prueba final"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Sr. Joseph · Prueba final (80% para aprobar)</span></div>
+        </div>
         <div class="flow-kicker">Prueba final · 80% para aprobar</div>
         <h2 class="flow-title">Prueba de la Lección 1: Detecta el error de la IA</h2>
         <p class="flow-lead">Responde las cinco preguntas. Obtén 80% (4 de 5) o más para aprobar.</p>

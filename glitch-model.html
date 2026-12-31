@@ -102,19 +102,18 @@
 
       <!-- Beat 4: Teach Step (Real Flyer vs AI Flyer side by side) -->
       <div class="teach-wrap" id="stage-teach" hidden>
-        <div class="teach-hero">
-          <video class="stage-video" poster="assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Mr. Joseph teaching Lesson 1"></video>
-          <div class="stage-scrim" aria-hidden="true"></div>
-          <div class="stage-top-bar">
-            <div class="stage-teacher-tag">Teach · Spot the AI Mistake</div>
-            <div class="stage-tiny-controls" id="teach-tiny-controls" hidden>
-              <button type="button" class="tiny-btn" id="teach-pause">⏸ Pause</button>
-              <button type="button" class="tiny-btn" id="teach-mute" aria-pressed="false">🔊 Mute</button>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Mr. Joseph teaching Lesson 1"></video>
+            <div class="stage-top-bar">
+              <div class="stage-teacher-tag">Teach · Spot the AI Mistake</div>
+              <div class="stage-tiny-controls" id="teach-tiny-controls" hidden>
+                <button type="button" class="tiny-btn" id="teach-pause">⏸ Pause</button>
+                <button type="button" class="tiny-btn" id="teach-mute" aria-pressed="false">🔊 Mute</button>
+              </div>
             </div>
           </div>
-          <div class="stage-overlay">
-            <p class="subtitle-box" id="teach-subtitle" aria-live="polite"></p>
-          </div>
+          <div class="joseph-strip-bar" id="teach-subtitle" aria-live="polite"></div>
         </div>
 
         <div class="flyer-compare" aria-label="Real flyer compared side by side with AI flyer">
@@ -146,6 +145,12 @@
 
       <!-- Beat 5: Mid-Lesson Check -->
       <div class="flow-card" id="stage-check" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Mr. Joseph checking your understanding"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Mr. Joseph · Mid-Lesson Check</span></div>
+        </div>
         <div class="flow-kicker">Mid-Lesson Check</div>
         <h2 class="flow-title" id="check-question"></h2>
         <div class="choice-list" id="check-options"></div>
@@ -155,6 +160,12 @@
 
       <!-- Beat 6: Interactive Practice -->
       <div class="flow-card" id="stage-practice" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Mr. Joseph guiding your flyer practice"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Mr. Joseph · Interactive Practice</span></div>
+        </div>
         <div class="flow-kicker">Interactive Practice</div>
         <h2 class="flow-title">Tap every wrong detail on the AI flyer</h2>
         <p class="flow-lead">Compare against the real flyer on the left, then tap the 3 wrong details on the AI flyer.</p>
@@ -190,6 +201,12 @@
 
       <!-- Beat 7: Ask Joseph Q&A -->
       <div class="flow-card" id="stage-qa" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Mr. Joseph answering common questions"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Mr. Joseph · Ask Joseph Q&amp;A</span></div>
+        </div>
         <div class="flow-kicker">Ask Joseph · Q&amp;A</div>
         <h2 class="flow-title">Common questions about AI mistakes</h2>
         <p class="flow-lead">Tap any question to read and hear Mr. Joseph’s answer, then take the short end quiz.</p>
@@ -200,6 +217,12 @@
 
       <!-- Beat 8: End Quiz (80% to pass) -->
       <div class="flow-card" id="stage-quiz" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Mr. Joseph cheering you on for the Lesson 1 quiz"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Mr. Joseph · End Quiz (80% to Pass)</span></div>
+        </div>
         <div class="flow-kicker">End Quiz · 80% to Pass</div>
         <h2 class="flow-title">Lesson 1 Quiz: Spot the AI Mistake</h2>
         <p class="flow-lead">Answer all five questions. Score 80% (4 of 5) or higher to pass.</p>
