@@ -358,3 +358,22 @@ section[id]{scroll-margin-top:64px}
   .flyer-heading{font-size:17px}
   .flyer-row-val{font-size:17px}
 }
+
+/* ---------- Lesson 1 v2: video-first Mr. Joseph (lip-sync MP4 with male voice; MP3 + poster still fallback) ---------- */
+.joseph-strip-media .stage-video.in-strip{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 28%;z-index:1;
+}
+.joseph-strip-media .stage-top-bar{z-index:4}
+.joseph-poster-still{visibility:hidden}
+.joseph-voice-caption{
+  padding:11px 14px;background:#20140D;color:#FFFAF3;
+  font-size:15px;line-height:1.45;font-weight:600;
+  border-top:1px solid rgba(255,250,243,.12);
+}
+.joseph-voice-caption[hidden]{display:none}
+/* Reaction states: a static outline on Joseph's scene only (no bounce, no glow, no mouth overlay) */
+.joseph-strip.state-right,.opening-stage.state-right{outline:4px solid #3E9B5F;outline-offset:-4px}
+.joseph-strip.state-wrong,.opening-stage.state-wrong{outline:4px solid #E0A030;outline-offset:-4px}
+.joseph-strip.state-hint,.opening-stage.state-hint{outline:4px solid #F4AE7A;outline-offset:-4px}
+#btn-hint{align-self:flex-start}

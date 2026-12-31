@@ -1,7 +1,9 @@
 /*
  * CivicAscent AI — Option A Lesson 1: Spot the AI Mistake ($0 static client-side)
  * Beat-by-beat flow: Full-screen Mr. Joseph intro -> Lesson Plan -> Teach (Real vs AI flyer) -> Check -> Interactive Practice -> Ask Joseph Q&A -> 80% Quiz.
- * Zero external requests. CERTIFICATE_ENABLED = false.
+ * Mr. Joseph speaks ONLY through pre-rendered male media: per-line lip-sync MP4 (assets/video/lesson1/<lang>/<id>.mp4)
+ * with the male voice baked in, falling back to the matching male MP3 (assets/audio/lesson1/<lang>/<id>.mp3) + poster still.
+ * No browser speech synthesis is used anywhere. CERTIFICATE_ENABLED = false.
  */
 (function () {
   'use strict';
@@ -113,6 +115,20 @@
       quizSelectAll: 'Please answer all five questions before checking your score.',
       quizPass: function (s, t, p) { return 'Mr. Joseph says: Great work — you passed Lesson 1! (' + s + '/' + t + ' · ' + p + '%)'; },
       quizFail: function (s, t, p) { return 'Mr. Joseph says: Almost there — you need 80% (4 of 5) to pass. (' + s + '/' + t + ' · ' + p + '%)'; },
+      lines: {
+        right1: "That's right! Great eye.",
+        right2: 'Yes! You caught it.',
+        wrong1: "Not quite, and that's okay. Look again at the real flyer and try once more.",
+        wrong2: 'Close! Check the day, the time, and the price.',
+        hint: "Here's a hint: compare each detail on the left with the one on the right.",
+        start: "Let's start the lesson plan.",
+        check_intro: 'Quick check. What changed on the AI flyer?',
+        quiz_intro: 'Time for the final quiz. You need four out of five to pass.',
+        pass: 'You passed! Well done. You checked the facts like a pro.',
+        fail: "Not yet, and that's fine. Let's review and try again."
+      },
+      hintBtn: 'Hint from Mr. Joseph',
+      josephSays: 'Mr. Joseph',
       submitQuiz: 'Check My Score',
       retryQuiz: 'Try Quiz Again',
       reviewPlan: 'Back to Lesson Plan'
@@ -220,6 +236,20 @@
       quizSelectAll: 'Responde las cinco preguntas antes de calificar.',
       quizPass: function (s, t, p) { return 'El Sr. Joseph dice: ¡Excelente trabajo — aprobaste la Lección 1! (' + s + '/' + t + ' · ' + p + '%)'; },
       quizFail: function (s, t, p) { return 'El Sr. Joseph dice: Estás muy cerca — necesitas 80% (4 de 5) para aprobar. (' + s + '/' + t + ' · ' + p + '%)'; },
+      lines: {
+        right1: '¡Correcto! Muy buen ojo.',
+        right2: '¡Sí! Lo encontraste.',
+        wrong1: 'Todavía no, y está bien. Mira otra vez el folleto real e inténtalo de nuevo.',
+        wrong2: '¡Casi! Revisa el día, la hora y el precio.',
+        hint: 'Una pista: compara cada dato de la izquierda con el de la derecha.',
+        start: 'Empecemos el plan de la lección.',
+        check_intro: 'Revisión rápida. ¿Qué cambió en el folleto de la IA?',
+        quiz_intro: 'Es hora de la prueba final. Necesitas cuatro de cinco para aprobar.',
+        pass: '¡Aprobaste! Bien hecho. Verificaste los datos como un profesional.',
+        fail: 'Todavía no, y está bien. Repasemos e intentemos otra vez.'
+      },
+      hintBtn: 'Pista del Sr. Joseph',
+      josephSays: 'Sr. Joseph',
       submitQuiz: 'Calificar prueba',
       retryQuiz: 'Intentar de nuevo',
       reviewPlan: 'Volver al plan de clase'
@@ -252,26 +282,6 @@
   var panelQa = $('#stage-qa');
   var panelQuiz = $('#stage-quiz');
 
-  function pickMaleVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    var voices = window.speechSynthesis.getVoices() || [];
-    if (!voices.length) return null;
-    var prefer = lang === 'es'
-      ? ['Microsoft Jorge', 'Microsoft Alonso', 'Juan', 'Diego', 'Carlos', 'Google español']
-      : ['Microsoft Guy', 'Microsoft Davis', 'Daniel', 'Alex', 'Fred', 'Google US English'];
-    for (var i = 0; i < prefer.length; i++) {
-      var p = prefer[i].toLowerCase();
-      for (var j = 0; j < voices.length; j++) {
-        if (voices[j].name.toLowerCase().indexOf(p) !== -1) return voices[j];
-      }
-    }
-    var prefix = lang === 'es' ? 'es' : 'en';
-    for (var k = 0; k < voices.length; k++) {
-      if ((voices[k].lang || '').toLowerCase().indexOf(prefix) === 0) return voices[k];
-    }
-    return voices[0];
-  }
-
   function syncControls() {
     var mLabel = (isMuted ? '🔇 ' : '🔊 ') + (isMuted ? C.unmute : C.mute);
     [hdrMute, stageMute, $('#teach-mute')].forEach(function (b) {
@@ -285,29 +295,193 @@
     });
   }
 
+  /* ---------- Male-voice media player (video-first, MP3 fallback, never synthesized) ---------- */
+  var ASSET_ROOT = lang === 'es' ? '../assets/' : 'assets/';
+  var POSTER = ASSET_ROOT + 'pixar3d/scene-joseph.webp';
+  var josephVideo = $('#stage-video');
+  var josephAudio = new Audio();
+  josephAudio.preload = 'auto';
+  var videoMissing = {};   // ids whose MP4 is not available -> go straight to MP3
+  var audioUnlocked = false;
+  var videoSetMissing = false;
+  try {
+    fetch(videoUrl('intro'), { method: 'HEAD' }).then(function (r) { if (!r.ok) videoSetMissing = true; }).catch(function () {});
+  } catch (e) {}
+  // expose read-only status for checks
+  window.CIVICASCENT_LESSON1_MEDIA = function () { return { mode: lineMode, videoSetMissing: videoSetMissing, muted: isMuted }; };
+  var rightCount = 0;
+  var wrongCount = 0;
+  var activeCaption = null;
+  var lineDone = null;     // callback when the current single line ends
+  var lineMode = null;     // 'video' | 'audio' | 'silent'
+
+  if (josephVideo) {
+    josephVideo.muted = false;
+    josephVideo.removeAttribute('muted');
+    josephVideo.setAttribute('playsinline', '');
+    josephVideo.setAttribute('webkit-playsinline', '');
+    josephVideo.poster = POSTER;
+  }
+  // Placeholder strip videos become poster-still holders; the one shared Joseph video moves into the visible strip.
+  $$('.joseph-strip-video').forEach(function (v) { v.classList.add('joseph-poster-still'); });
+
+  function videoUrl(id) { return ASSET_ROOT + 'video/lesson1/' + lang + '/' + id + '.mp4'; }
+  function audioUrl(id) { return ASSET_ROOT + 'audio/lesson1/' + lang + '/' + id + '.mp3'; }
+
+  function placeVideoIn(container) {
+    if (!josephVideo || !container) return;
+    if (josephVideo.parentNode !== container) container.insertBefore(josephVideo, container.firstChild);
+    josephVideo.classList.toggle('in-strip', container !== openingStage);
+  }
+  var openingStage = $('#opening');
+
+  function hostForPanel(panel) {
+    if (!panel) return openingStage;
+    return panel.querySelector('.joseph-strip-media') || openingStage;
+  }
+
+  function captionFor(panel) {
+    if (!panel) return stageSub;
+    if (panel === panelTeach) return $('#teach-subtitle');
+    return panel.querySelector('.joseph-voice-caption');
+  }
+
+  function ensureCaptions() {
+    [panelPlan, panelCheck, panelPractice, panelQa, panelQuiz].forEach(function (panel) {
+      if (!panel) return;
+      var strip = panel.querySelector('.joseph-strip');
+      if (!strip || strip.querySelector('.joseph-voice-caption')) return;
+      var cap = document.createElement('div');
+      cap.className = 'joseph-voice-caption';
+      cap.setAttribute('aria-live', 'polite');
+      strip.appendChild(cap);
+    });
+  }
+
+  function showCaption(el, text) {
+    if (!el) return;
+    activeCaption = el;
+    el.textContent = text || '';
+    if (el.classList.contains('joseph-voice-caption')) el.hidden = !text;
+  }
+
+  function setState(name) {
+    // name: idle | talking | right | wrong | hint
+    $$('.joseph-strip, .opening-stage').forEach(function (el) {
+      el.classList.remove('state-talking', 'state-right', 'state-wrong', 'state-hint');
+      if (name && name !== 'idle') el.classList.add('state-' + name);
+    });
+  }
+
+  function showPosterStill() {
+    if (!josephVideo) return;
+    josephVideo.onerror = null;
+    josephVideo.onended = null;
+    try { josephVideo.pause(); } catch (e) {}
+    josephVideo.removeAttribute('src');
+    try { josephVideo.load(); } catch (e) {}
+    josephVideo.poster = POSTER;
+  }
+
+  function stopMedia() {
+    if (josephVideo) { josephVideo.onerror = null; josephVideo.onended = null; try { josephVideo.pause(); } catch (e) {} }
+    josephAudio.onerror = null; josephAudio.onended = null;
+    try { josephAudio.pause(); } catch (e) {}
+  }
+
   function stopPlayback() {
     playToken++;
     if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
+    stopMedia();
+    lineDone = null;
     isPaused = false;
     currentPlayback = null;
+    setState('idle');
     syncControls();
   }
 
-  function speakSingle(text) {
-    if (isMuted || !('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+  function unlockAudio() {
+    // Called inside the first tap so phones allow later playback with sound.
+    if (audioUnlocked) return;
+    audioUnlocked = true;
     try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      var v = pickMaleVoice();
-      if (v) u.voice = v;
-      u.lang = lang === 'es' ? 'es-US' : 'en-US';
-      u.pitch = 0.96;
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
+      josephAudio.muted = true;
+      var p = josephAudio.play();
+      if (p && p.then) p.then(function () { josephAudio.pause(); josephAudio.muted = isMuted; }).catch(function () { josephAudio.muted = isMuted; });
     } catch (e) {}
+  }
+
+  function estimateMs(text) {
+    return Math.max(2200, Math.min(16000, (text || '').length * 62));
+  }
+
+  // Play one line by id. Video with baked-in male voice first; if missing/blocked -> male MP3 + poster still; if that fails -> silent subtitles.
+  function playLine(id, text, token, onEnd, reaction) {
+    stopMedia();
+    if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
+    var finished = false;
+    function finish() {
+      if (finished || token !== playToken) return;
+      finished = true;
+      if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
+      setState(reaction && reaction !== 'talking' ? reaction : 'idle');
+      if (onEnd) onEnd();
+    }
+    lineDone = finish;
+    setState('talking');
+
+    function silent() {
+      if (token !== playToken) return;
+      lineMode = 'silent';
+      showPosterStill();
+      activeTimer = setTimeout(finish, isMuted ? Math.min(estimateMs(text), 3500) : estimateMs(text));
+    }
+
+    var fellBack = false;
+    function playMp3() {
+      if (token !== playToken || fellBack) return;
+      fellBack = true;
+      showPosterStill();
+      lineMode = 'audio';
+      josephAudio.onended = finish;
+      josephAudio.onerror = silent;
+      josephAudio.muted = isMuted;
+      josephAudio.src = audioUrl(id);
+      var p;
+      try { p = josephAudio.play(); } catch (e) { silent(); return; }
+      if (p && p.catch) p.catch(function () { silent(); });
+    }
+
+    if (!josephVideo || videoMissing[id] || videoSetMissing) { playMp3(); return; }
+    lineMode = 'video';
+    josephVideo.onended = finish;
+    josephVideo.onerror = function () { videoMissing[id] = true; playMp3(); };
+    josephVideo.muted = isMuted;
+    josephVideo.src = videoUrl(id);
+    var vp;
+    try { vp = josephVideo.play(); } catch (e) { videoMissing[id] = true; playMp3(); return; }
+    if (vp && vp.catch) {
+      vp.catch(function (err) {
+        if (token !== playToken) return;
+        // NotAllowedError = autoplay blocked; otherwise treat as missing clip.
+        if (!err || err.name !== 'NotAllowedError') videoMissing[id] = true;
+        playMp3();
+      });
+    }
+  }
+
+  function speakLine(id, text, captionEl, reaction) {
+    stopPlayback();
+    var token = ++playToken;
+    showCaption(captionEl, text);
+    playLine(id, text, token, null, reaction || 'talking');
+    if (reaction === 'right' || reaction === 'wrong' || reaction === 'hint') {
+      // show the reaction state right away and keep it after the line ends
+      setState(reaction);
+      var pending = reaction;
+      var orig = lineDone;
+      lineDone = function () { orig(); setState(pending); };
+    }
   }
 
   function playBeats(items, onBeat, onDone) {
@@ -322,67 +496,45 @@
     if (token !== playToken || !currentPlayback || isPaused) return;
     if (idx >= pb.items.length) {
       currentPlayback = null;
+      setState('idle');
       pb.onDone();
       return;
     }
     pb.idx = idx;
     var item = pb.items[idx];
     var text = typeof item === 'string' ? item : item.text;
+    var id = typeof item === 'string' ? item : item.id;
     pb.onBeat(idx, item);
+    playLine(id, text, token, function () {
+      activeTimer = setTimeout(function () { runBeat(pb, idx + 1, token); }, 350);
+    }, 'talking');
+  }
 
-    var fallbackMs = Math.max(1300, Math.min(2800, text.length * 18));
-    var canSpeak = !isMuted && ('speechSynthesis' in window) && typeof window.SpeechSynthesisUtterance === 'function';
-    var voices = canSpeak ? (window.speechSynthesis.getVoices() || []) : [];
-
-    if (!canSpeak || !voices.length) {
-      activeTimer = setTimeout(function () { runBeat(pb, idx + 1, token); }, fallbackMs);
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      var v = pickMaleVoice();
-      if (v) u.voice = v;
-      u.lang = lang === 'es' ? 'es-US' : 'en-US';
-      u.pitch = 0.96;
-      u.rate = 0.96;
-      var done = false;
-      function next() {
-        if (done || token !== playToken || isPaused) return;
-        done = true;
-        if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
-        activeTimer = setTimeout(function () { runBeat(pb, idx + 1, token); }, 300);
-      }
-      u.onend = next;
-      u.onerror = next;
-      activeTimer = setTimeout(next, Math.max(4000, text.length * 80));
-      window.speechSynthesis.speak(u);
-    } catch (e) {
-      activeTimer = setTimeout(function () { runBeat(pb, idx + 1, token); }, fallbackMs);
-    }
+  function activeMedia() {
+    return lineMode === 'video' && josephVideo && josephVideo.getAttribute('src') ? josephVideo : josephAudio;
   }
 
   function toggleMute() {
     isMuted = !isMuted;
-    if (isMuted && 'speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
+    if (josephVideo) josephVideo.muted = isMuted;
+    josephAudio.muted = isMuted;
     syncControls();
-    if (currentPlayback && !isPaused) {
-      runBeat(currentPlayback, currentPlayback.idx, ++playToken);
-    }
   }
 
   function togglePause() {
     if (!currentPlayback) return;
     isPaused = !isPaused;
+    var m = activeMedia();
     if (isPaused) {
       if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
-      if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-    } else {
+      try { m.pause(); } catch (e) {}
+      setState('idle');
+    } else if (lineMode === 'silent' || m.ended) {
       runBeat(currentPlayback, currentPlayback.idx, ++playToken);
+    } else {
+      setState('talking');
+      var p = m.play();
+      if (p && p.catch) p.catch(function () {});
     }
     syncControls();
   }
@@ -415,11 +567,14 @@
   }
 
   function startIntro() {
+    unlockAudio();
+    placeVideoIn(openingStage);
     if (stageAction) stageAction.innerHTML = '';
     if (stageTiny) stageTiny.hidden = false;
     playBeats(
-      C.introBeats,
-      function (idx, text) {
+      C.introBeats.map(function (t, i) { return { id: ['intro', 'overview', 'goal'][i], text: t }; }),
+      function (idx, item) {
+        var text = item.text;
         if (stageSub) stageSub.textContent = text;
         beatBars.forEach(function (b, bi) {
           b.classList.toggle('done', bi < idx);
@@ -446,6 +601,8 @@
   function openPlan() {
     stopPlayback();
     showPanel(panelPlan);
+    placeVideoIn(hostForPanel(panelPlan));
+    speakLine('start', C.lines.start, captionFor(panelPlan));
   }
 
   /* ---------- Beat 4: Teach Step (Real Flyer vs AI Flyer) ---------- */
@@ -459,8 +616,9 @@
     $$('#teach-ai-flyer .flyer-row').forEach(function (r) { r.classList.remove('hl-wrong', 'hl-right'); });
 
     showPanel(panelTeach);
+    placeVideoIn(hostForPanel(panelTeach));
     playBeats(
-      C.teachBeats,
+      C.teachBeats.map(function (b, i) { return { id: 'teach' + (i + 1), text: b.text, hl: b.hl }; }),
       function (_idx, item) {
         if (teachSub) teachSub.textContent = item.text;
         if (item.hl === 'day') {
@@ -497,6 +655,7 @@
     if (qEl) qEl.textContent = C.check.question;
     if (fbEl) { fbEl.hidden = true; fbEl.textContent = ''; }
     if (actEl) actEl.innerHTML = '';
+    var checkWrong = 0;
     if (optsEl) {
       optsEl.innerHTML = '';
       C.check.options.forEach(function (txt, oi) {
@@ -509,6 +668,13 @@
           var ok = oi === C.check.answer;
           $$('#check-options .choice-btn').forEach(function (el) { el.classList.remove('is-right', 'is-wrong'); });
           b.classList.add(ok ? 'is-right' : 'is-wrong');
+          if (ok) {
+            var rid = rightCount++ % 2 ? 'right2' : 'right1';
+            speakLine(rid, C.lines[rid], captionFor(panelCheck), 'right');
+          } else {
+            var wid = checkWrong++ % 2 ? 'wrong2' : 'wrong1';
+            speakLine(wid, C.lines[wid], captionFor(panelCheck), 'wrong');
+          }
           if (fbEl) {
             fbEl.hidden = false;
             fbEl.className = 'feedback-box ' + (ok ? 'ok' : 'err');
@@ -529,6 +695,8 @@
       });
     }
     showPanel(panelCheck);
+    placeVideoIn(hostForPanel(panelCheck));
+    speakLine('check_intro', C.lines.check_intro, captionFor(panelCheck));
   }
 
   /* ---------- Beat 6: Interactive Practice (Tap 3 wrong details on AI Flyer) ---------- */
@@ -542,6 +710,16 @@
     if (counterEl) counterEl.textContent = C.practice.counter(0);
     if (fbEl) { fbEl.hidden = true; fbEl.textContent = ''; }
     if (actEl) actEl.innerHTML = '';
+    var hintBtn = document.createElement('button');
+    hintBtn.type = 'button';
+    hintBtn.className = 'btn-secondary';
+    hintBtn.id = 'btn-hint';
+    hintBtn.textContent = C.hintBtn;
+    hintBtn.addEventListener('click', function () {
+      speakLine('hint', C.lines.hint, captionFor(panelPractice), 'hint');
+    });
+    if (actEl) actEl.appendChild(hintBtn);
+    var practiceFound = 0;
 
     $$('.flyer-tap').forEach(function (btn) {
       btn.classList.remove('caught', 'same-ok');
@@ -550,6 +728,7 @@
         var key = btn.getAttribute('data-detail');
         if (key === 'place') {
           btn.classList.add('same-ok');
+          speakLine('hint', C.lines.hint, captionFor(panelPractice), 'hint');
           if (fbEl) {
             fbEl.hidden = false;
             fbEl.className = 'feedback-box info';
@@ -557,8 +736,11 @@
           }
           return;
         }
+        if (caught[key]) return;
         caught[key] = true;
         btn.classList.add('caught');
+        var rid = practiceFound++ % 2 ? 'right2' : 'right1';
+        speakLine(rid, C.lines[rid], captionFor(panelPractice), 'right');
         btn.setAttribute('aria-pressed', 'true');
         var count = Object.keys(caught).length;
         if (counterEl) counterEl.textContent = C.practice.counter(count);
@@ -579,6 +761,7 @@
       };
     });
     showPanel(panelPractice);
+    placeVideoIn(hostForPanel(panelPractice));
   }
 
   /* ---------- Beat 7: Ask Joseph Q&A ---------- */
@@ -600,14 +783,15 @@
           $$('.qa-btn').forEach(function (el) { el.setAttribute('aria-expanded', el === b ? 'true' : 'false'); });
           if (ansEl) {
             ansEl.hidden = false;
-            ansEl.innerHTML = '<strong>Mr. Joseph</strong>' + item.a;
+            ansEl.innerHTML = '<strong>' + C.josephSays + '</strong>' + item.a;
           }
-          speakSingle(item.a);
+          speakLine('qa' + (idx + 1) + '_answer', item.a, captionFor(panelQa));
         });
         listEl.appendChild(b);
       });
     }
     showPanel(panelQa);
+    placeVideoIn(hostForPanel(panelQa));
   }
 
   /* ---------- Beat 8: End Quiz (80% to pass, CERTIFICATE_ENABLED = false) ---------- */
@@ -666,6 +850,7 @@
       }
       var pct = Math.round((score / C.quiz.length) * 100);
       var passed = pct >= 80;
+      speakLine(passed ? 'pass' : 'fail', C.lines[passed ? 'pass' : 'fail'], captionFor(panelQuiz), passed ? 'right' : 'wrong');
       if (fbEl) {
         fbEl.hidden = false;
         fbEl.className = 'feedback-box ' + (passed ? 'ok' : 'err');
@@ -684,6 +869,8 @@
     });
     formEl.appendChild(submitBtn);
     showPanel(panelQuiz);
+    placeVideoIn(hostForPanel(panelQuiz));
+    speakLine('quiz_intro', C.lines.quiz_intro, captionFor(panelQuiz));
   }
 
   // Wire controls
@@ -695,6 +882,7 @@
   if ($('#btn-begin-lesson')) $('#btn-begin-lesson').addEventListener('click', startTeach);
   if ($('#btn-to-quiz')) $('#btn-to-quiz').addEventListener('click', openQuiz);
 
+  ensureCaptions();
   initOpening();
   syncControls();
 })();

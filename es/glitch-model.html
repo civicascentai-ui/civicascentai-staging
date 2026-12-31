@@ -30,7 +30,7 @@
 <main>
   <!-- Paso 1 y 2: Bienvenida a pantalla completa del Sr. Joseph -->
   <section class="opening-stage" id="opening" aria-label="Bienvenida del Sr. Joseph">
-    <video class="stage-video" id="stage-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph dándote la bienvenida a la Lección 1"></video>
+    <video class="stage-video" id="stage-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline preload="none" aria-label="Sr. Joseph dándote la bienvenida a la Lección 1"></video>
     <div class="stage-scrim" aria-hidden="true"></div>
 
     <div class="stage-top-bar">
@@ -57,6 +57,12 @@
     <div class="wrap">
       <!-- Paso 3: Plan de clase -->
       <div class="flow-card" id="stage-plan" hidden>
+        <div class="joseph-strip">
+          <div class="joseph-strip-media">
+            <video class="joseph-strip-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="joseph-strip-bar joseph-strip-bar-slim"><span>Sr. Joseph · Plan de clase</span></div>
+        </div>
         <div class="flow-kicker">Lección 1 · Salón 101 · Sr. Joseph</div>
         <h1 class="flow-title">Plan de clase: Detecta el error de la IA</h1>
         <p class="flow-lead">Una lección corta y completa que puedes terminar a tu propio ritmo.</p>
