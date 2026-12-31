@@ -15,7 +15,7 @@
 <header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="#top">
-      <img src="../assets/building/joseph-pixel-avatar.webp" width="36" height="36" alt="">
+      <img src="../assets/teachers/joseph-3d-head.webp" width="36" height="36" alt="">
       <span class="brand-name">CivicAscent AI</span>
     </a>
     <div class="header-actions">
@@ -30,6 +30,7 @@
   </div>
   <nav class="nav-drawer" id="nav-drawer" aria-label="Section navigation" hidden>
     <div class="nav-drawer-grid">
+      <a href="#teachers">Conoce a tus maestros <span aria-hidden="true">→</span></a>
       <a href="#builder-path">La Ruta del Estudiante <span aria-hidden="true">→</span></a>
       <a href="#for-me">Explora por meta <span aria-hidden="true">→</span></a>
       <a href="#lab">Aprende con Joseph <span aria-hidden="true">→</span></a>
@@ -56,8 +57,7 @@
       </div>
       <p class="hero-trust-note"><span aria-hidden="true">✓</span> Siempre gratis · Sin maestro humano · Sin cuenta · Organización 501(c)(3)</p>
       <div class="hero-stage">
-        <img class="hero-stage-bg" src="../assets/building/hallway-scene.webp" alt="" width="1200" height="675">
-        <img class="hero-joseph" src="../assets/building/joseph-wave.webp" srcset="../assets/building/joseph-wave.webp 1x, ../assets/building/joseph-wave-2x.webp 2x" alt="Joseph, tu instructor de IA, saludando desde el pasillo del Edificio de Joseph" width="420" height="520">
+        <img class="hero-stage-full" src="../assets/pixar3d/01-frontdoor-joseph.webp" srcset="../assets/pixar3d/01-frontdoor-joseph.webp 1x, ../assets/pixar3d/01-frontdoor-joseph-2x.webp 2x" alt="Mr. Joseph, tu anfitrión de IA, recibiéndote en la puerta principal de CivicAscent AI" width="960" height="540">
       </div>
     </div>
   </section>
@@ -66,11 +66,11 @@
   <section class="team-strip" id="workforce">
     <div class="wrap">
       <div class="avatar-stack" aria-hidden="true">
-        <img src="../assets/building/classroom-scene.webp" alt="" width="52" height="52">
-        <img src="../assets/building/practice-lab-scene.webp" alt="" width="52" height="52">
-        <img class="center-av" src="../assets/building/joseph-pixel-avatar.webp" alt="" width="64" height="64">
-        <img src="../assets/building/theater-scene.webp" alt="" width="52" height="52">
-        <img src="../assets/building/library-scene.webp" alt="" width="52" height="52">
+        <img src="../assets/teachers/delgado.webp" alt="" width="52" height="52">
+        <img src="../assets/teachers/whitfield.webp" alt="" width="52" height="52">
+        <img class="center-av" src="../assets/teachers/joseph-3d-head.webp" alt="" width="64" height="64">
+        <img src="../assets/teachers/rivera.webp" alt="" width="52" height="52">
+        <img src="../assets/teachers/brooks.webp" alt="" width="52" height="52">
       </div>
       <h2>Edificio de <span>Joseph</span></h2>
       <p>Seis salas gratuitas donde puedes escuchar, practicar, jugar y verificar información a tu propio ritmo.</p>
@@ -79,6 +79,71 @@
   </section>
 
   <!-- 3. The Learner's Path + Featured Track + Explore by Goal -->
+    <!-- 2b. Hallway: Meet Your Teachers -->
+  <section class="hallway-teachers" id="teachers">
+    <div class="wrap">
+      <div class="section-eyebrow">El Pasillo · Seis Maestros de IA</div>
+      <h2>Conoce a tus maestros</h2>
+      <p class="hallway-sub">Mr. Joseph te recibe en la puerta principal y te guía por el pasillo hacia seis salones. Elige un maestro para ver su salón y escuchar su bienvenida.</p>
+      <div class="hallway-banner">
+        <img src="../assets/pixar3d/02-hallway.webp" srcset="../assets/pixar3d/02-hallway.webp 1x, ../assets/pixar3d/02-hallway-2x.webp 2x" alt="Pasillo universitario de CivicAscent AI con puertas hacia los seis salones" width="960" height="540" loading="lazy">
+      </div>
+      <div class="teacher-strip" role="group" aria-label="Elegir maestro de IA">
+        <button type="button" class="teacher-pick" data-teacher="joseph" aria-pressed="true">
+          <span class="teacher-pick-frame"><img src="../assets/teachers/joseph-3d-head.webp" srcset="../assets/teachers/joseph-3d-head.webp 1x, ../assets/teachers/joseph-3d-head-2x.webp 2x" alt="Mr. Joseph" width="78" height="78"></span>
+          <span class="teacher-pick-name">Mr. Joseph</span>
+          <span class="teacher-pick-room">Salón de Clases</span>
+        </button>
+        <button type="button" class="teacher-pick" data-teacher="delgado" aria-pressed="false">
+          <span class="teacher-pick-frame"><img src="../assets/teachers/delgado.webp" srcset="../assets/teachers/delgado.webp 1x, ../assets/teachers/delgado-2x.webp 2x" alt="Mr. Delgado" width="78" height="78"></span>
+          <span class="teacher-pick-name">Mr. Delgado</span>
+          <span class="teacher-pick-room">Laboratorio</span>
+        </button>
+        <button type="button" class="teacher-pick" data-teacher="whitfield" aria-pressed="false">
+          <span class="teacher-pick-frame"><img src="../assets/teachers/whitfield.webp" srcset="../assets/teachers/whitfield.webp 1x, ../assets/teachers/whitfield-2x.webp 2x" alt="Mrs. Whitfield" width="78" height="78"></span>
+          <span class="teacher-pick-name">Mrs. Whitfield</span>
+          <span class="teacher-pick-room">Biblioteca</span>
+        </button>
+        <button type="button" class="teacher-pick" data-teacher="rivera" aria-pressed="false">
+          <span class="teacher-pick-frame"><img src="../assets/teachers/rivera.webp" srcset="../assets/teachers/rivera.webp 1x, ../assets/teachers/rivera-2x.webp 2x" alt="Mrs. Rivera" width="78" height="78"></span>
+          <span class="teacher-pick-name">Mrs. Rivera</span>
+          <span class="teacher-pick-room">Teatro</span>
+        </button>
+        <button type="button" class="teacher-pick" data-teacher="brooks" aria-pressed="false">
+          <span class="teacher-pick-frame"><img src="../assets/teachers/brooks.webp" srcset="../assets/teachers/brooks.webp 1x, ../assets/teachers/brooks-2x.webp 2x" alt="Mr. Brooks" width="78" height="78"></span>
+          <span class="teacher-pick-name">Mr. Brooks</span>
+          <span class="teacher-pick-room">Sala de Juegos</span>
+        </button>
+        <button type="button" class="teacher-pick" data-teacher="carter" aria-pressed="false">
+          <span class="teacher-pick-frame"><img src="../assets/teachers/carter.webp" srcset="../assets/teachers/carter.webp 1x, ../assets/teachers/carter-2x.webp 2x" alt="Mr. Carter" width="78" height="78"></span>
+          <span class="teacher-pick-name">Mr. Carter</span>
+          <span class="teacher-pick-room">Conferencias</span>
+        </button>
+      </div>
+      <div class="room-spotlight" id="room-spotlight" aria-live="polite">
+        <div class="room-spot-media">
+          <img id="room-spot-scene" src="../assets/pixar3d/03-classroom101.webp" srcset="../assets/pixar3d/03-classroom101.webp 1x, ../assets/pixar3d/03-classroom101-2x.webp 2x" alt="Salón de Clases" width="960" height="540" loading="lazy">
+        </div>
+        <div class="room-spot-body">
+          <div class="room-spot-head">
+            <div class="room-spot-portrait-frame">
+              <img id="room-spot-portrait" src="../assets/teachers/joseph-keyframe.webp" srcset="../assets/teachers/joseph-keyframe.webp 1x, ../assets/teachers/joseph-keyframe-2x.webp 2x" alt="Mr. Joseph, anfitrión de IA e instructor del Salón de Clases" width="76" height="96" loading="lazy">
+            </div>
+            <div>
+              <div class="room-spot-room" id="room-spot-room">Anfitrión y Salón de Clases</div>
+              <h3 class="room-spot-name" id="room-spot-name">Mr. Joseph</h3>
+            </div>
+          </div>
+          <p class="room-spot-intro" id="room-spot-intro">Hola, soy Mr. Joseph, tu anfitrión de IA e instructor del Salón de Clases. Enseño cada paso, reviso tus respuestas y te guío en cada prueba. No necesitas un maestro humano.</p>
+          <div class="room-spot-actions">
+            <a class="btn-pill" id="room-spot-cta" href="#lab">Empezar Lecciones del Salón →</a>
+            <button type="button" class="ctrl-btn" id="room-spot-speak">Escuchar bienvenida</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="path-section" id="builder-path">
     <div class="wrap">
       <div class="eyebrow-rules">5 Lecciones Guiadas · Comprobaciones · Prueba 80% · EN &amp; ES</div>
@@ -417,7 +482,7 @@
 
       <div class="instructor-bar" id="instructor-bar">
         <div class="inst-identity">
-          <img class="inst-avatar" id="inst-avatar" src="../assets/building/joseph-pixel-avatar.webp" alt="Joseph, tu instructor de IA" width="52" height="52">
+          <img class="inst-avatar" id="inst-avatar" src="../assets/teachers/joseph-3d-head.webp" alt="Joseph, tu instructor de IA" width="52" height="52">
           <div class="inst-meta">
             <div class="inst-name-row">
               <span class="inst-name" id="inst-name">Mr. Joseph</span>
@@ -441,9 +506,8 @@
       <div class="player-layout">
         <div>
           <div class="stage-box">
-            <img class="stage-bg" id="stage-bg" src="../assets/building/classroom-scene.webp" alt="" width="1200" height="675">
-            <img class="stage-joseph" id="stage-joseph" src="../assets/building/joseph-wave.webp" alt="Joseph, tu instructor de IA" width="340" height="420">
-            <div class="stage-overlay">
+            <img class="stage-bg" id="stage-bg" src="../assets/pixar3d/03-classroom101.webp" alt="" width="1200" height="675">
+<div class="stage-overlay">
               <div class="stage-top">
                 <span class="stage-pill" id="stage-kicker">Lección 1 · Salón de Clases · Paso 1 de 2</span>
               </div>
@@ -482,7 +546,7 @@
         </div>
         <div class="playlist-track" role="list">
           <button type="button" class="playlist-card" role="listitem" aria-pressed="true">
-            <img class="pl-thumb" src="../assets/building/classroom-scene.webp" alt="" width="56" height="40">
+            <img class="pl-thumb" src="../assets/pixar3d/03-classroom101.webp" alt="" width="56" height="40">
             <div class="pl-info">
               <div class="pl-kicker">Lección 1 · Salón de Clases</div>
               <div class="pl-title">Conoce al asistente</div>
@@ -490,7 +554,7 @@
             <span class="pl-dur">0:35</span>
           </button>
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/building/practice-lab-scene.webp" alt="" width="56" height="40">
+            <img class="pl-thumb" src="../assets/pixar3d/04-practicelab.webp" alt="" width="56" height="40">
             <div class="pl-info">
               <div class="pl-kicker">Lección 2 · Laboratorio</div>
               <div class="pl-title">Hacer peticiones sin miedo</div>
@@ -498,7 +562,7 @@
             <span class="pl-dur">0:30</span>
           </button>
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/building/theater-scene.webp" alt="" width="56" height="40">
+            <img class="pl-thumb" src="../assets/pixar3d/06-theater.webp" alt="" width="56" height="40">
             <div class="pl-info">
               <div class="pl-kicker">Lección 3 · Teatro</div>
               <div class="pl-title">La conversación es el superpoder</div>
@@ -506,7 +570,7 @@
             <span class="pl-dur">0:28</span>
           </button>
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/building/library-scene.webp" alt="" width="56" height="40">
+            <img class="pl-thumb" src="../assets/pixar3d/05-library.webp" alt="" width="56" height="40">
             <div class="pl-info">
               <div class="pl-kicker">Lección 4 · Biblioteca</div>
               <div class="pl-title">Voz y accesibilidad</div>
@@ -514,7 +578,7 @@
             <span class="pl-dur">0:28</span>
           </button>
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/building/games-room-scene.webp" alt="" width="56" height="40">
+            <img class="pl-thumb" src="../assets/pixar3d/08-gamesroom.webp" alt="" width="56" height="40">
             <div class="pl-info">
               <div class="pl-kicker">Lección 5 · Sala de Juegos</div>
               <div class="pl-title">Pon la IA a trabajar</div>
@@ -554,7 +618,7 @@
           <p class="cert-live-date">Bloqueado · 0 de 5 lecciones aprobadas</p>
           <div class="cert-seals"><span class="cert-seal">5 de 5 Aprobadas</span><span class="cert-seal">Pruebas 80%+</span><span class="cert-seal">Verificar Primero</span><span class="cert-seal">EIN 42-5300126</span></div>
           <div class="cert-sig-row">
-            <img class="cert-inst-avatar" src="../assets/building/joseph-pixel-avatar.webp" alt="Joseph, tu instructor de IA" width="34" height="34">
+            <img class="cert-inst-avatar" src="../assets/teachers/joseph-3d-head.webp" alt="Joseph, tu instructor de IA" width="34" height="34">
             <span class="cert-live-sig">Joseph · Instructor de IA, CivicAscent AI</span>
           </div>
         </div>
@@ -578,7 +642,7 @@
           <p class="cert-live-date">Bloqueado · 0 de 5 lecciones aprobadas</p>
           <div class="cert-seals"><span class="cert-seal">5 de 5 Aprobadas</span><span class="cert-seal">Pruebas 80%+</span><span class="cert-seal">Verificar Primero</span><span class="cert-seal">EIN 42-5300126</span></div>
           <div class="cert-sig-row">
-            <img class="cert-inst-avatar" src="../assets/building/joseph-pixel-avatar.webp" alt="Joseph, tu instructor de IA" width="34" height="34">
+            <img class="cert-inst-avatar" src="../assets/teachers/joseph-3d-head.webp" alt="Joseph, tu instructor de IA" width="34" height="34">
             <span class="cert-live-sig">Joseph · Instructor de IA, CivicAscent AI</span>
           </div>
         </div>
@@ -636,7 +700,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <a class="footer-brand" href="#top">
-      <img src="../assets/building/joseph-pixel-avatar.webp" width="38" height="38" alt="">
+      <img src="../assets/teachers/joseph-3d-head.webp" width="38" height="38" alt="">
       <span>CivicAscent AI</span>
     </a>
     <ul class="footer-links">

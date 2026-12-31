@@ -20,7 +20,7 @@
         "desc": "Understand conversational AI and why important facts still need verification.",
         "href": "building/classroom.html",
         "linkLabel": "Open Classroom →",
-        "bg": "assets/building/classroom-scene.webp",
+        "bg": "assets/pixar3d/03-classroom101.webp",
         "pose": "wave",
         "chunks": [
           {
@@ -133,7 +133,7 @@
         "desc": "Use Goal, Context, Constraints, and Output to make requests clearer.",
         "href": "building/practice-lab.html",
         "linkLabel": "Open Practice Lab →",
-        "bg": "assets/building/practice-lab-scene.webp",
+        "bg": "assets/pixar3d/04-practicelab.webp",
         "pose": "explain",
         "chunks": [
           {
@@ -246,7 +246,7 @@
         "desc": "Improve answers through follow-up questions instead of chasing a perfect first prompt.",
         "href": "building/theater.html",
         "linkLabel": "Open Theater →",
-        "bg": "assets/building/theater-scene.webp",
+        "bg": "assets/pixar3d/06-theater.webp",
         "pose": "explain",
         "chunks": [
           {
@@ -359,7 +359,7 @@
         "desc": "Use voice or dictation when available while protecting private information.",
         "href": "assistive-tools-guide.html",
         "linkLabel": "Open Assistive Tools Guide →",
-        "bg": "assets/building/library-scene.webp",
+        "bg": "assets/pixar3d/05-library.webp",
         "pose": "thumbsup",
         "chunks": [
           {
@@ -472,7 +472,7 @@
         "desc": "Complete a useful real-world task, verify important information, and review the result.",
         "href": "building/games-room.html",
         "linkLabel": "Open Games Room →",
-        "bg": "assets/building/games-room-scene.webp",
+        "bg": "assets/pixar3d/08-gamesroom.webp",
         "pose": "thumbsup",
         "chunks": [
           {
@@ -593,7 +593,7 @@
         "desc": "Comprende la IA de conversación y por qué los datos importantes aún necesitan verificación.",
         "href": "building/classroom.html",
         "linkLabel": "Abrir Salón de Clases →",
-        "bg": "../assets/building/classroom-scene.webp",
+        "bg": "../assets/pixar3d/03-classroom101.webp",
         "pose": "wave",
         "chunks": [
           {
@@ -706,7 +706,7 @@
         "desc": "Usa meta, contexto, restricciones y resultado para que tus peticiones sean más claras.",
         "href": "building/practice-lab.html",
         "linkLabel": "Abrir Laboratorio →",
-        "bg": "../assets/building/practice-lab-scene.webp",
+        "bg": "../assets/pixar3d/04-practicelab.webp",
         "pose": "explain",
         "chunks": [
           {
@@ -819,7 +819,7 @@
         "desc": "Mejora las respuestas con preguntas de seguimiento en lugar de buscar la petición perfecta.",
         "href": "building/theater.html",
         "linkLabel": "Abrir Teatro →",
-        "bg": "../assets/building/theater-scene.webp",
+        "bg": "../assets/pixar3d/06-theater.webp",
         "pose": "explain",
         "chunks": [
           {
@@ -932,7 +932,7 @@
         "desc": "Usa la voz o el dictado cuando estén disponibles y protege tu información privada.",
         "href": "accessibility.html",
         "linkLabel": "Ver opciones de accesibilidad →",
-        "bg": "../assets/building/library-scene.webp",
+        "bg": "../assets/pixar3d/05-library.webp",
         "pose": "thumbsup",
         "chunks": [
           {
@@ -1045,7 +1045,7 @@
         "desc": "Completa una tarea útil de la vida real, verifica la información importante y revisa el resultado.",
         "href": "building/games-room.html",
         "linkLabel": "Abrir Sala de Juegos →",
-        "bg": "../assets/building/games-room-scene.webp",
+        "bg": "../assets/pixar3d/08-gamesroom.webp",
         "pose": "thumbsup",
         "chunks": [
           {

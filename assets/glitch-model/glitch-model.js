@@ -133,7 +133,7 @@
       id: 'joseph',
       name: 'Joseph',
       role: { en: 'AI Instructor', es: 'Instructor de IA' },
-      avatar: 'assets/building/joseph-pixel-avatar.webp',
+      avatar: 'assets/teachers/joseph-3d-head.webp',
       poses: {},
       avatarAlt: { en: 'AI Instructor', es: 'Instructor de IA' },
       voice: {
@@ -1100,4 +1100,73 @@
   } else {
     renderCertificateUI();
   }
+
+  /* ---------- Meet Your Teachers — Hallway & Room Spotlight ---------- */
+  var teacherBtns = $$('.teacher-pick');
+  var roomSpotImg = $('#room-spot-scene');
+  var roomSpotPortrait = $('#room-spot-portrait');
+  var roomSpotName = $('#room-spot-name');
+  var roomSpotRoom = $('#room-spot-room');
+  var roomSpotIntro = $('#room-spot-intro');
+  var roomSpotCta = $('#room-spot-cta');
+  var roomSpotSpeak = $('#room-spot-speak');
+  var activeSpotId = 'joseph';
+
+  function showTeacherRoom(id) {
+    var inst = INSTRUCTORS[id];
+    if (!inst || inst.artPending) return;
+    activeSpotId = id;
+    teacherBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-teacher') === id ? 'true' : 'false');
+    });
+    if (roomSpotImg && inst.scene) {
+      roomSpotImg.src = resolveAsset(inst.scene);
+      if (inst.scene2x) roomSpotImg.srcset = resolveAsset(inst.scene) + ' 1x, ' + resolveAsset(inst.scene2x) + ' 2x';
+      roomSpotImg.alt = (inst.room && inst.room[lang]) ? inst.room[lang] : inst.name;
+    }
+    if (roomSpotPortrait && inst.portrait) {
+      roomSpotPortrait.src = resolveAsset(inst.portrait);
+      if (inst.portrait2x) roomSpotPortrait.srcset = resolveAsset(inst.portrait) + ' 1x, ' + resolveAsset(inst.portrait2x) + ' 2x';
+      roomSpotPortrait.alt = (inst.avatarAlt && inst.avatarAlt[lang]) || inst.name;
+    }
+    if (roomSpotName) roomSpotName.textContent = inst.name;
+    if (roomSpotRoom) roomSpotRoom.textContent = (inst.room && inst.room[lang]) || '';
+    if (roomSpotIntro) roomSpotIntro.textContent = (inst.intro && inst.intro[lang]) || '';
+    if (roomSpotCta) {
+      if (inst.jumpsToLab) {
+        roomSpotCta.setAttribute('href', '#lab');
+      } else {
+        roomSpotCta.setAttribute('href', (inst.roomHref && inst.roomHref[lang]) || '#lab');
+      }
+      roomSpotCta.textContent = ((inst.roomCta && inst.roomCta[lang]) || (lang === 'es' ? 'Abrir salón' : 'Open room')) + ' →';
+    }
+  }
+
+  if (teacherBtns.length) {
+    teacherBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tid = btn.getAttribute('data-teacher');
+        showTeacherRoom(tid);
+      });
+    });
+    showTeacherRoom('joseph');
+  }
+
+  if (roomSpotSpeak) {
+    roomSpotSpeak.addEventListener('click', function () {
+      var inst = INSTRUCTORS[activeSpotId];
+      if (!inst || !inst.intro || !inst.intro[lang]) return;
+      if (typeof speakLine === 'function') {
+        speakLine(inst.intro[lang], inst);
+      } else if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(inst.intro[lang]);
+          u.lang = lang === 'es' ? 'es-US' : 'en-US';
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    });
+  }
+
 })();

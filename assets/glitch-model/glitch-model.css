@@ -908,3 +908,98 @@ dialog.cert-modal::backdrop{background:rgba(24,14,8,.68);backdrop-filter:blur(4p
   background:#E6F6F1;border:1.5px solid #1E7E68;color:#0F4538;
   font-size:16.5px;font-weight:800;
 }
+
+
+/* ---------- Pixar-3D Whole Framed Scenes & Meet Your Teachers (#teachers) ---------- */
+.hero-stage{
+  margin-top:26px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow-card);
+  background:#1c140e;aspect-ratio:16/9;position:relative;
+}
+.hero-stage-full{
+  width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;
+}
+.hallway-teachers{
+  padding:52px 0;background:var(--surface-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.hallway-teachers h2{
+  margin:0 0 10px;font-size:clamp(28px,7.5vw,40px);font-weight:800;
+  line-height:1.08;letter-spacing:-0.028em;color:var(--ink);
+}
+.hallway-sub{margin:0 0 20px;color:var(--ink-muted);font-size:15.5px;max-width:60ch}
+.hallway-banner{
+  border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow-card);margin-bottom:18px;aspect-ratio:16/9;background:#1c140e;
+}
+.hallway-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.teacher-strip{
+  display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+}
+.teacher-pick{
+  flex:0 0 112px;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:8px 6px 10px;border-radius:16px;
+  border:1.5px solid var(--line);background:var(--surface);
+  color:var(--ink);cursor:pointer;text-align:center;
+  transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.teacher-pick:hover{border-color:var(--copper)}
+.teacher-pick[aria-pressed="true"]{
+  border-color:var(--copper);box-shadow:0 6px 18px rgba(184,81,36,.18);
+  background:#fffaf4;
+}
+.teacher-pick-frame{
+  width:78px;height:78px;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(42,24,16,.12);background:#221811;flex-shrink:0;
+}
+.teacher-pick-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;
+}
+.teacher-pick-name{font-size:13px;font-weight:800;line-height:1.15;color:var(--ink)}
+.teacher-pick-room{font-size:11px;font-weight:600;line-height:1.2;color:var(--ink-soft)}
+.room-spotlight{
+  margin-top:14px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-card);
+  display:grid;grid-template-columns:1fr;
+}
+.room-spot-media{
+  position:relative;aspect-ratio:16/9;background:#1c140e;overflow:hidden;
+}
+.room-spot-media img{width:100%;height:100%;object-fit:cover;display:block}
+.room-spot-body{
+  padding:18px;display:flex;flex-direction:column;gap:14px;
+}
+.room-spot-head{display:flex;align-items:center;gap:14px}
+.room-spot-portrait-frame{
+  width:76px;height:96px;border-radius:14px;overflow:hidden;flex-shrink:0;
+  border:2px solid rgba(184,81,36,.28);background:#221811;
+}
+.room-spot-portrait-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:center 16%;display:block;
+}
+.room-spot-room{
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--copper);margin-bottom:2px;
+}
+.room-spot-name{margin:0;font-size:21px;font-weight:800;color:var(--ink);line-height:1.15}
+.room-spot-intro{margin:0;font-size:15px;line-height:1.5;color:var(--ink-muted)}
+.room-spot-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.course-teacher-chip{
+  display:inline-flex;align-items:center;gap:6px;margin-top:6px;
+  font-size:12px;font-weight:700;color:var(--ink-soft);
+}
+.course-teacher-chip img{
+  width:24px;height:24px;border-radius:7px;object-fit:cover;object-position:center 18%;
+  border:1px solid var(--line);
+}
+.inst-avatar{
+  border-radius:14px;object-fit:cover;object-position:center 18%;
+}
+@media (min-width: 760px){
+  .teacher-strip{display:grid;grid-template-columns:repeat(6,1fr);overflow:visible}
+  .teacher-pick{flex:auto}
+  .room-spotlight{grid-template-columns:1.15fr 1fr;align-items:stretch}
+  .room-spot-media{aspect-ratio:auto;min-height:280px}
+  .room-spot-body{padding:24px;justify-content:center}
+}

@@ -2,19 +2,15 @@
  * CivicAscent AI — AI Instructor Configuration ($0 static client-side)
  *
  * Working cast (changeable anytime by Kim):
- * - joseph    : Mr. Joseph     (Host + Classroom)      — art ready (artPending: false)
- * - delgado   : Mr. Delgado    (Practice Lab)          — artPending: true (falls back to Mr. Joseph)
- * - whitfield : Mrs. Whitfield (Library)               — artPending: true (falls back to Mr. Joseph)
- * - rivera    : Mrs. Rivera    (Theater)               — artPending: true (falls back to Mr. Joseph)
- * - brooks    : Mr. Brooks     (Games Room)            — artPending: true (falls back to Mr. Joseph)
- * - carter    : Mr. Carter     (Conference Room)       — artPending: true (falls back to Mr. Joseph)
+ * - joseph    : Mr. Joseph     (Host + Classroom)      — Pixar-3D original ready
+ * - delgado   : Mr. Delgado    (Practice Lab)          — Pixar-3D original ready
+ * - whitfield : Mrs. Whitfield (Library)               — Pixar-3D original ready
+ * - rivera    : Mrs. Rivera    (Theater)               — Pixar-3D original ready
+ * - brooks    : Mr. Brooks     (Games Room)            — Pixar-3D original ready
+ * - carter    : Mr. Carter     (Conference Room)       — Pixar-3D original ready
  *
- * HOW TO ADD OR ACTIVATE AN INSTRUCTOR:
- * 1. Add (or update) an entry under window.CIVIC_INSTRUCTORS.
- * 2. When approved portrait art is supplied, set avatar (and optional poses),
- *    then set artPending: false. Until artPending is false, the class engine
- *    never displays that instructor and automatically falls back to Mr. Joseph.
- * 3. Assign instructorId on any class or lesson in lessons-data.js.
+ * Note: Reserve portrait (assets/teachers/unassigned-wheelchair-teacher.webp)
+ * is saved on disk only and intentionally omitted here until Kim assigns a name and room.
  */
 (function () {
   'use strict';
@@ -84,12 +80,16 @@
         es: 'Anfitrión de IA e Instructor del Salón de Clases'
       },
       artPending: false,
-      avatar: 'assets/building/joseph-pixel-avatar.webp',
-      poses: {
-        wave: 'assets/building/joseph-wave.webp',
-        explain: 'assets/building/joseph-explain.webp',
-        thumbsup: 'assets/building/joseph-thumbsup.webp'
-      },
+      avatar: 'assets/teachers/joseph-3d-head.webp',
+      avatar2x: 'assets/teachers/joseph-3d-head-2x.webp',
+      portrait: 'assets/teachers/joseph-keyframe.webp',
+      portrait2x: 'assets/teachers/joseph-keyframe-2x.webp',
+      scene: 'assets/pixar3d/03-classroom101.webp',
+      scene2x: 'assets/pixar3d/03-classroom101-2x.webp',
+      roomHref: { en: 'building/classroom.html', es: 'building/classroom.html' },
+      roomCta: { en: 'Start Classroom Lessons', es: 'Empezar Lecciones del Salón' },
+      jumpsToLab: true,
+      poses: null,
       avatarAlt: {
         en: 'Mr. Joseph, your AI host and Classroom instructor',
         es: 'Mr. Joseph, tu anfitrión de IA e instructor del Salón de Clases'
@@ -114,8 +114,15 @@
         en: 'AI Practice Lab Instructor',
         es: 'Instructor de IA del Laboratorio de Práctica'
       },
-      artPending: true,
-      avatar: null,
+      artPending: false,
+      avatar: 'assets/teachers/delgado.webp',
+      avatar2x: 'assets/teachers/delgado-2x.webp',
+      portrait: 'assets/teachers/delgado.webp',
+      portrait2x: 'assets/teachers/delgado-2x.webp',
+      scene: 'assets/pixar3d/04-practicelab.webp',
+      scene2x: 'assets/pixar3d/04-practicelab-2x.webp',
+      roomHref: { en: 'building/practice-lab.html', es: 'building/practice-lab.html' },
+      roomCta: { en: 'Enter the Practice Lab', es: 'Entrar al Laboratorio de Práctica' },
       poses: null,
       avatarAlt: {
         en: 'Mr. Delgado, AI Practice Lab instructor',
@@ -141,8 +148,15 @@
         en: 'AI Library Instructor',
         es: 'Instructora de IA de la Biblioteca'
       },
-      artPending: true,
-      avatar: null,
+      artPending: false,
+      avatar: 'assets/teachers/whitfield.webp',
+      avatar2x: 'assets/teachers/whitfield-2x.webp',
+      portrait: 'assets/teachers/whitfield.webp',
+      portrait2x: 'assets/teachers/whitfield-2x.webp',
+      scene: 'assets/pixar3d/05-library.webp',
+      scene2x: 'assets/pixar3d/05-library-2x.webp',
+      roomHref: { en: 'building/library.html', es: 'building/library.html' },
+      roomCta: { en: 'Enter the Library', es: 'Entrar a la Biblioteca' },
       poses: null,
       avatarAlt: {
         en: 'Mrs. Whitfield, AI Library instructor',
@@ -168,8 +182,15 @@
         en: 'AI Theater Instructor',
         es: 'Instructora de IA del Teatro'
       },
-      artPending: true,
-      avatar: null,
+      artPending: false,
+      avatar: 'assets/teachers/rivera.webp',
+      avatar2x: 'assets/teachers/rivera-2x.webp',
+      portrait: 'assets/teachers/rivera.webp',
+      portrait2x: 'assets/teachers/rivera-2x.webp',
+      scene: 'assets/pixar3d/06-theater.webp',
+      scene2x: 'assets/pixar3d/06-theater-2x.webp',
+      roomHref: { en: 'building/theater.html', es: 'building/theater.html' },
+      roomCta: { en: 'Enter the Theater', es: 'Entrar al Teatro' },
       poses: null,
       avatarAlt: {
         en: 'Mrs. Rivera, AI Theater instructor',
@@ -195,8 +216,15 @@
         en: 'AI Games Room Instructor',
         es: 'Instructor de IA de la Sala de Juegos'
       },
-      artPending: true,
-      avatar: null,
+      artPending: false,
+      avatar: 'assets/teachers/brooks.webp',
+      avatar2x: 'assets/teachers/brooks-2x.webp',
+      portrait: 'assets/teachers/brooks.webp',
+      portrait2x: 'assets/teachers/brooks-2x.webp',
+      scene: 'assets/pixar3d/08-gamesroom.webp',
+      scene2x: 'assets/pixar3d/08-gamesroom-2x.webp',
+      roomHref: { en: 'building/games-room.html', es: 'building/games-room.html' },
+      roomCta: { en: 'Enter the Games Room', es: 'Entrar a la Sala de Juegos' },
       poses: null,
       avatarAlt: {
         en: 'Mr. Brooks, AI Games Room instructor',
@@ -222,8 +250,15 @@
         en: 'AI Conference Room Instructor',
         es: 'Instructor de IA de la Sala de Conferencias'
       },
-      artPending: true,
-      avatar: null,
+      artPending: false,
+      avatar: 'assets/teachers/carter.webp',
+      avatar2x: 'assets/teachers/carter-2x.webp',
+      portrait: 'assets/teachers/carter.webp',
+      portrait2x: 'assets/teachers/carter-2x.webp',
+      scene: 'assets/pixar3d/07-conferenceroom.webp',
+      scene2x: 'assets/pixar3d/07-conferenceroom-2x.webp',
+      roomHref: { en: 'building/conference.html', es: 'building/conference.html' },
+      roomCta: { en: 'Enter the Conference Room', es: 'Entrar a la Sala de Conferencias' },
       poses: null,
       avatarAlt: {
         en: 'Mr. Carter, AI Conference Room instructor',
