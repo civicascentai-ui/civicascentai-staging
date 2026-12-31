@@ -15,6 +15,8 @@
   var lessons = course.lessons || [];
   var synth = window.speechSynthesis || null;
   var STORAGE_KEY = 'civicascent_ai_class_v1';
+  // HOLD: Keep certificates hidden and disabled until Kim gives explicit approval.
+  var CERTIFICATE_ENABLED = false;
 
   var UI = lang === 'es' ? {
     play: 'Reproducir',
@@ -55,7 +57,8 @@
     completedOn: 'Completado el',
     zoomIn: 'Acercar',
     zoomOut: 'Restablecer',
-    resultHelpPass: '¡Excelente! Haz clic en Siguiente lección o ve a tu certificado cuando apruebes las 5 lecciones.',
+    allFinishedLine: 'Completaste las 5 lecciones.',
+    resultHelpPass: '¡Excelente! Haz clic en Siguiente lección para continuar.',
     resultHelpFail: 'Haz clic en Repasar lección para volver a escuchar los puntos clave, o en Repetir prueba cuando estés listo.',
     enterNameAlert: 'Escribe tu nombre completo primero para que aparezca en tu certificado.'
   } : {
@@ -97,7 +100,8 @@
     completedOn: 'Completed',
     zoomIn: 'Zoom in',
     zoomOut: 'Reset zoom',
-    resultHelpPass: 'Great job! Click Next lesson, or jump down to your certificate once all 5 lessons are passed.',
+    allFinishedLine: 'You finished all 5 lessons.',
+    resultHelpPass: 'Great job! Click Next lesson to continue.',
     resultHelpFail: 'Click Review lesson to hear the key points again, or click Retake quiz whenever you are ready.',
     enterNameAlert: 'Please type your full name first so it appears on your certificate.'
   };
@@ -121,7 +125,11 @@
   }
   function getInstructor(lesson) {
     var id = (lesson && lesson.instructorId) || course.instructorId || 'joseph';
-    return INSTRUCTORS[id] || INSTRUCTORS.joseph || {
+    var candidate = INSTRUCTORS[id];
+    if (candidate && !candidate.artPending && candidate.avatar) {
+      return candidate;
+    }
+    return INSTRUCTORS.joseph || {
       id: 'joseph',
       name: 'Joseph',
       role: { en: 'AI Instructor', es: 'Instructor de IA' },
@@ -288,6 +296,7 @@
   var instIntro = $('#inst-intro');
   var progressFill = $('#course-progress-fill');
   var progressText = $('#course-progress-text');
+  var completeBanner = $('#course-complete-banner');
 
   var stageBg = $('#stage-bg');
   var stageJoseph = $('#stage-joseph');
@@ -346,6 +355,11 @@
     var pct = Math.round((p / t) * 100);
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressText) progressText.textContent = fmt(UI.passedCount, { p: p, t: t });
+    if (completeBanner) {
+      var doneAll = allPassed();
+      completeBanner.hidden = !doneAll;
+      completeBanner.textContent = doneAll ? UI.allFinishedLine : '';
+    }
 
     plCards.forEach(function (btn, i) {
       var l = lessons[i];
@@ -732,15 +746,19 @@
     var hasNext = activeIdx < lessons.length - 1;
     var unlocked = allPassed();
     var primaryBtn = '';
-    if (passed && unlocked) {
+    if (passed && unlocked && CERTIFICATE_ENABLED) {
       primaryBtn = '<button type="button" class="btn-pill" id="btn-go-cert">' + esc(UI.goCert) + '</button>';
     } else if (passed && hasNext) {
       primaryBtn = '<button type="button" class="btn-pill" id="btn-next-lesson">' + esc(UI.nextLesson) + '</button>';
     }
+    var finishNote = (passed && unlocked && !CERTIFICATE_ENABLED)
+      ? '<p class="finish-plain-line" id="finish-plain-line">' + esc(UI.allFinishedLine) + '</p>'
+      : '';
     lessonPanel.innerHTML =
       '<div class="panel-card quiz-result-card ' + (passed ? 'is-pass' : 'is-fail') + '">' +
         '<div class="result-badge">' + esc(passed ? UI.scorePassed : UI.scoreRetry) + ' · ' + quizScore + ' / ' + totalQ + ' (' + pct + '%)</div>' +
         '<h4 class="panel-title">' + esc(lead) + '</h4>' +
+        finishNote +
         '<p class="result-note">' + esc(UI.quizPassMark) + '</p>' +
         '<div class="panel-actions">' +
           primaryBtn +
@@ -883,6 +901,7 @@
   var certDateDisplays = $$('.cert-live-date');
   var certSigDisplays = $$('.cert-live-sig');
   var certAvatars = $$('.cert-inst-avatar');
+  var certSection = $('#certificate');
   var certFrame = $('#cert-frame');
 
   function formattedToday() {
@@ -896,6 +915,14 @@
   }
 
   function renderCertificateUI() {
+    if (!CERTIFICATE_ENABLED) {
+      if (certSection) certSection.hidden = true;
+      if (certNameInput) certNameInput.disabled = true;
+      if (btnPrintCert) btnPrintCert.disabled = true;
+      if (btnDownloadCert) btnDownloadCert.disabled = true;
+      return;
+    }
+    if (certSection) certSection.hidden = false;
     var unlocked = allPassed();
     var p = passedCount();
     var t = lessons.length || 5;
@@ -941,7 +968,7 @@
 
   if (btnPrintCert) {
     btnPrintCert.addEventListener('click', function () {
-      if (!allPassed()) return;
+      if (!CERTIFICATE_ENABLED || !allPassed()) return;
       if (!progress.learnerName || !progress.learnerName.trim()) {
         if (certNameInput) certNameInput.focus();
       }
@@ -950,7 +977,7 @@
   }
 
   function downloadCertificatePng() {
-    if (!allPassed()) return;
+    if (!CERTIFICATE_ENABLED || !allPassed()) return;
     var learner = (progress.learnerName && progress.learnerName.trim()) || UI.defaultName;
     var inst = getInstructor(lessons[0]);
     var sigText = (inst.certSignature && inst.certSignature[lang]) || inst.name;

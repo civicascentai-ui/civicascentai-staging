@@ -897,3 +897,14 @@ dialog.cert-modal::backdrop{background:rgba(24,14,8,.68);backdrop-filter:blur(4p
 
 #lab, #instructor-bar, #lesson-panel, #certificate, #cert-frame { scroll-margin-top: 84px; }
 .cert-frame.reveal, .cert-section .reveal { opacity: 1 !important; transform: none !important; }
+
+.course-complete-banner{
+  margin:0 0 16px;padding:14px 18px;border-radius:14px;
+  background:#E6F6F1;border:2px solid #1E7E68;color:#0F4538;
+  font-size:17px;font-weight:800;line-height:1.4;
+}
+.finish-plain-line{
+  margin:0 0 10px;padding:10px 14px;border-radius:12px;
+  background:#E6F6F1;border:1.5px solid #1E7E68;color:#0F4538;
+  font-size:16.5px;font-weight:800;
+}
