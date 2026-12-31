@@ -4,712 +4,221 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Clase con Joseph — Instructor de IA Gratis | CivicAscent AI (Staging)</title>
-<meta name="description" content="Aprende IA cotidiana con Mr. Joseph, tu instructor de IA gratuito. Lecciones con voz paso a paso, subtítulos, comprobaciones y pruebas de 80% sin maestro humano.">
+<title>Lección 1: Detecta el error de la IA — Sr. Joseph | CivicAscent AI (Staging)</title>
+<meta name="description" content="Lección 1 con el Sr. Joseph: Detecta el error de la IA. Compara un folleto real con uno de IA, practica detectando errores, pregunta a Joseph y aprueba con 80%.">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/glitch-model/glitch-model.css">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido principal</a>
+<a class="skip" href="#opening">Ir al contenido principal</a>
 
 <header class="site-header">
-  <div class="wrap header-in">
-    <a class="brand" href="#top">
-      <img src="../assets/teachers/joseph-3d-head.webp" width="36" height="36" alt="">
-      <span class="brand-name">CivicAscent AI</span>
+  <div class="header-in">
+    <a class="brand" href="#opening">
+      <img src="../assets/teachers/joseph-3d-head.webp" width="28" height="28" alt="">
+      <span>CivicAscent AI</span>
     </a>
-    <div class="header-actions">
-      <div class="lang-pill" aria-label="Language">
+    <div class="header-controls">
+      <div class="lang-pill" aria-label="Idioma">
         <a href="../glitch-model.html" lang="en" hreflang="en" aria-label="View this page in English">EN</a><span lang="es">ES</span>
       </div>
-      <a class="btn-pill" href="#builder-path">Empieza gratis</a>
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-drawer" aria-label="Abrir menú de navegación">
-        <span></span><span></span>
-      </button>
+      <button type="button" class="hdr-btn" id="btn-mute" aria-pressed="false">🔊 Silenciar</button>
     </div>
   </div>
-  <nav class="nav-drawer" id="nav-drawer" aria-label="Section navigation" hidden>
-    <div class="nav-drawer-grid">
-      <a href="#teachers">Conoce a tus maestros <span aria-hidden="true">→</span></a>
-      <a href="#builder-path">La Ruta del Estudiante <span aria-hidden="true">→</span></a>
-      <a href="#for-me">Explora por meta <span aria-hidden="true">→</span></a>
-      <a href="#lab">Aprende con Joseph <span aria-hidden="true">→</span></a>
-      <a href="#faq">Preguntas frecuentes <span aria-hidden="true">→</span></a>
-      <a href="preview.html">Edificio de Joseph <span aria-hidden="true">→</span></a>
-    </div>
-  </nav>
 </header>
 
-<main id="main">
-  <!-- 1. Hero -->
-  <section class="opening" id="top">
-    <div class="wrap">
-      <div class="hero-grid">
-        <figure class="hero-stage-wrap">
-          <div class="hero-stage">
-            <img class="hero-stage-full" src="../assets/pixar3d/01-frontdoor-joseph.webp" srcset="../assets/pixar3d/01-frontdoor-joseph.webp 1x, ../assets/pixar3d/01-frontdoor-joseph-2x.webp 2x" alt="Sr. Joseph, tu anfitrión de IA, dándote la bienvenida en la puerta principal de CivicAscent AI" width="960" height="540" fetchpriority="high">
-          </div>
-          <figcaption class="hero-welcome">“Bienvenido — soy el Sr. Joseph. Pasa adelante y aprendamos IA cotidiana un paso tranquilo a la vez.”</figcaption>
-        </figure>
-        <div class="hero-copy-col">
-          <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span><strong>100% Gratis</strong> · Instructor de IA · English &amp; Español</span></div>
-          <h1>Tu instructor de IA dirige toda la clase. <span class="accent-line">Sin maestro humano.</span></h1>
-          <p class="hero-copy">Lecciones gratis con voz, subtítulos, preguntas de repaso y pruebas al 80% — en inglés y español, a tu propio ritmo.</p>
-          <div class="hero-cta-row">
-            <a class="btn-pill btn-pill-lg" href="#lab">Empezar clase con Joseph</a>
-          </div>
-          <p class="hero-trust-note"><span aria-hidden="true">✓</span> Siempre gratis · Sin cuenta · Organización sin fines de lucro 501(c)(3)</p>
-        </div>
+<main>
+  <!-- Paso 1 y 2: Bienvenida a pantalla completa del Sr. Joseph -->
+  <section class="opening-stage" id="opening" aria-label="Bienvenida del Sr. Joseph">
+    <video class="stage-video" id="stage-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph dándote la bienvenida a la Lección 1"></video>
+    <div class="stage-scrim" aria-hidden="true"></div>
+
+    <div class="stage-top-bar">
+      <div class="stage-teacher-tag">Sr. Joseph · Lección 1</div>
+      <div class="stage-tiny-controls" id="stage-tiny-controls" hidden>
+        <button type="button" class="tiny-btn" id="stage-pause">⏸ Pausar</button>
+        <button type="button" class="tiny-btn" id="stage-mute" aria-pressed="false">🔊 Silenciar</button>
       </div>
+    </div>
+
+    <div class="stage-overlay">
+      <div class="beat-progress" aria-hidden="true">
+        <div class="beat-bar"></div>
+        <div class="beat-bar"></div>
+        <div class="beat-bar"></div>
+      </div>
+      <p class="subtitle-box" id="stage-subtitle" aria-live="polite">Hola — soy el Sr. Joseph. Toca abajo para escuchar la bienvenida de la Lección 1.</p>
+      <div class="stage-action-slot" id="stage-action-slot"></div>
     </div>
   </section>
 
-  <!-- 2. Dark Program Strip -->
-  <section class="team-strip" id="workforce">
+  <!-- Pasos 3–8: Flujo de la Lección 1 -->
+  <section class="flow-section" id="lesson-flow" hidden aria-label="Lección 1: Detecta el error de la IA">
     <div class="wrap">
-      <div class="avatar-stack" aria-hidden="true">
-        <img src="../assets/teachers/delgado.webp" alt="" width="52" height="52">
-        <img src="../assets/teachers/whitfield.webp" alt="" width="52" height="52">
-        <img class="center-av" src="../assets/teachers/joseph-3d-head.webp" alt="" width="64" height="64">
-        <img src="../assets/teachers/rivera.webp" alt="" width="52" height="52">
-        <img src="../assets/teachers/brooks.webp" alt="" width="52" height="52">
-      </div>
-      <h2>Edificio de <span>Joseph</span></h2>
-      <p>Seis salas gratuitas donde puedes escuchar, practicar, jugar y verificar información a tu propio ritmo.</p>
-      <a class="btn-outline-warm" href="preview.html">Explora el Edificio de Joseph <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <!-- 3. The Learner's Path + Featured Track + Explore by Goal -->
-    <!-- 2b. Hallway Walk: Meet Your Teachers -->
-  <section class="hallway-teachers" id="teachers">
-    <div class="wrap">
-      <div class="section-eyebrow">Por el pasillo · Seis maestros de IA</div>
-      <h2>Recorre el pasillo</h2>
-      <p class="hallway-sub">Sigue al Sr. Joseph por el pasillo, una puerta a la vez. Desliza o toca Siguiente puerta para entrar a cada salón.</p>
-      <div class="hallway-banner">
-        <img src="../assets/pixar3d/02-hallway.webp" srcset="../assets/pixar3d/02-hallway.webp 1x, ../assets/pixar3d/02-hallway-2x.webp 2x" alt="Pasillo de CivicAscent AI hacia seis salones con maestros de IA" width="960" height="540" loading="lazy">
-      </div>
-      <div class="hallway-walk" id="hallway-walk" tabindex="0" aria-roledescription="carousel" aria-label="Recorrido por el pasillo: seis salones con maestros de IA">
-        <div class="hallway-nav">
-          <button type="button" class="hallway-step-btn" id="hallway-prev" aria-label="Puerta anterior">← Atrás</button>
-          <div class="hallway-status" id="hallway-status">Puerta 1 de 6 · Salón 101</div>
-          <button type="button" class="hallway-step-btn hallway-step-next" id="hallway-next" aria-label="Siguiente puerta">Siguiente puerta →</button>
-        </div>
-        <div class="hallway-dots" role="group" aria-label="Elige una puerta del pasillo">
-          <button type="button" class="hallway-dot" data-door-index="0" data-teacher="joseph" aria-label="Puerta 1: Salón 101 — Sr. Joseph" aria-current="step"></button>
-          <button type="button" class="hallway-dot" data-door-index="1" data-teacher="delgado" aria-label="Puerta 2: Laboratorio de Práctica — Sr. Delgado"></button>
-          <button type="button" class="hallway-dot" data-door-index="2" data-teacher="whitfield" aria-label="Puerta 3: Biblioteca — Sra. Whitfield"></button>
-          <button type="button" class="hallway-dot" data-door-index="3" data-teacher="rivera" aria-label="Puerta 4: Teatro — Sra. Rivera"></button>
-          <button type="button" class="hallway-dot" data-door-index="4" data-teacher="brooks" aria-label="Puerta 5: Sala de Juegos — Sr. Brooks"></button>
-          <button type="button" class="hallway-dot" data-door-index="5" data-teacher="carter" aria-label="Puerta 6: Sala de Conferencias — Sr. Carter"></button>
-        </div>
-        <div class="room-spotlight" id="room-spotlight" aria-live="polite" aria-atomic="true">
-          <div class="room-spot-media">
-            <img id="room-spot-scene" src="../assets/pixar3d/03-classroom101.webp" srcset="../assets/pixar3d/03-classroom101.webp 1x, ../assets/pixar3d/03-classroom101-2x.webp 2x" alt="Salón 101" width="960" height="540">
-            <div class="room-spot-portrait-inset">
-              <img id="room-spot-portrait" src="../assets/teachers/joseph-keyframe.webp" srcset="../assets/teachers/joseph-keyframe.webp 1x, ../assets/teachers/joseph-keyframe-2x.webp 2x" alt="Sr. Joseph" width="120" height="160">
-            </div>
-          </div>
-          <div class="room-spot-body">
+      <!-- Paso 3: Plan de clase -->
+      <div class="flow-card" id="stage-plan" hidden>
+        <div class="flow-kicker">Lección 1 · Salón 101 · Sr. Joseph</div>
+        <h1 class="flow-title">Plan de clase: Detecta el error de la IA</h1>
+        <p class="flow-lead">Una lección corta y completa que puedes terminar a tu propio ritmo.</p>
+        <ol class="plan-list">
+          <li class="plan-row">
+            <span class="plan-num">1</span>
             <div>
-              <div class="room-spot-room" id="room-spot-room">Salón 101 · Anfitrión</div>
-              <h3 class="room-spot-name" id="room-spot-name">Sr. Joseph</h3>
+              <div class="plan-row-title">Compara un folleto real y uno de IA</div>
+              <div class="plan-row-desc">Ve lado a lado qué cambió la IA y qué quedó correcto.</div>
             </div>
-            <p class="room-spot-intro" id="room-spot-intro">Bienvenido. Soy el Sr. Joseph, tu anfitrión en CivicAscent AI. Te recibo en la puerta principal y enseño IA cotidiana paso a paso en el Salón 101.</p>
-            <div class="room-spot-actions">
-              <a class="btn-pill" id="room-spot-cta" href="#lab">Entrar al salón →</a>
-              <button type="button" class="play-inline-btn" id="room-spot-speak">
-                <span class="play-orb" aria-hidden="true">▶</span>
-                <span>Escuchar bienvenida</span>
-              </button>
+          </li>
+          <li class="plan-row">
+            <span class="plan-num">2</span>
+            <div>
+              <div class="plan-row-title">Pregunta de comprobación</div>
+              <div class="plan-row-desc">Confirma qué datos no coincidieron con la fuente real.</div>
+            </div>
+          </li>
+          <li class="plan-row">
+            <span class="plan-num">3</span>
+            <div>
+              <div class="plan-row-title">Práctica interactiva con folletos</div>
+              <div class="plan-row-desc">Toca cada dato incorrecto en el folleto de IA y recibe respuesta al instante.</div>
+            </div>
+          </li>
+          <li class="plan-row">
+            <span class="plan-num">4</span>
+            <div>
+              <div class="plan-row-title">Pregunta a Joseph (P&amp;R)</div>
+              <div class="plan-row-desc">Toca preguntas comunes sobre por qué falla la IA y cómo verificar rápido.</div>
+            </div>
+          </li>
+          <li class="plan-row">
+            <span class="plan-num">5</span>
+            <div>
+              <div class="plan-row-title">Prueba final (80% para aprobar)</div>
+              <div class="plan-row-desc">Cinco preguntas cortas — obtén 4 de 5 o más para aprobar la Lección 1.</div>
+            </div>
+          </li>
+        </ol>
+        <button type="button" class="btn-primary" id="btn-begin-lesson">Comenzar Lección 1</button>
+      </div>
+
+      <!-- Paso 4: Enseñanza (Folleto real vs Folleto de IA lado a lado) -->
+      <div class="teach-wrap" id="stage-teach" hidden>
+        <div class="teach-hero">
+          <video class="stage-video" poster="../assets/pixar3d/scene-joseph.webp" playsinline muted preload="none" aria-label="Sr. Joseph enseñando la Lección 1"></video>
+          <div class="stage-scrim" aria-hidden="true"></div>
+          <div class="stage-top-bar">
+            <div class="stage-teacher-tag">Clase · Detecta el error de la IA</div>
+            <div class="stage-tiny-controls" id="teach-tiny-controls" hidden>
+              <button type="button" class="tiny-btn" id="teach-pause">⏸ Pausar</button>
+              <button type="button" class="tiny-btn" id="teach-mute" aria-pressed="false">🔊 Silenciar</button>
+            </div>
+          </div>
+          <div class="stage-overlay">
+            <p class="subtitle-box" id="teach-subtitle" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="flyer-compare" aria-label="Folleto real comparado lado a lado con folleto de IA">
+          <div class="flyer flyer-real">
+            <span class="flyer-badge">Folleto real</span>
+            <h2 class="flyer-heading">Taller comunitario</h2>
+            <div class="flyer-rows">
+              <div class="flyer-row"><span class="flyer-row-label">Día</span><span class="flyer-row-val">Viernes</span></div>
+              <div class="flyer-row"><span class="flyer-row-label">Hora</span><span class="flyer-row-val">2 PM</span></div>
+              <div class="flyer-row"><span class="flyer-row-label">Lugar</span><span class="flyer-row-val">Salón Este</span></div>
+              <div class="flyer-row"><span class="flyer-row-label">Precio</span><span class="flyer-row-val">Gratis</span></div>
+            </div>
+          </div>
+
+          <div class="flyer flyer-ai" id="teach-ai-flyer">
+            <span class="flyer-badge">Folleto de IA</span>
+            <h2 class="flyer-heading">Taller comunitario</h2>
+            <div class="flyer-rows">
+              <div class="flyer-row" id="teach-ai-day"><span class="flyer-row-label">Día</span><span class="flyer-row-val">Jueves</span></div>
+              <div class="flyer-row" id="teach-ai-time"><span class="flyer-row-label">Hora</span><span class="flyer-row-val">3 PM</span></div>
+              <div class="flyer-row" id="teach-ai-place"><span class="flyer-row-label">Lugar</span><span class="flyer-row-val">Salón Este</span></div>
+              <div class="flyer-row" id="teach-ai-price"><span class="flyer-row-label">Precio</span><span class="flyer-row-val">$15</span></div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="path-section" id="builder-path">
-    <div class="wrap">
-      <div class="eyebrow-rules">5 Lecciones Guiadas · Comprobaciones · Prueba 80% · EN &amp; ES</div>
-      <div class="path-head">
-        <h2>El Camino del <em class="serif-accent">Estudiante</em></h2>
-        <p>Mr. Joseph enseña cada paso, comprueba tu comprensión y te guía en cada prueba — sin necesitar un maestro humano.</p>
-      </div>
-      <nav class="phase-nav" aria-label="Learning stages">
-        <a class="p1" href="#phase-1">Comienza</a>
-        <span class="arr" aria-hidden="true">→</span>
-        <a class="p2" href="#phase-2">Practica</a>
-        <span class="arr" aria-hidden="true">→</span>
-        <a class="p3" href="#phase-3">Úsalo cada día</a>
-      </nav>
-
-      <div class="timeline">
-        
-        <article class="phase reveal" id="phase-1" data-phase="1">
-          <div class="phase-badge" aria-hidden="true"><div class="phase-badge-in">✦</div></div>
-          <div class="phase-label">Etapa Uno</div>
-          <h3>Comienza</h3>
-          <p class="phase-desc">Comprende qué es un asistente de IA, cómo hacer peticiones claras y por qué verificar los datos siempre va primero.</p>
-          <div class="topic-chips"><span class="topic-chip">Palabras claras</span><span class="topic-chip">Verifica primero</span><span class="topic-chip">Audio corto</span></div>
-          <button type="button" class="clip-trigger" data-play-clip="0">
-            <span class="mini-play" aria-hidden="true">▶</span>
-            <span>Conoce al asistente</span>
-            <span class="dur">0:35</span>
-          </button>
-          <div class="course-group">
-            
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Nivel 1: Fundamentos de IA</span>
-                    <span class="course-count">5 lecciones de audio</span>
-                  </div>
-                  <p class="course-blurb">Lecciones breves y tranquilas sobre IA conversacional, peticiones claras, seguimiento, voz y tareas reales.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Lecciones seleccionadas</div>
-                <ul class="lesson-list">
-                  <li><a href="building/theater.html">Conoce al asistente</a><span class="lesson-dur">0:35</span></li>
-                  <li><a href="building/theater.html">Hacer peticiones sin miedo</a><span class="lesson-dur">0:30</span></li>
-                  <li><a href="building/theater.html">La conversación es el superpoder</a><span class="lesson-dur">0:28</span></li>
-                </ul>
-                <a class="course-cta" href="building/classroom.html">Abrir el Salón de Clases <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Guía de inicio y curso completo</span>
-                    <span class="course-count">2 rutas de inicio</span>
-                  </div>
-                  <p class="course-blurb">Empieza con pasos sencillos para preguntar, revisar y proteger tu información desde el primer día.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Guías seleccionadas</div>
-                <ul class="lesson-list">
-                  <li><a href="learn.html">Comienza a aprender IA hoy</a></li>
-                  <li><a href="course.html">Nivel 1: Curso de Fundamentos</a></li>
-                </ul>
-                <a class="course-cta" href="learn.html">Ir a la página de aprendizaje <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-          </div>
-        </article>
-        <article class="phase reveal" id="phase-2" data-phase="2">
-          <div class="phase-badge" aria-hidden="true"><div class="phase-badge-in">◈</div></div>
-          <div class="phase-label">Etapa Dos</div>
-          <h3>Practica</h3>
-          <p class="phase-desc">Construye una petición real paso a paso, detecta errores en un juego interactivo y practica con calma.</p>
-          <div class="topic-chips"><span class="topic-chip">Reto de 60 seg</span><span class="topic-chip">Envíalo o Arréglalo</span><span class="topic-chip">Práctica segura</span></div>
-          <button type="button" class="clip-trigger" data-play-clip="1">
-            <span class="mini-play" aria-hidden="true">▶</span>
-            <span>Hacer peticiones sin miedo</span>
-            <span class="dur">0:30</span>
-          </button>
-          <div class="course-group">
-            
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Laboratorio de Práctica y Reto de 60 Segundos</span>
-                    <span class="course-count">Constructor de 5 pasos</span>
-                  </div>
-                  <p class="course-blurb">Elige una tarea cotidiana y arma una petición clara con meta, contexto, límites y resultado.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Actividades seleccionadas</div>
-                <ul class="lesson-list">
-                  <li><a href="building/practice-lab.html">Reto práctico de 60 segundos</a></li>
-                  <li><a href="practice-sandbox.html">Espacio de Práctica</a></li>
-                </ul>
-                <a class="course-cta" href="building/practice-lab.html">Abrir el Laboratorio de Práctica <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Sala de Juegos: Envíalo o Arréglalo</span>
-                    <span class="course-count">Práctica interactiva</span>
-                  </div>
-                  <p class="course-blurb">Entrena tu ojo para detectar datos faltantes, información sin verificar y detalles privados antes de enviar.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Juego seleccionado</div>
-                <ul class="lesson-list">
-                  <li><a href="building/games-room.html">Envíalo o Arréglalo</a></li>
-                </ul>
-                <a class="course-cta" href="building/games-room.html">Jugar en la Sala de Juegos <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Biblioteca y Verificación</span>
-                    <span class="course-count">Recursos de consulta</span>
-                  </div>
-                  <p class="course-blurb">Consulta guías claras para revisar fuentes confiables y comprobar fechas y autores antes de confiar en un texto.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Sala recomendada</div>
-                <ul class="lesson-list">
-                  <li><a href="building/library.html">Explorar la Biblioteca</a></li>
-                </ul>
-                <a class="course-cta" href="building/library.html">Abrir la Biblioteca <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-          </div>
-        </article>
-        <article class="phase reveal" id="phase-3" data-phase="3">
-          <div class="phase-badge" aria-hidden="true"><div class="phase-badge-in">▲</div></div>
-          <div class="phase-label">Etapa Tres</div>
-          <h3>Úsalo Cada Día</h3>
-          <p class="phase-desc">Aplica la IA a mensajes cotidianos, herramientas de voz, accesibilidad y metas laborales reales.</p>
-          <div class="topic-chips"><span class="topic-chip">Voz y lectura</span><span class="topic-chip">Trabajo diario</span><span class="topic-chip">Comunidad</span></div>
-          <button type="button" class="clip-trigger" data-play-clip="4">
-            <span class="mini-play" aria-hidden="true">▶</span>
-            <span>Pon la IA a trabajar</span>
-            <span class="dur">0:39</span>
-          </button>
-          <div class="course-group">
-            
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Voz y Accesibilidad</span>
-                    <span class="course-count">Audio y lectura cómoda</span>
-                  </div>
-                  <p class="course-blurb">Usa dictado por voz, texto más grande y contraste cómodo mientras proteges tu información privada.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Lecciones seleccionadas</div>
-                <ul class="lesson-list">
-                  <li><a href="building/theater.html">Voz y accesibilidad</a><span class="lesson-dur">0:28</span></li>
-                  <li><a href="accessibility.html">Opciones de accesibilidad</a></li>
-                </ul>
-                <a class="course-cta" href="accessibility.html">Ver Accesibilidad <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-            <details class="course-row">
-              <summary>
-                <div>
-                  <div class="course-meta">
-                    <span class="course-title">Pon la IA a Trabajar y Veteranos</span>
-                    <span class="course-count">Rutas del mundo real</span>
-                  </div>
-                  <p class="course-blurb">Completa una tarea real, verifica la información importante y traduce experiencia en lenguaje laboral claro.</p>
-                </div>
-                <span class="plus-orb" aria-hidden="true">+</span>
-              </summary>
-              <div class="course-body">
-                <div class="selected-lbl">Lecciones seleccionadas</div>
-                <ul class="lesson-list">
-                  <li><a href="building/theater.html">Pon la IA a trabajar</a><span class="lesson-dur">0:39</span></li>
-                  <li><a href="veterans.html">Recursos para Veteranos</a></li>
-                </ul>
-                <a class="course-cta" href="veterans.html">Explorar Veteranos <span aria-hidden="true">→</span></a>
-              </div>
-            </details>
-          </div>
-        </article>
+        <div class="stage-action-slot" id="teach-action-slot"></div>
       </div>
 
-      <!-- Standalone Featured Track Card -->
-      <div class="track-card reveal" id="community-track">
-        <div class="track-head">
-          <div class="track-icon" aria-hidden="true">★</div>
-          <div>
-            <div class="track-eyebrow">Ruta Comunitaria</div>
-            <h3>Veteranos, Familias y Aliados</h3>
-            <div class="track-meta">Guías reales en staging · 100% Gratis · ES y EN</div>
-          </div>
-        </div>
-        <p class="track-desc">Recursos dedicados para veteranos, estudiantes que prefieren audio o lectura clara, y bibliotecas o grupos comunitarios que ofrecen clases gratuitas.</p>
-        <div class="topic-chips"><span class="topic-chip">Veteranos</span><span class="topic-chip">Accesibilidad</span><span class="topic-chip">Biblioteca</span><span class="topic-chip">Aliados</span></div>
-        <details class="track-details">
-          <summary><span class="t-plus" aria-hidden="true">+</span> <span>Ver guías incluidas</span></summary>
-          <ul class="lesson-list" style="margin-top:12px">
-            <li><a href="programs.html">Programas Comunitarios</a></li>
-            <li><a href="veterans.html">Recursos para Veteranos</a></li>
-            <li><a href="building/conference.html">Sala de Conferencias y Aliados</a></li>
-            <li><a href="accessibility.html">Accesibilidad y Lectura</a></li>
-          </ul>
-        </details>
-        <a class="btn-pill btn-pill-navy" href="programs.html">Explorar programas <span aria-hidden="true">↗</span></a>
-        <p class="track-note">Gratis para cada estudiante y aliado comunitario</p>
+      <!-- Paso 5: Comprobación -->
+      <div class="flow-card" id="stage-check" hidden>
+        <div class="flow-kicker">Comprobación</div>
+        <h2 class="flow-title" id="check-question"></h2>
+        <div class="choice-list" id="check-options"></div>
+        <div class="feedback-box" id="check-feedback" hidden aria-live="polite"></div>
+        <div class="stage-action-slot" id="check-action-slot"></div>
       </div>
 
-      <div class="path-bridge reveal">
-        <a class="btn-pill btn-pill-dark" href="preview.html">Entrar al Edificio de Joseph <span aria-hidden="true">→</span></a>
-        <a class="sub-link-center" href="learn.html">Ver todas las guías de aprendizaje gratis <span aria-hidden="true">→</span></a>
-      </div>
+      <!-- Paso 6: Práctica interactiva -->
+      <div class="flow-card" id="stage-practice" hidden>
+        <div class="flow-kicker">Práctica interactiva</div>
+        <h2 class="flow-title">Toca cada dato incorrecto en el folleto de IA</h2>
+        <p class="flow-lead">Compara con el folleto real a la izquierda y toca los 3 errores en el folleto de la IA.</p>
+        <div class="practice-counter" id="practice-counter" aria-live="polite">0 de 3 errores encontrados</div>
 
-      <!-- "Is this for me?" / Explore by Goal Card -->
-      <div class="goal-card reveal" id="for-me">
-        <div class="goal-eyebrow">Tu punto de partida</div>
-        <h2>¿Es esto <em class="serif-accent">para mí?</em></h2>
-        <p class="intro-p">Cada lección usa lenguaje sencillo y pasos cortos. Primero entiendes por qué importa cada hábito y luego lo practicas con una tarea real.</p>
-        <p class="intro-p">Elige abajo la meta que más se parece a ti para ir directo a la sala o guía adecuada.</p>
-        <a class="goal-jump" href="#lab">Escucha una lección con Joseph <span aria-hidden="true">↓</span></a>
-        <div class="goal-subhead">Explora por meta</div>
-        <div class="goal-list">
-          
-          <details class="goal-item">
-            <summary>
-              <div class="goal-item-l">
-                <span class="goal-ic" aria-hidden="true">📖</span>
-                <div>
-                  <div class="goal-title">Soy principiante total en IA</div>
-                  <p class="goal-desc">Empieza en español claro y sin tecnicismos: haz una buena pregunta, verifica la respuesta y cuida tu privacidad.</p>
-                </div>
-              </div>
-              <span class="chev" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="goal-links">
-              <a href="learn.html">Comienza aquí <span aria-hidden="true">→</span></a><a href="building/classroom.html">Salón de Clases <span aria-hidden="true">→</span></a><a href="course.html">Curso Nivel 1 <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
-          <details class="goal-item">
-            <summary>
-              <div class="goal-item-l">
-                <span class="goal-ic" aria-hidden="true">★</span>
-                <div>
-                  <div class="goal-title">Soy veterano y quiero traducir mi experiencia</div>
-                  <p class="goal-desc">Practica cómo describir tus habilidades de servicio en lenguaje laboral diario sin compartir expedientes privados.</p>
-                </div>
-              </div>
-              <span class="chev" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="goal-links">
-              <a href="veterans.html">Veteranos <span aria-hidden="true">→</span></a><a href="building/practice-lab.html">Laboratorio de Práctica <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
-          <details class="goal-item">
-            <summary>
-              <div class="goal-item-l">
-                <span class="goal-ic" aria-hidden="true">🔊</span>
-                <div>
-                  <div class="goal-title">Prefiero audio, voz o texto más grande</div>
-                  <p class="goal-desc">Escucha lecciones cortas con subtítulos y usa opciones cómodas de lectura y accesibilidad.</p>
-                </div>
-              </div>
-              <span class="chev" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="goal-links">
-              <a href="building/theater.html">Teatro de Audio <span aria-hidden="true">→</span></a><a href="accessibility.html">Accesibilidad <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
-          <details class="goal-item">
-            <summary>
-              <div class="goal-item-l">
-                <span class="goal-ic" aria-hidden="true">🌐</span>
-                <div>
-                  <div class="goal-title">Quiero aprender en español o cambiar a inglés</div>
-                  <p class="goal-desc">Todo el Edificio de Joseph y esta página están disponibles en ambos idiomas con un solo toque.</p>
-                </div>
-              </div>
-              <span class="chev" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="goal-links">
-              <a href="preview.html">Edificio de Joseph (ES) <span aria-hidden="true">→</span></a><a href="building/classroom.html">Salón de Clases (ES) <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
-          <details class="goal-item">
-            <summary>
-              <div class="goal-item-l">
-                <span class="goal-ic" aria-hidden="true">✓</span>
-                <div>
-                  <div class="goal-title">Quiero verificar datos y ahorrar tiempo</div>
-                  <p class="goal-desc">Practica detectar borradores riesgosos y armar peticiones reutilizables para tareas cotidianas.</p>
-                </div>
-              </div>
-              <span class="chev" aria-hidden="true">⌄</span>
-            </summary>
-            <div class="goal-links">
-              <a href="building/games-room.html">Sala de Juegos <span aria-hidden="true">→</span></a><a href="building/practice-lab.html">Laboratorio de Práctica <span aria-hidden="true">→</span></a><a href="building/library.html">Biblioteca <span aria-hidden="true">→</span></a>
-            </div>
-          </details>
-        </div>
-        <div class="facts-strip">
-          <div class="facts-badges"><span class="fact-tag">100% Gratis</span><span class="fact-tag">Sin fines de lucro 501(c)(3)</span><span class="fact-tag">Español e Inglés</span><span class="fact-tag">Sin cuenta</span></div>
-          <h3>Hecho para personas reales, no solo expertos</h3>
-          <div class="facts-sub">CivicAscent AI · EIN 42-5300126</div>
-          <p>Diseñado para veteranos, adultos mayores, estudiantes de inglés, personas con discapacidades y familias de bajos ingresos. Todas las salas del Edificio de Joseph están abiertas hoy sin costo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Clip Player: Learn with Joseph -->
-  <section class="samples" id="lab">
-    <div class="wrap">
-      <div class="section-eyebrow">Clase Completa Guiada por IA · Sin Maestro Humano</div>
-      <h2>Clase con Joseph</h2>
-      <p class="samples-sub">Mr. Joseph enseña las 5 lecciones del Nivel 1 paso a paso con voz, subtítulos, preguntas de comprobación, comentarios al instante y una prueba de 80%.</p>
-
-      <div class="instructor-bar" id="instructor-bar">
-        <div class="inst-identity">
-          <img class="inst-avatar" id="inst-avatar" src="../assets/teachers/joseph-3d-head.webp" alt="Joseph, tu instructor de IA" width="52" height="52">
-          <div class="inst-meta">
-            <div class="inst-name-row">
-              <span class="inst-name" id="inst-name">Mr. Joseph</span>
-              <span class="inst-role" id="inst-role">Anfitrión de IA e Instructor del Salón de Clases</span>
-            </div>
-            <p class="inst-intro" id="inst-intro">Hola, soy Mr. Joseph, tu anfitrión de IA e instructor del Salón de Clases. Enseño cada paso, reviso tus respuestas y te guío en cada prueba. No necesitas un maestro humano.</p>
-          </div>
-        </div>
-        <div class="course-progress-box" aria-live="polite">
-          <div class="course-progress-text" id="course-progress-text">0 de 5 lecciones aprobadas</div>
-          <div class="course-progress-track" role="progressbar" aria-label="Progreso del curso">
-            <div class="course-progress-fill" id="course-progress-fill"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="course-complete-banner" id="course-complete-banner" aria-live="polite" hidden></div>
-
-      <div class="step-pills" id="step-pills" aria-label="Pasos de la lección"></div>
-
-      <div class="player-layout">
-        <div>
-          <div class="stage-box">
-            <img class="stage-bg" id="stage-bg" src="../assets/pixar3d/03-classroom101.webp" alt="" width="1200" height="675">
-<div class="stage-overlay">
-              <div class="stage-top">
-                <span class="stage-pill" id="stage-kicker">Lección 1 · Salón de Clases · Paso 1 de 2</span>
-              </div>
-              <button type="button" class="stage-center-play" id="stage-center-play">Escuchar paso</button>
-              <div class="stage-subs" id="stage-subs" aria-live="polite"></div>
+        <div class="flyer-compare">
+          <div class="flyer flyer-real">
+            <span class="flyer-badge">Folleto real</span>
+            <h3 class="flyer-heading">Taller comunitario</h3>
+            <div class="flyer-rows">
+              <div class="flyer-row"><span class="flyer-row-label">Día</span><span class="flyer-row-val">Viernes</span></div>
+              <div class="flyer-row"><span class="flyer-row-label">Hora</span><span class="flyer-row-val">2 PM</span></div>
+              <div class="flyer-row"><span class="flyer-row-label">Lugar</span><span class="flyer-row-val">Salón Este</span></div>
+              <div class="flyer-row"><span class="flyer-row-label">Precio</span><span class="flyer-row-val">Gratis</span></div>
             </div>
           </div>
-          <div class="stage-controls">
-            <button type="button" class="ctrl-btn primary" id="btn-play">Reproducir</button>
-            <button type="button" class="ctrl-btn" id="btn-replay">Repetir</button>
-            <button type="button" class="ctrl-btn" id="btn-speed" aria-pressed="false">Velocidad: Normal</button>
-            <button type="button" class="ctrl-btn" id="btn-voice-lang">Voz: ES</button>
-            <button type="button" class="ctrl-btn" id="btn-mute">Silenciar</button>
-            <button type="button" class="ctrl-btn help-btn" id="btn-help" aria-expanded="false">Ayúdame</button>
-          </div>
-          <div class="help-panel" id="help-panel" aria-live="polite" hidden></div>
-        </div>
 
-        <div>
-          <div id="lesson-panel" aria-live="polite"></div>
-          <div class="lesson-side-meta">
-            <h3 class="clip-active-title" id="clip-active-title">Conoce al asistente</h3>
-            <p class="clip-active-desc" id="clip-active-desc">Comprende la IA de conversación y por qué los datos importantes aún necesitan verificación.</p>
-            <a class="clip-active-link" id="clip-active-link" href="building/classroom.html">Abrir Salón de Clases →</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="playlist-bar">
-        <div class="playlist-head">
-          <span class="clip-counter" id="clip-counter">Lección 1 de 5</span>
-          <div class="nav-arrows">
-            <button type="button" class="arrow-btn" id="btn-prev" aria-label="Lección anterior">←</button>
-            <button type="button" class="arrow-btn" id="btn-next" aria-label="Siguiente lección">→</button>
-          </div>
-        </div>
-        <div class="playlist-track" role="list">
-          <button type="button" class="playlist-card" role="listitem" aria-pressed="true">
-            <img class="pl-thumb" src="../assets/pixar3d/03-classroom101.webp" alt="" width="56" height="40">
-            <div class="pl-info">
-              <div class="pl-kicker">Lección 1 · Salón de Clases</div>
-              <div class="pl-title">Conoce al asistente</div>
+          <div class="flyer flyer-ai">
+            <span class="flyer-badge">Folleto IA · Toca errores</span>
+            <h3 class="flyer-heading">Taller comunitario</h3>
+            <div class="flyer-rows">
+              <button type="button" class="flyer-row flyer-tap" data-detail="day" aria-pressed="false"><span class="flyer-row-label">Día</span><span class="flyer-row-val">Jueves</span></button>
+              <button type="button" class="flyer-row flyer-tap" data-detail="time" aria-pressed="false"><span class="flyer-row-label">Hora</span><span class="flyer-row-val">3 PM</span></button>
+              <button type="button" class="flyer-row flyer-tap" data-detail="place" aria-pressed="false"><span class="flyer-row-label">Lugar</span><span class="flyer-row-val">Salón Este</span></button>
+              <button type="button" class="flyer-row flyer-tap" data-detail="price" aria-pressed="false"><span class="flyer-row-label">Precio</span><span class="flyer-row-val">$15</span></button>
             </div>
-            <span class="pl-dur">0:35</span>
-          </button>
-          <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/pixar3d/04-practicelab.webp" alt="" width="56" height="40">
-            <div class="pl-info">
-              <div class="pl-kicker">Lección 2 · Laboratorio</div>
-              <div class="pl-title">Hacer peticiones sin miedo</div>
-            </div>
-            <span class="pl-dur">0:30</span>
-          </button>
-          <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/pixar3d/06-theater.webp" alt="" width="56" height="40">
-            <div class="pl-info">
-              <div class="pl-kicker">Lección 3 · Teatro</div>
-              <div class="pl-title">La conversación es el superpoder</div>
-            </div>
-            <span class="pl-dur">0:28</span>
-          </button>
-          <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/pixar3d/05-library.webp" alt="" width="56" height="40">
-            <div class="pl-info">
-              <div class="pl-kicker">Lección 4 · Biblioteca</div>
-              <div class="pl-title">Voz y accesibilidad</div>
-            </div>
-            <span class="pl-dur">0:28</span>
-          </button>
-          <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
-            <img class="pl-thumb" src="../assets/pixar3d/08-gamesroom.webp" alt="" width="56" height="40">
-            <div class="pl-info">
-              <div class="pl-kicker">Lección 5 · Sala de Juegos</div>
-              <div class="pl-title">Pon la IA a trabajar</div>
-            </div>
-            <span class="pl-dur">0:39</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Certificate Section -->
-  <section class="cert-section" id="certificate" hidden>
-    <div class="wrap cert-grid">
-      <div class="reveal">
-        <div class="section-eyebrow">Se desbloquea al aprobar las 5 pruebas (80%+)</div>
-        <h2>Certificado de Finalización</h2>
-        <div class="cert-status-badge is-locked" id="cert-status-badge">Bloqueado · 0 de 5 lecciones aprobadas</div>
-        <p id="cert-lock-msg">Aprueba las 5 lecciones (80% o más en cada prueba) para desbloquear tu certificado. Progreso guardado solo en este dispositivo.</p>
-
-        <div class="cert-controls">
-          <label class="cert-label" for="cert-name-input">Tu nombre completo para el certificado</label>
-          <input type="text" class="cert-input" id="cert-name-input" placeholder="Escribe tu nombre al desbloquearlo" autocomplete="name" disabled>
-          <div class="cert-btn-row">
-            <button type="button" class="btn-pill" id="btn-print-cert" disabled>Imprimir certificado</button>
-            <button type="button" class="ctrl-btn" id="btn-download-cert" disabled>Descargar PNG</button>
-            <a class="ctrl-btn" href="#lab">Volver a la clase ↑</a>
           </div>
         </div>
-      </div>
-      <div class="cert-frame is-locked reveal" id="cert-frame">
-        <div class="cert-graphic" id="cert-print-sheet">
-          <div class="cert-org">CivicAscent AI · Organización 501(c)(3)</div>
-          <div class="cert-sub">Certificado de Finalización · Nivel 1</div>
-          <p class="cert-name cert-live-name">Tu nombre aquí</p>
-          <p class="cert-award">Completó las 5 lecciones de IA Cotidiana (80%+ en cada prueba)</p>
-          <p class="cert-live-date">Bloqueado · 0 de 5 lecciones aprobadas</p>
-          <div class="cert-seals"><span class="cert-seal">5 de 5 Aprobadas</span><span class="cert-seal">Pruebas 80%+</span><span class="cert-seal">Verificar Primero</span><span class="cert-seal">EIN 42-5300126</span></div>
-          <div class="cert-sig-row">
-            <img class="cert-inst-avatar" src="../assets/teachers/joseph-3d-head.webp" alt="Joseph, tu instructor de IA" width="34" height="34">
-            <span class="cert-live-sig">Joseph · Instructor de IA, CivicAscent AI</span>
-          </div>
-        </div>
-        <button type="button" class="cert-preview-btn" id="open-cert-modal"><span aria-hidden="true">🔍</span> Ver certificado</button>
-      </div>
-    </div>
-    <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
-      <div class="modal-head">
-        <h3 id="cert-modal-title">Certificado de Finalización</h3>
-        <div class="modal-actions">
-          <button type="button" class="modal-btn" id="zoom-cert-modal">Acercar</button>
-          <button type="button" class="modal-btn" id="close-cert-modal" aria-label="Cerrar vista previa del certificado">×</button>
-        </div>
-      </div>
-      <div class="modal-body" id="cert-modal-body">
-        <div class="cert-graphic">
-          <div class="cert-org">CivicAscent AI · Organización 501(c)(3)</div>
-          <div class="cert-sub">Certificado de Finalización · Nivel 1</div>
-          <p class="cert-name cert-live-name">Tu nombre aquí</p>
-          <p class="cert-award">Completó las 5 lecciones de IA Cotidiana (80%+ en cada prueba)</p>
-          <p class="cert-live-date">Bloqueado · 0 de 5 lecciones aprobadas</p>
-          <div class="cert-seals"><span class="cert-seal">5 de 5 Aprobadas</span><span class="cert-seal">Pruebas 80%+</span><span class="cert-seal">Verificar Primero</span><span class="cert-seal">EIN 42-5300126</span></div>
-          <div class="cert-sig-row">
-            <img class="cert-inst-avatar" src="../assets/teachers/joseph-3d-head.webp" alt="Joseph, tu instructor de IA" width="34" height="34">
-            <span class="cert-live-sig">Joseph · Instructor de IA, CivicAscent AI</span>
-          </div>
-        </div>
-      </div>
-    </dialog>
-  </section>
 
-  <!-- 6. FAQ Accordion -->
-  <section class="faq-section" id="faq">
-    <div class="wrap-narrow">
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary><span>¿Necesito un maestro humano para completar esta clase?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>No. Mr. Joseph es tu instructor de IA y dirige toda la clase de principio a fin: enseña cada paso con voz y subtítulos, hace preguntas de comprobación, explica las respuestas correctas e incorrectas y aplica cada prueba de 5 preguntas.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>¿CivicAscent AI es realmente gratis?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Sí. CivicAscent AI es una organización sin fines de lucro 501(c)(3) (EIN 42-5300126). Cada lección, prueba y control de voz en este sitio es 100% gratuito.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>¿Cómo se guarda mi progreso sin crear una cuenta?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Tus lecciones aprobadas se guardan localmente en tu propio navegador, solo en este dispositivo. Nunca necesitas cuenta, contraseña ni servidor.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>¿Qué hago si me atoro en una pregunta?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Toca el botón "Ayúdame" en cualquier momento para recibir una explicación más sencilla o una pista de Joseph. Si fallas una comprobación, Joseph te explica por qué y te deja intentarlo de nuevo al instante.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>¿Puedo hacer la voz más lenta o cambiar entre inglés y español?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Sí. Dentro de Clase con Joseph puedes pausar, repetir, activar velocidad lenta y cambiar entre voz EN y ES, o usar la barra superior para cambiar toda la página entre inglés y español.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>¿Necesito experiencia técnica o de programación?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Para nada. Todo se enseña en palabras sencillas de todos los días para principiantes, veteranos, adultos mayores, estudiantes de ESL, personas con discapacidad y cualquiera que empiece de cero.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>¿Puede mi biblioteca, grupo de veteranos u organización comunitaria colaborar con ustedes?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Sí. Visita la Sala de Conferencias / Socios o la página de Programas para ver cómo CivicAscent AI apoya el aprendizaje comunitario gratuito.</p></div>
-        </details>
+        <div class="feedback-box" id="practice-feedback" hidden aria-live="polite"></div>
+        <div class="stage-action-slot" id="practice-action-slot"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- 7. Final CTA -->
-  <section class="final-cta" id="join">
-    <div class="wrap">
-      <h2>Un edificio gratis. Todas las salas abiertas.</h2>
-      <p>Escucha a Joseph, practica tu primera petición verificada o recorre las seis salas del Edificio de Joseph hoy mismo.</p>
-      <a class="btn-pill btn-pill-lg" href="preview.html">Entrar al Edificio de Joseph</a>
+      <!-- Paso 7: Pregunta a Joseph -->
+      <div class="flow-card" id="stage-qa" hidden>
+        <div class="flow-kicker">Pregunta a Joseph · P&amp;R</div>
+        <h2 class="flow-title">Preguntas comunes sobre los errores de la IA</h2>
+        <p class="flow-lead">Toca cualquier pregunta para leer y escuchar la respuesta del Sr. Joseph, y luego haz la prueba final.</p>
+        <div class="qa-list" id="qa-list"></div>
+        <div class="qa-answer" id="qa-answer" hidden aria-live="polite"></div>
+        <button type="button" class="btn-primary" id="btn-to-quiz">Empezar prueba final (80% para aprobar) →</button>
+      </div>
+
+      <!-- Paso 8: Prueba final (80%) -->
+      <div class="flow-card" id="stage-quiz" hidden>
+        <div class="flow-kicker">Prueba final · 80% para aprobar</div>
+        <h2 class="flow-title">Prueba de la Lección 1: Detecta el error de la IA</h2>
+        <p class="flow-lead">Responde las cinco preguntas. Obtén 80% (4 de 5) o más para aprobar.</p>
+        <form id="quiz-form"></form>
+        <div class="feedback-box" id="quiz-feedback" hidden aria-live="polite"></div>
+        <div class="stage-action-slot" id="quiz-action-slot"></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <a class="footer-brand" href="#top">
-      <img src="../assets/teachers/joseph-3d-head.webp" width="38" height="38" alt="">
-      <span>CivicAscent AI</span>
-    </a>
-    <ul class="footer-links">
-      <li><a href="preview.html">Edificio de Joseph</a></li>
-      <li><a href="building/classroom.html">Salón de Clases</a></li>
-      <li><a href="building/practice-lab.html">Laboratorio de Práctica</a></li>
-      <li><a href="building/theater.html">Teatro</a></li>
-      <li><a href="learn.html">Aprende</a></li>
-      <li><a href="programs.html">Programas</a></li>
-      <li><a href="../glitch-model.html">English</a></li>
-    </ul>
-    <div class="footer-bottom">
-      <span>© 2026 CivicAscent AI · Organización sin fines de lucro 501(c)(3) · EIN 42-5300126</span>
-      <div>
-        <a href="accessibility.html">Accesibilidad</a> · <a href="privacy.html">Privacidad</a>
-      </div>
-    </div>
+    CivicAscent AI · Organización sin fines de lucro 501(c)(3) · Educación gratuita de IA (Staging)
+    · <a href="../preview.html">Mapa del edificio</a>
+    · <a href="../glitch-model.html" lang="en" hreflang="en">English</a>
   </div>
 </footer>
 
-<script>window.GLITCH_MODEL={lang:"es",assetBase:"../"};</script>
-<script src="../assets/glitch-model/instructors.js" defer></script>
-<script src="../assets/glitch-model/lessons-data.js" defer></script>
-<script src="../assets/glitch-model/glitch-model.js" defer></script>
+<script src="../assets/glitch-model/glitch-model.js"></script>
 </body>
 </html>
