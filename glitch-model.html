@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Free Practical AI Learning with Joseph | CivicAscent AI (staging)</title>
-<meta name="description" content="Free AI lessons in plain words, English and Spanish, with Joseph as your guide. Built by CivicAscent AI, a 501(c)(3) nonprofit.">
+<title>Class with Joseph — Free AI Instructor | CivicAscent AI (Staging)</title>
+<meta name="description" content="Learn everyday AI with Joseph, your free AI instructor. Step-by-step voice lessons, subtitles, check questions, 80% quizzes, and a printable certificate — no human teacher needed.">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/glitch-model/glitch-model.css">
 </head>
@@ -44,21 +44,21 @@
   <!-- 1. Hero -->
   <section class="opening" id="top">
     <div class="wrap">
-      <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span><strong>100% Free</strong> · 501(c)(3) Nonprofit · English &amp; Español</span></div>
-      <h1>Free AI lessons in plain words. <span class="accent-line">From your first question to daily skills.</span></h1>
-      <p class="hero-copy"><strong>No experience needed.</strong> Learn how to ask clear questions, verify answers, and use AI safely on your phone or computer.</p>
-      <p class="hero-copy"><strong>Built for our community.</strong> Free in English and Spanish for veterans, seniors, ESL learners, people with disabilities, and anyone starting fresh.</p>
+      <div class="hero-badge"><span class="dot" aria-hidden="true"></span><span><strong>100% Free</strong> · AI Instructor · English &amp; Español</span></div>
+      <h1>Your AI instructor runs the whole class. <span class="accent-line">No human teacher needed.</span></h1>
+      <p class="hero-copy"><strong>Meet Joseph, your instructor.</strong> He teaches every lesson step by step with voice and subtitles, checks your answers, explains why, and quizzes you at 80%.</p>
+      <p class="hero-copy"><strong>Finish on your own schedule.</strong> Free in English and Spanish for veterans, seniors, ESL learners, people with disabilities, and anyone starting fresh.</p>
       <div class="hero-cta-row">
-        <a class="btn-pill btn-pill-lg" href="#builder-path">Start learning free</a>
+        <a class="btn-pill btn-pill-lg" href="#lab">Start Class with Joseph</a>
         <button type="button" class="play-inline-btn" data-play-clip="0">
           <span class="play-orb" aria-hidden="true">▶</span>
-          <span>Meet Joseph</span>
+          <span>Hear Lesson 1</span>
         </button>
       </div>
-      <p class="hero-trust-note"><span aria-hidden="true">✓</span> Always free · No account required · 501(c)(3) nonprofit</p>
+      <p class="hero-trust-note"><span aria-hidden="true">✓</span> Always free · No human teacher needed · No account required · 501(c)(3) nonprofit</p>
       <div class="hero-stage">
         <img class="hero-stage-bg" src="assets/building/hallway-scene.webp" alt="" width="1200" height="675">
-        <img class="hero-joseph" src="assets/building/joseph-wave.webp" srcset="assets/building/joseph-wave.webp 1x, assets/building/joseph-wave-2x.webp 2x" alt="Joseph waving hello from the hallway of Joseph's Building" width="420" height="520">
+        <img class="hero-joseph" src="assets/building/joseph-wave.webp" srcset="assets/building/joseph-wave.webp 1x, assets/building/joseph-wave-2x.webp 2x" alt="Joseph, your AI instructor, waving hello from the hallway of Joseph's Building" width="420" height="520">
       </div>
     </div>
   </section>
@@ -82,10 +82,10 @@
   <!-- 3. The Learner's Path + Featured Track + Explore by Goal -->
   <section class="path-section" id="builder-path">
     <div class="wrap">
-      <div class="eyebrow-rules">6 Free Rooms · 5 Audio Lessons · EN &amp; ES</div>
+      <div class="eyebrow-rules">5 Guided Lessons · Instant Checks · 80% Quiz · Certificate</div>
       <div class="path-head">
         <h2>The Learner's <em class="serif-accent">Path</em></h2>
-        <p>Go from asking your first AI question to using practical skills every day.</p>
+        <p>Joseph teaches every step, checks your understanding, and signs off on your certificate — no human instructor required.</p>
       </div>
       <nav class="phase-nav" aria-label="Learning stages">
         <a class="p1" href="#phase-1">Start</a>
@@ -420,33 +420,62 @@
   <!-- 4. Clip Player: Learn with Joseph -->
   <section class="samples" id="lab">
     <div class="wrap">
-      <div class="section-eyebrow">Try a lesson</div>
-      <h2>Learn with Joseph</h2>
-      <p class="samples-sub">Listen to 5 real beginner lessons with Joseph. Browser voice, live subtitles, and no signup needed.</p>
+      <div class="section-eyebrow">Full AI-Led Class · No Human Teacher Needed</div>
+      <h2>Class with Joseph</h2>
+      <p class="samples-sub">Joseph teaches all 5 Level 1 lessons step by step with voice, subtitles, check questions, instant feedback, and an 80% quiz to unlock your certificate.</p>
+
+      <div class="instructor-bar" id="instructor-bar">
+        <div class="inst-identity">
+          <img class="inst-avatar" id="inst-avatar" src="assets/building/joseph-pixel-avatar.webp" alt="Joseph, your AI instructor" width="52" height="52">
+          <div class="inst-meta">
+            <div class="inst-name-row">
+              <span class="inst-name" id="inst-name">Joseph</span>
+              <span class="inst-role" id="inst-role">AI Instructor · Everyday AI Essentials</span>
+            </div>
+            <p class="inst-intro" id="inst-intro">Hi, I'm Joseph — your AI instructor. I teach every step, check your answers, guide you through each quiz, and sign off on your certificate. No human teacher needed.</p>
+          </div>
+        </div>
+        <div class="course-progress-box" aria-live="polite">
+          <div class="course-progress-text" id="course-progress-text">0 of 5 lessons passed</div>
+          <div class="course-progress-track" role="progressbar" aria-label="Course completion progress">
+            <div class="course-progress-fill" id="course-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-pills" id="step-pills" aria-label="Lesson progress steps"></div>
 
       <div class="player-layout">
         <div>
           <div class="stage-box">
             <img class="stage-bg" id="stage-bg" src="assets/building/classroom-scene.webp" alt="" width="1200" height="675">
-            <img class="stage-joseph" id="stage-joseph" src="assets/building/joseph-wave.webp" alt="Joseph waving in the Classroom" width="340" height="420">
+            <img class="stage-joseph" id="stage-joseph" src="assets/building/joseph-wave.webp" alt="Joseph, your AI instructor" width="340" height="420">
             <div class="stage-overlay">
               <div class="stage-top">
-                <span class="stage-pill" id="stage-kicker">Level 1 · Classroom · 0:35</span>
+                <span class="stage-pill" id="stage-kicker">Lesson 1 · Classroom · Step 1 of 2</span>
               </div>
-              <button type="button" class="stage-center-play" id="stage-center-play">Play clip · 0:35</button>
+              <button type="button" class="stage-center-play" id="stage-center-play">Listen to step</button>
               <div class="stage-subs" id="stage-subs" aria-live="polite"></div>
             </div>
           </div>
           <div class="stage-controls">
             <button type="button" class="ctrl-btn primary" id="btn-play">Play</button>
-            <button type="button" class="ctrl-btn" id="btn-mute">Mute</button>
             <button type="button" class="ctrl-btn" id="btn-replay">Replay</button>
+            <button type="button" class="ctrl-btn" id="btn-speed" aria-pressed="false">Speed: Normal</button>
+            <button type="button" class="ctrl-btn" id="btn-voice-lang">Voice: EN</button>
+            <button type="button" class="ctrl-btn" id="btn-mute">Mute</button>
+            <button type="button" class="ctrl-btn help-btn" id="btn-help" aria-expanded="false">Help me</button>
           </div>
+          <div class="help-panel" id="help-panel" aria-live="polite" hidden></div>
         </div>
+
         <div>
-          <h3 class="clip-active-title" id="clip-active-title">Meet the assistant</h3>
-          <p class="clip-active-desc" id="clip-active-desc">Understand conversational AI and why important facts still need verification.</p>
-          <a class="clip-active-link" id="clip-active-link" href="building/theater.html">Open in Theater →</a>
+          <div id="lesson-panel" aria-live="polite"></div>
+          <div class="lesson-side-meta">
+            <h3 class="clip-active-title" id="clip-active-title">Meet the Assistant</h3>
+            <p class="clip-active-desc" id="clip-active-desc">Understand conversational AI and why important facts still need verification.</p>
+            <a class="clip-active-link" id="clip-active-link" href="building/classroom.html">Open Classroom →</a>
+          </div>
         </div>
       </div>
 
@@ -459,19 +488,18 @@
           </div>
         </div>
         <div class="playlist-track" role="list">
-          
           <button type="button" class="playlist-card" role="listitem" aria-pressed="true">
             <img class="pl-thumb" src="assets/building/classroom-scene.webp" alt="" width="56" height="40">
             <div class="pl-info">
-              <div class="pl-kicker">Level 1 · Classroom</div>
-              <div class="pl-title">Meet the assistant</div>
+              <div class="pl-kicker">Lesson 1 · Classroom</div>
+              <div class="pl-title">Meet the Assistant</div>
             </div>
             <span class="pl-dur">0:35</span>
           </button>
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
             <img class="pl-thumb" src="assets/building/practice-lab-scene.webp" alt="" width="56" height="40">
             <div class="pl-info">
-              <div class="pl-kicker">Level 1 · Practice Lab</div>
+              <div class="pl-kicker">Lesson 2 · Practice Lab</div>
               <div class="pl-title">Prompting Without Fear</div>
             </div>
             <span class="pl-dur">0:30</span>
@@ -479,7 +507,7 @@
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
             <img class="pl-thumb" src="assets/building/theater-scene.webp" alt="" width="56" height="40">
             <div class="pl-info">
-              <div class="pl-kicker">Level 1 · Theater</div>
+              <div class="pl-kicker">Lesson 3 · Theater</div>
               <div class="pl-title">Conversation Is the Superpower</div>
             </div>
             <span class="pl-dur">0:28</span>
@@ -487,7 +515,7 @@
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
             <img class="pl-thumb" src="assets/building/library-scene.webp" alt="" width="56" height="40">
             <div class="pl-info">
-              <div class="pl-kicker">Level 1 · Library</div>
+              <div class="pl-kicker">Lesson 4 · Library</div>
               <div class="pl-title">Voice and Accessibility</div>
             </div>
             <span class="pl-dur">0:28</span>
@@ -495,7 +523,7 @@
           <button type="button" class="playlist-card" role="listitem" aria-pressed="false">
             <img class="pl-thumb" src="assets/building/games-room-scene.webp" alt="" width="56" height="40">
             <div class="pl-info">
-              <div class="pl-kicker">Level 1 · Games Room</div>
+              <div class="pl-kicker">Lesson 5 · Games Room</div>
               <div class="pl-title">Put AI to Work</div>
             </div>
             <span class="pl-dur">0:39</span>
@@ -509,40 +537,58 @@
   <section class="cert-section" id="certificate">
     <div class="wrap cert-grid">
       <div class="reveal">
-        <div class="section-eyebrow">Practice Lab Milestone</div>
-        <h2>Practice Win Certificate</h2>
-        <p>Complete the 60-second Do-It Slice and review your own prompt checklist in the Practice Lab to earn your printable Win Certificate. You earn it by doing the practice steps — never by a single click.</p>
-        <a class="clip-active-link" href="building/practice-lab.html">Go to the Practice Lab <span aria-hidden="true">↗</span></a>
+        <div class="section-eyebrow">Earned by Passing All 5 Quizzes (80%+)</div>
+        <h2>Class Completion Certificate</h2>
+        <div class="cert-status-badge is-locked" id="cert-status-badge">Locked · 0 of 5 lessons passed</div>
+        <p id="cert-lock-msg">Pass all 5 lessons (80% or higher on each quiz) to unlock your certificate. Progress is saved only on this device.</p>
+
+        <div class="cert-controls">
+          <label class="cert-label" for="cert-name-input">Your full name for the certificate</label>
+          <input type="text" class="cert-input" id="cert-name-input" placeholder="Type your full name once unlocked" autocomplete="name" disabled>
+          <div class="cert-btn-row">
+            <button type="button" class="btn-pill" id="btn-print-cert" disabled>Print Certificate</button>
+            <button type="button" class="ctrl-btn" id="btn-download-cert" disabled>Download PNG</button>
+            <a class="ctrl-btn" href="#lab">Back to Class ↑</a>
+          </div>
+        </div>
       </div>
-      <div class="cert-frame reveal">
-        
-    <div class="cert-graphic">
-      <div class="cert-org">CivicAscent AI · 501(c)(3) Nonprofit</div>
-      <div class="cert-sub">Sample Preview · Practice Win Certificate</div>
-      <p class="cert-name">Your Name Here</p>
-      <p class="cert-award">Completed the 60-Second Do-It Slice &amp; 5-Point Prompt Check</p>
-      <div class="cert-seals"><span class="cert-seal">Goal &amp; Context</span><span class="cert-seal">Privacy Check</span><span class="cert-seal">Verify First</span><span class="cert-seal">EIN 42-5300126</span></div>
-    </div>
+      <div class="cert-frame is-locked reveal" id="cert-frame">
+        <div class="cert-graphic" id="cert-print-sheet">
+          <div class="cert-org">CivicAscent AI · 501(c)(3) Nonprofit</div>
+          <div class="cert-sub">Certificate of Completion · Level 1</div>
+          <p class="cert-name cert-live-name">Your Name Here</p>
+          <p class="cert-award">Passed all 5 Everyday AI Essentials lessons (80%+ quiz mastery)</p>
+          <p class="cert-live-date">Locked · 0 of 5 lessons passed</p>
+          <div class="cert-seals"><span class="cert-seal">5 of 5 Passed</span><span class="cert-seal">80%+ Quizzes</span><span class="cert-seal">Verify First</span><span class="cert-seal">EIN 42-5300126</span></div>
+          <div class="cert-sig-row">
+            <img class="cert-inst-avatar" src="assets/building/joseph-pixel-avatar.webp" alt="Joseph, your AI instructor" width="34" height="34">
+            <span class="cert-live-sig">Joseph · AI Instructor, CivicAscent AI</span>
+          </div>
+        </div>
         <button type="button" class="cert-preview-btn" id="open-cert-modal"><span aria-hidden="true">🔍</span> Preview certificate</button>
       </div>
     </div>
     <dialog class="cert-modal" id="cert-modal" aria-labelledby="cert-modal-title">
       <div class="modal-head">
-        <h3 id="cert-modal-title">Sample Practice Win Certificate</h3>
+        <h3 id="cert-modal-title">Class Completion Certificate</h3>
         <div class="modal-actions">
           <button type="button" class="modal-btn" id="zoom-cert-modal">Zoom in</button>
           <button type="button" class="modal-btn" id="close-cert-modal" aria-label="Close certificate preview">×</button>
         </div>
       </div>
       <div class="modal-body" id="cert-modal-body">
-        
-    <div class="cert-graphic">
-      <div class="cert-org">CivicAscent AI · 501(c)(3) Nonprofit</div>
-      <div class="cert-sub">Sample Preview · Practice Win Certificate</div>
-      <p class="cert-name">Your Name Here</p>
-      <p class="cert-award">Completed the 60-Second Do-It Slice &amp; 5-Point Prompt Check</p>
-      <div class="cert-seals"><span class="cert-seal">Goal &amp; Context</span><span class="cert-seal">Privacy Check</span><span class="cert-seal">Verify First</span><span class="cert-seal">EIN 42-5300126</span></div>
-    </div>
+        <div class="cert-graphic">
+          <div class="cert-org">CivicAscent AI · 501(c)(3) Nonprofit</div>
+          <div class="cert-sub">Certificate of Completion · Level 1</div>
+          <p class="cert-name cert-live-name">Your Name Here</p>
+          <p class="cert-award">Passed all 5 Everyday AI Essentials lessons (80%+ quiz mastery)</p>
+          <p class="cert-live-date">Locked · 0 of 5 lessons passed</p>
+          <div class="cert-seals"><span class="cert-seal">5 of 5 Passed</span><span class="cert-seal">80%+ Quizzes</span><span class="cert-seal">Verify First</span><span class="cert-seal">EIN 42-5300126</span></div>
+          <div class="cert-sig-row">
+            <img class="cert-inst-avatar" src="assets/building/joseph-pixel-avatar.webp" alt="Joseph, your AI instructor" width="34" height="34">
+            <span class="cert-live-sig">Joseph · AI Instructor, CivicAscent AI</span>
+          </div>
+        </div>
       </div>
     </dialog>
   </section>
@@ -552,34 +598,33 @@
     <div class="wrap-narrow">
       <h2>Frequently asked questions</h2>
       <div class="faq-list">
-        
         <details class="faq-item">
-          <summary><span>Is CivicAscent AI really free?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Yes. CivicAscent AI is a 501(c)(3) nonprofit (EIN 42-5300126). Every lesson, room, audio guide, and practice activity on this site is 100% free.</p></div>
+          <summary><span>Do I need a human teacher to finish this class?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-ans"><p>No. Joseph is your AI instructor and runs the entire class from start to finish: he teaches each step with voice and subtitles, asks check questions, explains right and wrong answers, gives each 5-question quiz, and signs off on your certificate once you pass.</p></div>
         </details>
         <details class="faq-item">
-          <summary><span>Do I need an account or password to start?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>No. You can open any room in Joseph's Building, listen to lessons, and run the 60-second Practice Lab right away without creating an account.</p></div>
+          <summary><span>Is CivicAscent AI really free?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-ans"><p>Yes. CivicAscent AI is a 501(c)(3) nonprofit (EIN 42-5300126). Every lesson, quiz, voice control, and certificate on this site is 100% free.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>How is my progress tracked without an account?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-ans"><p>Your passed lessons and certificate name are stored locally in your own browser on this device only. You never need a login, password, or server account.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>How do I unlock my certificate?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-ans"><p>Pass all 5 lessons in Class with Joseph with a score of 80% (4 of 5) or higher on each quiz. Your certificate unlocks automatically so you can type your name and print or download it as a PNG.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>What if I get stuck on a question?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-ans"><p>Tap the "Help me" button at any time for a simpler explanation or hint from Joseph. If you miss a check question, Joseph explains why and lets you try again right away.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span>Can I slow down the voice or switch between English and Spanish?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
+          <div class="faq-ans"><p>Yes. Inside Class with Joseph you can pause, replay, toggle slower speech, and switch between EN and ES voices, or use the top bar to switch the full page between English and Spanish.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>Do I need any tech or coding experience?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Not at all. Everything is written in plain everyday words for beginners, veterans, seniors, ESL learners, and anyone starting from scratch.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>Are lessons available in Spanish?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Yes. Use the EN / ES switch in the top bar at any time to switch between English and Spanish versions of this page and Joseph's Building.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>Where should I start if I only have five minutes?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Open the Five-Minute Starter Guide or listen to Lesson 1 ('Meet the assistant', 0:35) right here with Joseph.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>Can I use this on my phone or with larger text and audio?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Yes. Every page is built to work cleanly on a phone screen without horizontal scrolling, and the Assistive Tools Guide covers text size, contrast, and listening options.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary><span>How do I earn the Practice Win Certificate?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
-          <div class="faq-ans"><p>Open the Practice Lab, pick an everyday task, build your prompt with Goal, Context, Limits, and Output, and complete the 5-point self-check.</p></div>
+          <div class="faq-ans"><p>Not at all. Everything is taught in plain everyday words for beginners, veterans, seniors, ESL learners, people with disabilities, and anyone starting fresh.</p></div>
         </details>
         <details class="faq-item">
           <summary><span>Can my library, veteran group, or community organization partner with you?</span><span class="faq-plus" aria-hidden="true">+</span></summary>
@@ -623,7 +668,9 @@
   </div>
 </footer>
 
-<script>window.GLITCH_MODEL = {"lang":"en","t":{"play":"Play","pause":"Pause","mute":"Mute","unmute":"Unmute","replay":"Replay","playClip":"Play clip","clipOf":"Lesson {n} of {t}","zoomIn":"Zoom in","zoomOut":"Reset zoom"},"clips":[{"kicker":"Level 1 · Classroom","title":"Meet the assistant","dur":"0:35","desc":"Understand conversational AI and why important facts still need verification.","href":"building/theater.html","linkLabel":"Open in Theater →","bg":"assets/building/classroom-scene.webp","joseph":"assets/building/joseph-wave.webp","josephAlt":"Joseph waving in the Classroom","lines":["Welcome to CivicAscent AI. An AI assistant is a conversational tool.","You can ask a question in ordinary language, read the response, and continue until the answer becomes useful.","Start with a topic you already care about. Ask for a simple explanation, then ask for an example.","One important habit begins today: a confident answer can still be wrong. When a fact matters, verify it."]},{"kicker":"Level 1 · Practice Lab","title":"Prompting Without Fear","dur":"0:30","desc":"Use Goal, Context, Constraints, and Output to make requests clearer.","href":"building/practice-lab.html","linkLabel":"Try it in Practice Lab →","bg":"assets/building/practice-lab-scene.webp","joseph":"assets/building/joseph-explain.webp","josephAlt":"Joseph explaining the four parts of a prompt","lines":["A prompt is simply what you ask the assistant to do. There are no magic words.","For a stronger answer, give four things: your goal, useful context, any limits, and the output you want.","If the first response misses the mark, say what needs to change.","Good prompting is not about perfection. It is clear communication, followed by refinement."]},{"kicker":"Level 1 · Theater","title":"Conversation Is the Superpower","dur":"0:28","desc":"Improve answers through follow-up questions instead of chasing a perfect first prompt.","href":"building/theater.html","linkLabel":"Listen in Theater →","bg":"assets/building/theater-scene.webp","joseph":"assets/building/joseph-explain.webp","josephAlt":"Joseph explaining follow-up questions","lines":["You do not need a perfect first prompt. Treat the chat like a back-and-forth conversation.","Ask the assistant to shorten an answer, use simpler words, or give a real-life example.","Each follow-up shapes the result closer to what you actually need."]},{"kicker":"Level 1 · Library","title":"Voice and Accessibility","dur":"0:28","desc":"Use voice or dictation when available while protecting private information.","href":"assistive-tools-guide.html","linkLabel":"Open Assistive Tools Guide →","bg":"assets/building/library-scene.webp","joseph":"assets/building/joseph-thumbsup.webp","josephAlt":"Joseph giving a thumbs up in the Library","lines":["Typing is not the only way to use AI. Many devices let you speak your question out loud and listen back.","Adjust text size, screen contrast, and captions so learning stays comfortable.","Whether you type or speak, never share passwords, codes, or private financial numbers."]},{"kicker":"Level 1 · Games Room","title":"Put AI to Work","dur":"0:39","desc":"Complete a useful real-world task, verify important information, and review the result.","href":"building/games-room.html","linkLabel":"Practice in Games Room →","bg":"assets/building/games-room-scene.webp","joseph":"assets/building/joseph-thumbsup.webp","josephAlt":"Joseph celebrating a verified task","lines":["Pick one real everyday task, like drafting a clear message or organizing a checklist.","Build your request with a clear goal and context, then read the draft with a careful eye.","Check every date, name, and fact before you send or rely on it. You stay in charge of the final result."]}]};</script>
+<script>window.GLITCH_MODEL={lang:"en",assetBase:""};</script>
+<script src="assets/glitch-model/instructors.js" defer></script>
+<script src="assets/glitch-model/lessons-data.js" defer></script>
 <script src="assets/glitch-model/glitch-model.js" defer></script>
 </body>
 </html>
